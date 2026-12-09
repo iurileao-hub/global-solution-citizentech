@@ -227,7 +227,7 @@ def camada(m: Malha, origem, receptora, escolas, casas_lat, casas_lon, casas_pes
     `casas_*`: as casas do CNEFE dentro da malha (lat, lon e a matriz de pesos por etapa).
     Devolve um dict com o km escola a escola recalculado (tem de bater com o da ficha), os quantis
     ponderados por criança e, para a validação, a fração de crianças a mais de cada limiar da escola de
-    hoje, pelo método novo e pela bacia ingênua do spike.
+    hoje, pelo método novo e pela bacia ingênua (toda escola ativa compete, peso igual por casa).
     """
     g = m.g
     o_cod = int(origem.codigo_inep)
@@ -300,8 +300,8 @@ def camada(m: Malha, origem, receptora, escolas, casas_lat, casas_lon, casas_pes
         for d in limiares_km:
             out[f"ing_frac_gt{d:g}"] = round(float((hO_ida[bi] > d).mean()), 4)
         out["ing_hO_p50"] = round(float(np.median(hO_ida[bi])), 2)
-        # mesmos quantis da faixa, na bacia ingênua (peso uniforme por casa): a regra G2 do relatório
-        # usa o mais conservador das três bacias
+        # mesmos quantis da faixa, na bacia ingênua (peso uniforme por casa): os números agregados
+        # usam o mais conservador das três bacias
         r_ing = _resumo("ing_", bi.astype(float), hO_ida, ivO, ivR, out["km_escola_a_escola"], ())
         out.update({k: v for k, v in r_ing.items() if k != "ing_hO_p50"})
     return out

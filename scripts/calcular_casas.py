@@ -5,8 +5,16 @@ PASSOS
   preparar-uf UF ...    CNEFE 2022 da UF -> casas em ladrilhos de 0,25 grau com o peso por etapa
   rodar                 a camada para uma lista de escolas (ou todas as com rota), uma linha JSON por escola,
                         gravada com fsync e retomável, como o pré-cálculo das rotas
-  amostra-validacao     a amostra PRÉ-REGISTRADA (docs/plano-fase-2-orgao-publico.md, etapa 2)
-  validar               Spearman da fração estimada a mais de D km × fração que usa transporte (Censo Escolar)
+  amostra-validacao     1º teste: amostra sorteada em 5 UFs (critério fixado antes de rodar)
+  validar               1º teste: Spearman da distância das casas × fração que usa transporte (Censo Escolar)
+  amostra-municipios    2º teste: escolas sorteadas dentro de municípios, em outras 5 UFs
+  validar-mun           2º teste: concordância de pares de escolas do MESMO município
+  amostra-nacional      amostra das escolas do país para os números agregados
+  agregado              números agregados por bacia e o mais conservador deles
+
+Resultado: o 1º teste (escolas de municípios diferentes) não passou, porque a política de transporte de
+cada município se mistura com a geografia. O 2º, dentro do município, passou. Por isso a camada entra
+como números agregados (a escola típica), não como faixa publicada por escola.
 
 Dados (fora do git, públicos e re-baixáveis):
   dados/brutos/ibge_agregados_setores_2022/  (ftp.ibge.gov.br/Censos/Censo_Demografico_2022/Agregados_por_Setores_Censitarios/)
@@ -291,7 +299,7 @@ def cmd_rodar(a) -> None:
 
 
 # ------------------------------------------------------------------------------------------------
-# Validação pré-registrada
+# 1º teste: critério fixado antes de rodar
 # ------------------------------------------------------------------------------------------------
 UFS_VALIDACAO = ("TO", "CE", "MG", "RS", "GO")
 SEMENTE_VALIDACAO = 2027
@@ -304,7 +312,7 @@ def elegiveis(idx: dict, uf: str) -> list[int]:
 
 def cmd_amostra_validacao(a) -> None:
     """Por UF: embaralha os códigos ordenados com random.Random(2027) e toma os `por_uf` primeiros.
-    Ampliar (regra do pré-registro) = pedir mais por UF: a sequência continua, as primeiras não mudam."""
+    Ampliar = pedir mais por UF: a sequência continua, as primeiras não mudam."""
     idx = indice()
     saida = []
     for uf in UFS_VALIDACAO:
@@ -321,9 +329,9 @@ def spearman(x, y) -> float:
 
 
 def cmd_validar(a) -> None:
-    """O portão CONGELADO em 09/12 16h43 (docs/plano-fase-2-orgao-publico.md, etapa 2): métrica = mediana
+    """Critério fixado antes de rodar: métrica = mediana
     ponderada da distância casa -> escola na bacia limitada pela matrícula (lim_hO_p50); comparador = a bacia
-    ingênua do spike pelo MAIOR dos dois resumos (fração > 2 km e mediana); exclusão = bacia limitada com
+    ingênua (toda escola ativa compete, peso igual por casa) pelo MAIOR dos dois resumos (fração > 2 km e mediana); exclusão = bacia limitada com
     menos de N_MINIMO_CASAS casas. PASSA se rho >= 0,50 e rho - max(ingênuas) >= 0,10."""
     linhas = [json.loads(x) for x in Path(a.entrada).read_text().splitlines() if x.strip()]
     esc = escolas_ativas().set_index("codigo_inep")
@@ -372,7 +380,7 @@ def cmd_validar(a) -> None:
 
 
 # ------------------------------------------------------------------------------------------------
-# Pré-registro 2 (09/12 17h45): concordância DENTRO do município e regra G2 da frase agregada
+# 2º teste: concordância DENTRO do município; números agregados pela bacia mais conservadora
 # ------------------------------------------------------------------------------------------------
 SEMENTE_2 = 2028
 
@@ -445,12 +453,12 @@ def cmd_validar_mun(a) -> None:
             bs.append(cc_ / (cc_ + dd) if cc_ + dd else np.nan)
         rep[col] = {"pares": c + d, "C": round(c / (c + d), 3),
                     "ic95": (round(float(np.nanpercentile(bs, 2.5)), 3), round(float(np.nanpercentile(bs, 97.5)), 3))}
-    rep["PASSA_G1"] = bool(rep["lim_hO_p50"]["ic95"][0] > 0.5)
+    rep["PASSA"] = bool(rep["lim_hO_p50"]["ic95"][0] > 0.5)
     print(json.dumps(rep, ensure_ascii=False, indent=1))
 
 
 def cmd_amostra_nacional(a) -> None:
-    """Amostra da frase agregada (plano, 18h08): todas as escolas do índice com receptora da ficha,
+    """Amostra dos números agregados: todas as escolas do índice com receptora da ficha,
     random.Random(semente).shuffle dos códigos ordenados, as n primeiras."""
     idx = indice()
     cods = sorted(c for c, e in idx.items() if receptora_da_ficha(e) is not None)
@@ -474,7 +482,7 @@ def _numeros(df: pd.DataFrame) -> dict:
 
 
 def cmd_agregado(a) -> None:
-    """Regra G2: os números da frase, por bacia, e o mais conservador (o menor) de cada um, com IC 95%
+    """Os números agregados, por bacia, e o mais conservador (o menor) de cada um, com IC 95%
     por bootstrap de escolas do conservador; à parte, sem as UFs de transporte fluvial."""
     cols = ("lim_ivR_p50", "ivR_p50", "ing_ivR_p50")
     df, n_lin, exc = tabela_validos(a.entrada, cols)
