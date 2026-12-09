@@ -10,10 +10,10 @@
  * Desligar (kill switch): publicar um arquivo "desligar-sw.txt" na raiz do site. Na próxima vez que a página abrir
  * com sinal, o service worker apaga o que guardou e se remove. Sem o arquivo, nada muda.
  */
-const VERSAO = "f9f867bbe6-1fc51947bd50"; // trocado pelo scripts/montar_site.mjs a cada build
+const VERSAO = "0bf8d6959f-1fc51947bd50"; // trocado pelo scripts/montar_site.mjs a cada build
 const CASCA = "casca-" + VERSAO;
 const DADOS = "dados";
-const ARQUIVOS_CASCA = ["./","assets/alegreya-BG9rTJo4.woff2","assets/alegreya-italico-BXpar-rJ.woff2","assets/atkinson-next-BcXVPD7q.woff2","assets/ficha-OpwqkysI.js","assets/formato-rgfa1PC1.js","assets/index-CL0T4V-i.css","assets/index-xm1FjAgc.js","assets/prancha-Cx15FRjk.js","assets/retrato-BYEMFlRT.js","assets/simulador-7az0pCNI.js","assets/sobre-wx3MWI8i.js","assets/ufs-Bm-G0-1V.js","icone-192.png","icone-512.png","icone.svg","manifest.webmanifest"]; // lista trocada pelo scripts/montar_site.mjs
+const ARQUIVOS_CASCA = ["./","assets/alegreya-BG9rTJo4.woff2","assets/alegreya-italico-BXpar-rJ.woff2","assets/atkinson-next-BcXVPD7q.woff2","assets/ficha-C-G82IIy.js","assets/formato-rgfa1PC1.js","assets/index-CL0T4V-i.css","assets/index-DpmUB0Ju.js","assets/prancha-Cx15FRjk.js","assets/retrato-BGCUfnO6.js","assets/simulador-rUINeot3.js","assets/sobre-Dnv218Wg.js","assets/ufs-Bm-G0-1V.js","icone-192.png","icone-512.png","icone.svg","manifest.webmanifest"]; // lista trocada pelo scripts/montar_site.mjs
 
 self.addEventListener("install", (ev) => {
   ev.waitUntil(caches.open(CASCA).then((c) => c.addAll(ARQUIVOS_CASCA)).then(() => self.skipWaiting()));
