@@ -286,7 +286,8 @@ export async function telaRetrato(main: HTMLElement, g: number, ufPedida: string
       h("h1", null, "Se as escolas do campo fechassem, quanto as crianças passariam a viajar?"),
       h("p", { class: "sub" }, `A conta foi feita para as ${mil(b.com_rota)} escolas do campo com rota calculada ` +
         `(${pct(b.com_rota / b.escolas)} das ${mil(b.escolas)}): a estrada até a escola mais próxima que recebe todas as etapas ` +
-        "dela, de escola a escola, ida e volta. É um piso: o caminho real das crianças é maior.")),
+        "dela, de escola a escola, ida e volta. É o mínimo do caminho do ônibus que sai da comunidade: quem mora entre as " +
+        "duas escolas anda menos, quem mora do outro lado anda mais.")),
     h("ul", { class: "brasil-numeros" },
       h("li", null, h("b", null, `${String(b.km_ida_volta.mediana).replace(".", ",")} km`), "por dia é a distância mediana, pelo menos"),
       h("li", null, h("b", null, mil(duas?.escolas ?? 0)), `escolas, com ${mil(duas?.alunos ?? 0)} alunos, passariam a ter duas horas ou mais de ônibus por dia`),

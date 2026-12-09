@@ -26,7 +26,7 @@ const PALAVRAS: [string, string][] = [
   ["LDB", "Lei de Diretrizes e Bases da Educação (Lei 9.394/1996), a lei que organiza a educação no país. O art. 28 trata das escolas do campo e do fechamento."],
   ["Ministério Público", "Órgão que defende os direitos da sociedade, inclusive o direito à educação. Recebe denúncias e pode levar o caso à Justiça."],
   ["Nucleação", "Juntar os alunos de várias escolas pequenas numa escola maior, o \"núcleo\". É o nome técnico mais comum do fechamento."],
-  ["Piso, \"pelo menos\"", "O menor valor possível. A distância da ficha vai de escola a escola; o caminho real das crianças começa em casa e é maior."],
+  ["Piso, \"pelo menos\"", "O mínimo do caminho do ônibus. A distância da ficha vai de escola a escola, e o ônibus que sai da comunidade roda pelo menos isso. Cada criança anda conforme onde mora: quem mora entre as duas escolas anda menos, quem mora do outro lado anda mais."],
   ["PL", "Projeto de lei: uma proposta que ainda está sendo discutida no Congresso. Só vale como lei depois de aprovada e sancionada."],
   ["Resolução CNE/CEB", "Regra nacional do Conselho Nacional de Educação, na parte da educação básica."],
 ];
