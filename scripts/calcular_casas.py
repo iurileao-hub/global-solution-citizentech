@@ -86,12 +86,60 @@ def casas_da_uf(uf: str) -> pd.DataFrame:
     return pd.concat(partes, ignore_index=True)
 
 
+GPKG = BRUTOS / "ibge_setores_2022_gpkg"
+
+
+def poligonos_dos_setores(uf: str):
+    """Códigos e polígonos da malha DEFINITIVA de setores 2022 da UF (GeoPackage do IBGE, SIRGAS 2000).
+
+    Lido com sqlite3 (o GeoPackage é um banco SQLite): cada geometria é um cabeçalho "GP" + WKB; o tamanho
+    do cabeçalho depende do envelope indicado nos bits 1-3 do byte de flags."""
+    import sqlite3
+
+    import shapely
+
+    con = sqlite3.connect(GPKG / f"{uf}_setores_CD2022.gpkg")
+    tab = con.execute("select table_name from gpkg_contents where data_type='features'").fetchone()[0]
+    cods, wkbs = [], []
+    for cod, blob in con.execute(f"select CD_SETOR, geom from '{tab}'"):
+        env = {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}[(blob[3] >> 1) & 7]
+        cods.append(str(cod)); wkbs.append(bytes(blob[8 + env:]))
+    return np.array(cods), shapely.from_wkb(wkbs)
+
+
+def setor_por_ponto(lat, lon, cods, geoms) -> np.ndarray:
+    """Código do setor definitivo que contém cada ponto ('' se nenhum). Árvore R (STRtree) sobre os polígonos."""
+    import shapely
+
+    arv = shapely.STRtree(geoms)
+    i_pt, i_pol = arv.query(shapely.points(np.asarray(lon, float), np.asarray(lat, float)), predicate="intersects")
+    saida = np.full(len(lat), "", dtype=object)
+    saida[i_pt[::-1]] = cods[i_pol[::-1]]  # na borda de dois setores, fica o primeiro
+    return saida
+
+
+def reatribuir(df: pd.DataFrame, uf: str, conhecidos) -> tuple[pd.DataFrame, dict]:
+    """Casas cujo setor do CNEFE (malha de coleta) não existe nos Agregados (malha definitiva) recebem o setor
+    definitivo em que o ponto cai. Sem isso, 7,9% das casas do país (até 22% em SE, PA, RO) ficavam com peso zero."""
+    falta = ~df.setor.isin(conhecidos).to_numpy()
+    info = {"sem_correspondencia": int(falta.sum())}
+    if falta.any() and (GPKG / f"{uf}_setores_CD2022.gpkg").exists():
+        cods, geoms = poligonos_dos_setores(uf)
+        novo = setor_por_ponto(df.lat.to_numpy()[falta], df.lon.to_numpy()[falta], cods, geoms)
+        setor = df.setor.to_numpy(object).copy()
+        setor[falta] = np.where(novo != "", novo, setor[falta])
+        df = df.assign(setor=setor)
+        info["reatribuidas"] = int((novo != "").sum())
+    return df, info
+
+
 def cmd_preparar_uf(a) -> None:
     cr = pd.read_parquet(SETORES)
     LADRILHOS.mkdir(parents=True, exist_ok=True)
     for uf in a.ufs:
         t0 = time.time()
         df = casas_da_uf(uf)
+        df, info = reatribuir(df, uf, cr.index)
         peso = casas.pesos_das_casas(df.setor.to_numpy(), cr)
         sem = ~pd.Series(df.setor.unique()).isin(cr.index)
         i = np.floor(df.lat.to_numpy() / LADO).astype(int)
@@ -102,7 +150,7 @@ def cmd_preparar_uf(a) -> None:
             idx = np.asarray(idx)
             np.savez(LADRILHOS / f"{ii}_{jj}_{uf}.npz", lat=df.lat.to_numpy()[idx], lon=df.lon.to_numpy()[idx], peso=peso[idx])
             n += 1
-        log(f"{uf}: {len(df)} casas em {n} ladrilhos, {int(sem.sum())} setores do CNEFE sem demografia, "
+        log(f"{uf}: {len(df)} casas em {n} ladrilhos, {info}, {int(sem.sum())} setores ainda sem demografia, "
             f"crianças 4-17 estimadas {peso[:, 1:].sum() / 1e6:.2f} mi, {time.time() - t0:.0f} s")
 
 
@@ -401,17 +449,45 @@ def cmd_validar_mun(a) -> None:
     print(json.dumps(rep, ensure_ascii=False, indent=1))
 
 
+def cmd_amostra_nacional(a) -> None:
+    """Amostra da frase agregada (plano, 18h08): todas as escolas do índice com receptora da ficha,
+    random.Random(semente).shuffle dos códigos ordenados, as n primeiras."""
+    idx = indice()
+    cods = sorted(c for c, e in idx.items() if receptora_da_ficha(e) is not None)
+    random.Random(a.semente).shuffle(cods)
+    Path(a.saida).write_text("\n".join(map(str, cods[:a.n])) + "\n")
+    log(f"{a.n} de {len(cods)} escolas em {a.saida}")
+
+
+FLUVIAIS = ("AM", "PA", "AP")
+
+
+def _numeros(df: pd.DataFrame) -> dict:
+    eae = df.km_escola_a_escola
+    rep = {}
+    for pre, nome in (("lim_", "limitada"), ("", "voronoi"), ("ing_", "ingenua")):
+        rep[nome] = {"mediana_p50_sobre_eae": float((df[pre + "ivR_p50"] / eae).median()),
+                     "mediana_p90_sobre_eae": float((df[pre + "ivR_p90"] / eae).median()),
+                     "mediana_frac_abaixo_eae": float(df[pre + "frac_abaixo_escola_a_escola"].median())}
+    rep["conservador"] = {k: min(rep[b][k] for b in ("limitada", "voronoi", "ingenua")) for k in rep["limitada"]}
+    return rep
+
+
 def cmd_agregado(a) -> None:
-    """Regra G2: os números da frase, por bacia, e o mais conservador (o menor) de cada um."""
+    """Regra G2: os números da frase, por bacia, e o mais conservador (o menor) de cada um, com IC 95%
+    por bootstrap de escolas do conservador; à parte, sem as UFs de transporte fluvial."""
     cols = ("lim_ivR_p50", "ivR_p50", "ing_ivR_p50")
     df, n_lin, exc = tabela_validos(a.entrada, cols)
-    eae = df.km_escola_a_escola
-    rep = {"n": len(df), "exclusoes": exc}
-    for pre, nome in (("lim_", "limitada"), ("", "voronoi"), ("ing_", "ingenua")):
-        rep[nome] = {"mediana_p50_sobre_eae": round(float((df[pre + "ivR_p50"] / eae).median()), 3),
-                     "mediana_p90_sobre_eae": round(float((df[pre + "ivR_p90"] / eae).median()), 3),
-                     "mediana_frac_abaixo_eae": round(float(df[pre + "frac_abaixo_escola_a_escola"].median()), 3)}
-    rep["conservador"] = {k: min(rep[b][k] for b in ("limitada", "voronoi", "ingenua")) for k in rep["limitada"]}
+    idx = indice()
+    df["uf"] = [idx[c]["uf"] for c in df.c]
+    r3 = lambda d: {k: {kk: round(vv, 3) for kk, vv in v.items()} for k, v in d.items()}  # noqa: E731
+    rep = {"n": len(df), "exclusoes": exc, **r3(_numeros(df))}
+    rng = np.random.default_rng(a.semente)
+    bs = [_numeros(df.iloc[rng.integers(0, len(df), len(df))])["conservador"] for _ in range(a.reamostras)]
+    rep["ic95_conservador"] = {k: (round(float(np.percentile([b[k] for b in bs], 2.5)), 3),
+                                   round(float(np.percentile([b[k] for b in bs], 97.5)), 3)) for k in bs[0]}
+    sem = df[~df.uf.isin(FLUVIAIS)]
+    rep["sem_fluviais"] = {"n": len(sem), **{k: round(v, 3) for k, v in _numeros(sem)["conservador"].items()}}
     print(json.dumps(rep, ensure_ascii=False, indent=1))
 
 
@@ -431,7 +507,11 @@ def main(argv=None) -> None:
     s.add_argument("--semente", type=int, default=SEMENTE_2); s.add_argument("--saida", required=True)
     s.set_defaults(f=cmd_amostra_municipios)
     s = sub.add_parser("validar-mun"); s.add_argument("entrada"); s.set_defaults(f=cmd_validar_mun)
-    s = sub.add_parser("agregado"); s.add_argument("entrada"); s.set_defaults(f=cmd_agregado)
+    s = sub.add_parser("agregado"); s.add_argument("entrada"); s.add_argument("--semente", type=int, default=2029)
+    s.add_argument("--reamostras", type=int, default=2000); s.set_defaults(f=cmd_agregado)
+    s = sub.add_parser("amostra-nacional"); s.add_argument("--n", type=int, default=1000)
+    s.add_argument("--semente", type=int, default=2029); s.add_argument("--saida", required=True)
+    s.set_defaults(f=cmd_amostra_nacional)
     a = p.parse_args(argv)
     a.f(a)
 
