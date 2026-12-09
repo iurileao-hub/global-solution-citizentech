@@ -300,6 +300,10 @@ def camada(m: Malha, origem, receptora, escolas, casas_lat, casas_lon, casas_pes
         for d in limiares_km:
             out[f"ing_frac_gt{d:g}"] = round(float((hO_ida[bi] > d).mean()), 4)
         out["ing_hO_p50"] = round(float(np.median(hO_ida[bi])), 2)
+        # mesmos quantis da faixa, na bacia ingênua (peso uniforme por casa): a regra G2 do relatório
+        # usa o mais conservador das três bacias
+        r_ing = _resumo("ing_", bi.astype(float), hO_ida, ivO, ivR, out["km_escola_a_escola"], ())
+        out.update({k: v for k, v in r_ing.items() if k != "ing_hO_p50"})
     return out
 
 

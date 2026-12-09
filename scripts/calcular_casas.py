@@ -323,6 +323,98 @@ def cmd_validar(a) -> None:
     print(json.dumps(rep, ensure_ascii=False, indent=1))
 
 
+# ------------------------------------------------------------------------------------------------
+# Pré-registro 2 (09/12 17h45): concordância DENTRO do município e regra G2 da frase agregada
+# ------------------------------------------------------------------------------------------------
+SEMENTE_2 = 2028
+
+
+def cmd_amostra_municipios(a) -> None:
+    """Por UF: municípios com >= 2 escolas elegíveis, embaralhados com random.Random(semente); os `municipios`
+    primeiros; em cada um, as escolas embaralhadas com a mesma semente e as `por_mun` primeiras."""
+    idx = indice()
+    mun = escolas_ativas().set_index("codigo_inep").codigo_municipio
+    saida = []
+    for uf in a.ufs:
+        grupos = defaultdict(list)
+        for c in elegiveis(idx, uf):
+            if c in mun.index:
+                grupos[int(mun.loc[c])].append(c)
+        chaves = sorted(k for k, v in grupos.items() if len(v) >= 2)
+        rng = random.Random(a.semente)
+        rng.shuffle(chaves)
+        for k in chaves[:a.municipios]:
+            cods = sorted(grupos[k])
+            random.Random(a.semente + k).shuffle(cods)
+            saida += cods[:a.por_mun]
+    Path(a.saida).write_text("\n".join(map(str, saida)) + "\n")
+    log(f"{len(saida)} escolas em {a.saida}")
+
+
+def _pares(grupos, col):
+    """Pares (i, j) dentro de cada município, com o sinal da diferença em `col` e no transporte."""
+    conc = disc = 0
+    for g in grupos:
+        v, t = g[col].to_numpy(), g.transp.to_numpy()
+        for i in range(len(g)):
+            for j in range(i + 1, len(g)):
+                s1, s2 = np.sign(v[i] - v[j]), np.sign(t[i] - t[j])
+                if s1 == 0 or s2 == 0:
+                    continue
+                if s1 == s2:
+                    conc += 1
+                else:
+                    disc += 1
+    return conc, disc
+
+
+def tabela_validos(entrada: Path, cols) -> pd.DataFrame:
+    linhas = [json.loads(x) for x in Path(entrada).read_text().splitlines() if x.strip()]
+    esc = escolas_ativas().set_index("codigo_inep")
+    ok = [x for x in linhas if not x.get("pulou") and not x.get("erro")
+          and x.get("n_casas_lim", 0) >= casas.N_MINIMO_CASAS and all(c in x for c in cols)]
+    df = pd.DataFrame(ok)
+    df["transp"] = [esc.loc[c, "usam_transporte_publico"] / esc.loc[c, "matricula_total"] for c in df.c]
+    df["mun"] = [int(esc.loc[c, "codigo_municipio"]) for c in df.c]
+    exc = pd.Series([x.get("pulou") or ("erro" if x.get("erro") else "bacia<20 ou sem metrica")
+                     for x in linhas if x not in ok]).value_counts().to_dict()
+    return df.dropna(subset=["transp"]), len(linhas), exc
+
+
+def cmd_validar_mun(a) -> None:
+    cols = ("lim_hO_p50", "hO_p50", "ing_hO_p50")
+    df, n_lin, exc = tabela_validos(a.entrada, cols)
+    grupos = [g for _, g in df.groupby("mun") if len(g) >= 2]
+    rep = {"n_linhas": n_lin, "exclusoes": exc, "n_escolas_em_municipios_com_2": int(sum(len(g) for g in grupos)),
+           "n_municipios": len(grupos)}
+    rng = np.random.default_rng(SEMENTE_2)
+    for col in cols:
+        c, d = _pares(grupos, col)
+        bs = []
+        for _ in range(2000):
+            amostra = [grupos[i] for i in rng.integers(0, len(grupos), len(grupos))]
+            cc_, dd = _pares(amostra, col)
+            bs.append(cc_ / (cc_ + dd) if cc_ + dd else np.nan)
+        rep[col] = {"pares": c + d, "C": round(c / (c + d), 3),
+                    "ic95": (round(float(np.nanpercentile(bs, 2.5)), 3), round(float(np.nanpercentile(bs, 97.5)), 3))}
+    rep["PASSA_G1"] = bool(rep["lim_hO_p50"]["ic95"][0] > 0.5)
+    print(json.dumps(rep, ensure_ascii=False, indent=1))
+
+
+def cmd_agregado(a) -> None:
+    """Regra G2: os números da frase, por bacia, e o mais conservador (o menor) de cada um."""
+    cols = ("lim_ivR_p50", "ivR_p50", "ing_ivR_p50")
+    df, n_lin, exc = tabela_validos(a.entrada, cols)
+    eae = df.km_escola_a_escola
+    rep = {"n": len(df), "exclusoes": exc}
+    for pre, nome in (("lim_", "limitada"), ("", "voronoi"), ("ing_", "ingenua")):
+        rep[nome] = {"mediana_p50_sobre_eae": round(float((df[pre + "ivR_p50"] / eae).median()), 3),
+                     "mediana_p90_sobre_eae": round(float((df[pre + "ivR_p90"] / eae).median()), 3),
+                     "mediana_frac_abaixo_eae": round(float(df[pre + "frac_abaixo_escola_a_escola"].median()), 3)}
+    rep["conservador"] = {k: min(rep[b][k] for b in ("limitada", "voronoi", "ingenua")) for k in rep["limitada"]}
+    print(json.dumps(rep, ensure_ascii=False, indent=1))
+
+
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -334,6 +426,12 @@ def main(argv=None) -> None:
     s.add_argument("--saida", default=str(DIR / "amostra_validacao.txt")); s.set_defaults(f=cmd_amostra_validacao)
     s = sub.add_parser("validar"); s.add_argument("entrada"); s.add_argument("--metrica", default="lim_hO_p50")
     s.set_defaults(f=cmd_validar)
+    s = sub.add_parser("amostra-municipios"); s.add_argument("--ufs", nargs="+", required=True)
+    s.add_argument("--municipios", type=int, default=12); s.add_argument("--por-mun", type=int, default=4)
+    s.add_argument("--semente", type=int, default=SEMENTE_2); s.add_argument("--saida", required=True)
+    s.set_defaults(f=cmd_amostra_municipios)
+    s = sub.add_parser("validar-mun"); s.add_argument("entrada"); s.set_defaults(f=cmd_validar_mun)
+    s = sub.add_parser("agregado"); s.add_argument("entrada"); s.set_defaults(f=cmd_agregado)
     a = p.parse_args(argv)
     a.f(a)
 
