@@ -317,7 +317,11 @@ A conta procura a receptora entre as 10 escolas mais próximas com rota. A ficha
 
 As escolas sem rota são de cinco tipos: 12.601 sem coordenada na base do Ipea; 4.092 longe demais da estrada mapeada, quase todas no Amazonas e no Pará, onde o transporte pode ser fluvial; 501 sem ligação na malha; 420 sem alunos nas etapas da creche ao ensino médio regular (401 delas só têm turmas de outras modalidades, como EJA ou educação profissional); 33 sem receptora a até 60 km. A cobertura é menor justamente nas escolas indígenas: só 1.142 das 3.664 têm rota.
 
-**Validação.** Em Muniz Freire (ES), na EMEF Durval Máximo, a área técnica do Tribunal de Contas estimou que os alunos "percorreriam até 52 km por dia" até a receptora indicada (Decisão 02423/2025-2). O nosso cálculo, de escola a escola, dá 24,9 km por dia, cerca da metade, porque não conhece a casa de cada criança. A ficha mostra "pelo menos 24 km": todo número de piso é arredondado para baixo, para o "pelo menos" nunca passar do valor calculado. O resultado confirma o número como piso. Com uma única referência externa, ele vale como ordem de grandeza.
+**Validação.** Em Muniz Freire (ES), na EMEF Durval Máximo, a área técnica do Tribunal de Contas estimou que os alunos "percorreriam até 52 km por dia" até a receptora indicada (Decisão 02423/2025-2). O nosso cálculo, de escola a escola, dá 24,9 km por dia, cerca da metade, porque não conhece a casa de cada criança. A ficha mostra "pelo menos 24 km": todo número de piso é arredondado para baixo, para o "pelo menos" nunca passar do valor calculado. O resultado confirma o número como piso do ônibus que sai da comunidade. Com uma única referência externa, ele vale como ordem de grandeza.
+
+**A distância a partir das casas.** Contamos também a partir das casas registradas pelo IBGE ao redor de cada escola (CNEFE 2022), pesadas pelo número de crianças de cada setor do Censo 2022. Numa amostra de 888 escolas do campo sorteadas no país, na escola típica a criança do meio da comunidade faria um trajeto diário parecido com o de escola a escola (3% maior), e 1 em cada 10 crianças faria pelo menos 35% a mais. Mais de 1 em cada 4 crianças mora no caminho e faria menos que o número de escola a escola: ele é piso do ônibus que sai da escola, não de cada criança.
+
+Quem frequenta qual escola não é público, então estimamos: cada casa fica com a escola mais próxima por estrada que oferece a etapa, até somar a matrícula da escola no Censo Escolar. Testamos essa estimativa antes de usá-la, com o critério escrito antes de rodar. Em cinco estados que não usamos para desenvolver o método, comparamos pares de escolas do mesmo município: a escola cujas casas ficam mais longe tem mais alunos no transporte escolar em 66% dos pares (intervalo de 61% a 72%; o acaso daria 50%). Um primeiro teste, que comparava escolas de municípios diferentes, não passou, porque a política de transporte de cada município se mistura com a geografia. Duas formas mais simples de estimar quem pertence a cada escola acertaram quase o mesmo, e por isso a frase usa a mais conservadora das três. Os números descrevem a escola típica. Nenhum número por escola foi publicado e nenhum dado de criança foi usado. O código está em `src/escola_em_pauta/casas.py` e `scripts/calcular_casas.py`.
 
 <p align="center"><img src="docs/img/09-web-impressao.png" alt="Ficha da EMEF Durval Máximo impressa em duas páginas A4" width="90%"></p>
 
@@ -344,7 +348,7 @@ Módulos em `src/escola_em_pauta/`: `censo.py`, `geo.py`, `grafo.py`, `osm_local
 **Limitações.**
 - A base cobre 27 orientações. Pergunta fora delas recebe "não sei", e o vocabulário de palavras-chave foi escrito pela equipe.
 - O radical de 5 letras é grosseiro e junta palavras diferentes; o bônus de palavra inteira atenua, mas não resolve.
-- As distâncias são piso, de escola a escola. Velocidades de ônibus são parâmetros declarados, sem medição própria.
+- As distâncias são piso do caminho do ônibus, de escola a escola. Velocidades de ônibus são parâmetros declarados, sem medição própria.
 - Cerca de 23% das escolas do campo (12.601) não têm coordenada pública e ficam sem distância. A lacuna é da fonte oficial: o Catálogo de Escolas do INEP, de onde vêm as coordenadas do Ipea, tem ponto para só 1 delas (conferido em 05/11/2026; nas 155 mil escolas com ponto nas duas bases, as coordenadas são idênticas).
 - Escola perto da divisa entre regiões só procura receptoras na malha da própria região. Medido em 05/11/2026: em até 174 escolas (0,4% das que têm rota), uma das 4 candidatas mais próximas em linha reta fica em outra região e não entrou na lista, e a receptora real pode estar mais perto que a listada.
 - O simulador fecha só escolas do campo de um município por vez: escola urbana e de outro município entram como destino, mas não podem fechar no plano (os alunos delas não estão no índice). Onde falta rota, falta simulação: num plano "menos de 30 alunos" no país inteiro, 41% das crianças ficariam sem destino calculado, quase todas no Norte, onde está o maior lote de fechamento da série (Afuá/PA, 119 escolas em 2021).
@@ -385,7 +389,7 @@ Módulos em `src/escola_em_pauta/`: `censo.py`, `geo.py`, `grafo.py`, `osm_local
 >
 > **Versão web sem servidor, presa ao terminal por um contrato.** A busca foi reescrita em TypeScript (`web/`) para rodar no celular sem baixar 6 MB de Python. O arquivo `data/regressao_web.json` guarda o que o núcleo Python responde às 130 perguntas rotuladas e às buscas de escola, e o teste da web (`web/test/contrato.test.ts`, rodado no GitHub Actions) exige a mesma resposta, palavra por palavra.
 >
-> **Distância como piso.** Sem o endereço das crianças (dado pessoal), o cálculo de escola a escola só pode garantir o mínimo, e a resposta diz isso. Pela mesma razão, todo número de piso é arredondado para baixo: 24,9 km aparece como "pelo menos 24 km", nunca 25.
+> **Distância como piso.** Sem o endereço das crianças (dado pessoal), o cálculo de escola a escola só pode garantir o mínimo do caminho do ônibus, e a resposta diz isso. Pela mesma razão, todo número de piso é arredondado para baixo: 24,9 km aparece como "pelo menos 24 km", nunca 25.
 
 ### 📢 Observações Gerais
 
@@ -404,6 +408,7 @@ Ver a seção 5. Resumo: `python src/sistema.py`, com Python 3.10 ou mais recent
 - Censo Escolar da Educação Básica, INEP (microdados por escola, 2019 a 2025).
 - Escolas geolocalizadas, Ipea (pacote `geobr`, base de 2023).
 - © colaboradores do OpenStreetMap, dados sob licença ODbL (recortes da Geofabrik). As distâncias, os tempos e os trechos de estrada de chão do índice e do retrato derivam dessa base e seguem a mesma licença.
+- Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE) e Agregados por Setores Censitários, IBGE (Censo Demográfico 2022), na distância a partir das casas.
 - Normas: textos oficiais conferidos em 05/11/2026; lista completa com URL em cada registro de `data/base_orientacoes.json`.
 
 ---
