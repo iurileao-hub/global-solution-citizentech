@@ -560,6 +560,9 @@ function comoFoi(k: Casa): string {
   return `pelo endereço: ${nivelLegivel(k.nivel)}`;
 }
 
+const NIVEIS = new Set(["rua + lugar", "lugar", "rua", "desambiguado", "ambíguo", "não achado", "sem índice"]);
+const nivelValido = (n: unknown) => n === null || (typeof n === "string" && NIVEIS.has(n.replace(" (nome parecido)", "")));
+
 /** O nível do localizador em linguagem do serviço. */
 function nivelLegivel(nivel: string | null): string {
   const parecido = nivel?.endsWith(" (nome parecido)") ? ", escrito um pouco diferente" : "";
@@ -863,7 +866,7 @@ function baixarCsv(s: Estado, destinos: Destino[]): void {
       : `nome do lugar: ${nivelLegivel(k.nivel)}`;
     const numeros = [k.ponto ? k.ponto[0].toFixed(6).replace(".", ",") : "", k.ponto ? k.ponto[1].toFixed(6).replace(".", ",") : "",
       num(m?.hoje.km), num(m?.hoje.chao), ...destinos.flatMap((_, j) => [num(m?.depois[j]?.km), num(m?.depois[j]?.chao), num(m ? aumento(m, j) : null)])];
-    return [String(k.linha), texto(k.id ?? ""), texto(k.endereco), como, ...numeros, texto(obs)].join(";");
+    return [String(k.linha), texto(k.id ?? ""), texto(k.endereco), texto(como), ...numeros, texto(obs)].join(";");
   });
   baixar(`distancias-${s.escola.c}.csv`, "﻿" + [cab.map(campo).join(";"), ...linhas].join("\r\n") + "\r\n", "text/csv;charset=utf-8");
 }
@@ -895,7 +898,7 @@ function abrirTrabalho(s: Estado, bytes: Uint8Array): void {
     Number.isInteger(k.linha) && typeof k.endereco === "string" && (k.id === null || typeof k.id === "string") &&
     (k.ponto === null || (Array.isArray(k.ponto) && k.ponto.length === 2 && k.ponto.every(Number.isFinite))) &&
     (k.como === null || k.como === "planilha" || k.como === "nome" || k.como === "mapa") && (k.fora === null || typeof k.fora === "string") &&
-    Array.isArray(k.opcoes) && k.opcoes.every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)) && typeof k.ok === "boolean");
+    nivelValido(k.nivel) && Array.isArray(k.opcoes) && k.opcoes.every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)) && typeof k.ok === "boolean");
   if (!ok) throw new ErroPlanilha("o trabalho salvo está corrompido ou foi editado à mão");
   if (t.escola !== s.escola.c) throw new ErroPlanilha(`este trabalho é de outra escola (código ${t.escola}); abra a página dela primeiro`);
   s.arquivo = null;
