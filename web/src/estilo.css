@@ -738,6 +738,14 @@ input.sr:focus-visible + .sec-zona { outline: 3px solid var(--rio); outline-offs
 .sec-destinos input { margin-right: 0.4rem; }
 .sec-rec-num { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--mata-forte); color: var(--papel); font-size: 0.8rem; font-weight: 700; }
 .sec-rec-info { color: var(--tinta-2); }
+.sec-tirar { margin-left: 0.6rem; padding: 0; min-height: 0; }
+.sec-outra { max-width: 48rem; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid var(--fio); }
+.sec-outra label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+.sec-outra input[type="search"] { width: 100%; max-width: 30rem; font: inherit; padding: 0.5rem 0.6rem; border: 1px solid var(--tinta-2); border-radius: 4px; }
+.sec-ajuda { color: var(--tinta-2); font-size: 0.92rem; margin: 0.3rem 0; }
+.sec-outra-lista { list-style: none; padding: 0; }
+.sec-outra-lista li { margin: 0.4rem 0; }
+.sec-outra-lista .botao { margin-right: 0.4rem; padding: 0.25rem 0.7rem; min-height: 2.25rem; }
 .sec-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .sec-papel { max-width: 46rem; border: 1px solid var(--fio); background: var(--papel); padding: 0.4rem 1.2rem 0.8rem; margin: 1rem 0; }
 .sec-papel h3 { font-family: var(--serifa); font-size: var(--t2); margin: 0.6rem 0 0.2rem; }
@@ -756,3 +764,4 @@ input.sr:focus-visible + .sec-zona { outline: 3px solid var(--rio); outline-offs
 .sec-opcao.escolhida { background: var(--ocre); color: var(--papel); border-width: 2px; font-weight: 700; }
 .sec-guardar { margin-top: 1.2rem; border-top: 1px solid var(--fio); padding-top: 0.6rem; }
 .sec-papel .sec-total th, .sec-papel .sec-total td { border-top: 2px solid var(--tinta); font-weight: 700; }
+.sec-min { color: var(--tinta-2); white-space: nowrap; }

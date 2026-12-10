@@ -15,7 +15,7 @@
 import { escola as baixarEscola, nomes } from "../dados";
 import { h, trocar } from "../dom";
 import { vivo } from "../estado";
-import { ETAPA_ROTULO, km, listaPt, mil, nomeLegivel, ordenarEtapas, plural, UF_NOME } from "../formato";
+import { ETAPA_ROTULO, horas, km, listaPt, mil, nomeLegivel, ordenarEtapas, plural, UF_NOME } from "../formato";
 import { IndiceEscolas } from "../nucleo/escolas";
 import {
   type Crianca, daEscola, type EscolaNaPlanilha, escolasDaPlanilha, extrair, ignoradas, type Mapa, normalizar,
@@ -25,9 +25,9 @@ import { achar, type DocLugares, IndiceLugares, kmPlano, norm as normLugar } fro
 import { ErroPlanilha, lerPlanilha, type Planilha } from "../nucleo/planilha";
 import type { Bbox } from "../nucleo/blocos";
 import type { Escola, Receptora } from "../nucleo/respostas";
-import type { Rota } from "../nucleo/rota";
+import { haversineKm, type Rota } from "../nucleo/rota";
 import {
-  aumento, caixa, longeDaEscola, MIN_GRUPO, type Medidas, type Ponto, ROTULO_FAIXA, resumir,
+  type Achada, aumento, buscarEscolas, caixa, type DocNomes, type EscolaDaUf, lerNomes, longeDaEscola, MIN_GRUPO, type Medidas, type Ponto, ROTULO_FAIXA, resumir,
   type Resumo,
 } from "../nucleo/secretaria";
 import { carregando } from "./componentes";
@@ -87,6 +87,27 @@ async function coordEscola(c: number): Promise<Ponto | null> {
   return (await coordsUf.get(uf)!)[String(c)] ?? null;
 }
 
+/** As escolas públicas da UF que podem receber crianças (malha/escolas/nomes-<UF>.json), para a busca do passo 4. */
+const nomesUf = new Map<number, Promise<EscolaDaUf[]>>();
+function escolasDaUf(uf: number): Promise<EscolaDaUf[]> {
+  let p = nomesUf.get(uf);
+  if (!p) {
+    p = fetch(`${BASE_MALHA()}escolas/nomes-${uf}.json`).then((r) => {
+      if (!r.ok) throw new Error(`lista de escolas: ${r.status}`);
+      return r.json() as Promise<DocNomes>;
+    }).then(lerNomes);
+    p.catch(() => nomesUf.delete(uf)); // sem internet agora: a próxima tentativa baixa de novo
+    nomesUf.set(uf, p);
+  }
+  return p;
+}
+
+/** Uma escola da lista da UF vira destino, com a coordenada do Catálogo do INEP. */
+async function destinoExtra(e: EscolaDaUf, uf: string): Promise<Destino> {
+  const p = await coordEscola(e.c).catch(() => null);
+  return { r: { c: e.c, n: e.n, rural: e.rural, km: Number.NaN, etapas: e.etapas, m: e.m, uf }, p, extra: true };
+}
+
 // ---------- estado (só na memória desta aba) ----------
 
 type Como = "planilha" | "nome" | "mapa";
@@ -128,6 +149,8 @@ function marcarSuspeitas(s: Estado): void {
 interface Destino {
   r: Receptora;
   p: Ponto | null;
+  /** Escolhida pela Secretaria fora das receptoras da ficha (a que a proposta de fechamento cita). */
+  extra?: boolean;
 }
 
 interface Arquivo {
@@ -146,6 +169,8 @@ interface Estado {
   ponto: Ponto;
   destinos: Destino[];
   escolhidas: number[];
+  /** O que está escrito na busca de outra escola de destino (passo 4). */
+  buscaDestino: string;
   arquivo: Arquivo | null;
   marcadas: Set<string>;
   casas: Casa[] | null;
@@ -223,7 +248,7 @@ export async function telaSecretaria(main: HTMLElement, g: number, codigo: numbe
   const destinos = await Promise.all(rs.map(async (r) => ({ r, p: await coordEscola(r.c).catch(() => null) })));
   if (!vivo(g)) return;
   const p = principal(e);
-  S = { escola: e, ponto, destinos, escolhidas: p ? [p.c] : [], arquivo: null, marcadas: new Set(), casas: null,
+  S = { escola: e, ponto, destinos, escolhidas: p ? [p.c] : [], buscaDestino: "", arquivo: null, marcadas: new Set(), casas: null,
     filtro: "conferir", procurando: null, erroLugares: false, desfazer: null, selecionada: null, area: null, medidas: null, velho: false, calculando: null };
   mapa = new MapaSecretaria(marcarAqui, cancelarMarcacao);
   raiz = h("article", { class: "secretaria" });
@@ -378,7 +403,7 @@ async function abrirArquivo(f: File): Promise<void> {
   erro("");
   try {
     const bytes = new Uint8Array(await f.arrayBuffer());
-    if (/\.json$/i.test(f.name)) return abrirTrabalho(s, bytes);
+    if (/\.json$/i.test(f.name)) return await abrirTrabalho(s, bytes); // await: o erro de um trabalho estragado cai no catch
     const planilha = await lerPlanilha(bytes, f.name);
     // a aba com mais linhas é quase sempre a dos alunos (a primeira pode ser um "Leia-me")
     const aba = planilha.abas.reduce((m, a, i) => (a.linhas.length > planilha.abas[m].linhas.length ? i : m), 0);
@@ -788,29 +813,111 @@ function atualizarMapa(enquadrar = false): void {
 // ---------- 4. para qual escola ----------
 
 function passoDestinos(s: Estado): HTMLElement {
-  if (!s.destinos.length) {
-    return passo(4, "Para qual escola iriam", true, h("p", null, "A ficha desta escola não tem escolas receptoras calculadas " +
-      "(sem estrada mapeada até elas). Sem destino, a página mostra só a distância de hoje."));
-  }
   const cheio = s.escolhidas.length >= MAX_RECEPTORAS;
+  const daFicha = s.destinos.some((d) => !d.extra);
   return passo(4, "Para qual escola iriam", Boolean(s.casas),
-    h("p", null, `As escolas mais perto que oferecem as etapas desta, pela ficha. A página marcou a mais perto; troque pela ` +
-      `que a proposta de fechamento indica. Marque até ${MAX_RECEPTORAS} para comparar.`),
-    h("ul", { class: "sec-destinos" }, s.destinos.map((d, i) => {
+    h("p", null, daFicha
+      ? "As escolas mais perto que oferecem as etapas desta, pela ficha. A página marcou a mais perto. Se a proposta de " +
+        `fechamento indica outra escola, marque-a aqui ou procure-a logo abaixo. Marque até ${MAX_RECEPTORAS} para comparar.`
+      : "A ficha desta escola não tem escolas receptoras calculadas (sem estrada mapeada até elas). Procure abaixo a escola " +
+        "que a proposta de fechamento indica; sem nenhuma, a página mostra só a distância de hoje."),
+    s.destinos.length ? h("ul", { class: "sec-destinos" }, s.destinos.map((d, i) => {
       const marcada = s.escolhidas.includes(d.r.c);
-      const caixaMarca = h("input", { type: "checkbox", id: `sec-d-${i}`, checked: marcada, disabled: (!marcada && cheio) || !d.p });
+      const caixaMarca = h("input", { type: "checkbox", id: `sec-d-${d.r.c}`, checked: marcada, disabled: (!marcada && cheio) || !d.p });
       caixaMarca.addEventListener("change", () => {
         s.escolhidas = caixaMarca.checked ? [...s.escolhidas, d.r.c] : s.escolhidas.filter((c) => c !== d.r.c);
         mudou();
       });
       const n = s.escolhidas.indexOf(d.r.c);
       const etapas = (d.r.etapas ?? []).length && !recebeTodas(d.r, s.escola) ? " · não oferece todas as etapas desta" : "";
-      return h("li", null, caixaMarca, h("label", { for: `sec-d-${i}` },
+      const onde = d.extra
+        ? ` · ${d.r.m ?? ""} · escolhida pela Secretaria${d.p ? ` · ${kmTxt(haversineKm(s.ponto[0], s.ponto[1], d.p[0], d.p[1]))} em linha reta desta escola` : ""}`
+        : ` · ${kmTxt(d.r.km / 2)} pela estrada a partir desta escola`;
+      return h("li", null, caixaMarca, h("label", { for: `sec-d-${d.r.c}` },
         n >= 0 ? h("span", { class: "sec-rec-num" }, String(n + 1)) : null,
         ` ${nomeEscola(d.r.n)}`, h("span", { class: "sec-rec-info" },
-          ` · ${d.r.rural ? "rural" : "urbana"} · ${kmTxt(d.r.km / 2)} pela estrada a partir desta escola${etapas}` +
-          `${d.p ? "" : " · sem coordenada pública"}`)));
-    })));
+          ` · ${d.r.rural ? "rural" : "urbana"}${onde}${etapas}${d.p ? "" : " · sem coordenada pública"}`)),
+        d.extra ? h("button", { type: "button", class: "botao-texto sec-tirar", id: `sec-tirar-${d.r.c}`, "aria-label": `Tirar ${nomeEscola(d.r.n)} da lista`,
+          onclick: () => tirarDestino(s, i) }, "tirar da lista") : null);
+    })) : null,
+    outraEscola(s));
+}
+
+/** A busca de outra escola: o campo e a lista de achadas são desenhados aqui, sem redesenhar a página a cada letra. */
+function outraEscola(s: Estado): HTMLElement {
+  const uf = Math.floor(s.escola.c / 1_000_000);
+  const saida = h("div", { id: "sec-outra-res", class: "sec-outra-res" });
+  const campo = h("input", { type: "search", id: "sec-outra", autocomplete: "off", value: s.buscaDestino,
+    "aria-describedby": "sec-outra-ajuda", "aria-controls": "sec-outra-res" }) as HTMLInputElement;
+  let vez = 0;
+  const procurar = async () => {
+    const minha = ++vez;
+    const q = s.buscaDestino.trim();
+    if (q.length < 3) {
+      saida.replaceChildren(q ? h("p", { class: "sec-ajuda" }, "Escreva ao menos 3 letras ou 4 números.") : "");
+      return;
+    }
+    saida.replaceChildren(h("p", { class: "sec-ajuda" }, "Procurando..."));
+    let achadas: Achada[];
+    try {
+      const [lista, coords] = await Promise.all([escolasDaUf(uf), coordsUf.get(uf) ?? Promise.resolve({} as Record<string, [number, number]>)]);
+      const excluir = new Set([s.escola.c, ...s.destinos.map((d) => d.r.c)]);
+      achadas = buscarEscolas(lista, q, { municipio: s.escola.m, excluir, km: (c) => {
+        const p = coords[String(c)];
+        return p ? haversineKm(s.ponto[0], s.ponto[1], p[0], p[1]) : null;
+      } });
+    } catch {
+      if (minha === vez) saida.replaceChildren(h("p", { class: "aviso" }, "Não consegui baixar a lista de escolas. Confira a internet e escreva de novo."));
+      return;
+    }
+    if (minha !== vez) return; // a pessoa já escreveu outra coisa
+    const faltamEtapas = (e: EscolaDaUf) => Object.keys(s.escola.e).filter((x) => !e.etapas.includes(x)).map((x) => ETAPA_ROTULO[x] ?? x);
+    saida.replaceChildren(achadas.length ? h("ul", { class: "sec-outra-lista" }, achadas.map((a) => {
+      const faltam = faltamEtapas(a.e);
+      return h("li", null, h("button", { type: "button", class: "botao secundario", onclick: () => void usarOutra(s, a.e) }, "Usar esta"),
+        ` ${nomeEscola(a.e.n)}`, h("span", { class: "sec-rec-info" },
+          ` · ${a.e.m} · ${a.e.rural ? "rural" : "urbana"} · código ${a.e.c}` +
+          (a.km !== null ? ` · ${kmTxt(a.km)} em linha reta desta escola` : "") + (faltam.length ? ` · não oferece ${listaPt(faltam)}` : "")));
+    })) : h("p", { class: "sec-ajuda" }, `Nenhuma escola pública ativa de ${UF_NOME[s.escola.uf] ?? s.escola.uf} com esse nome ou código.`));
+    anunciar(achadas.length ? `${plural(achadas.length, "escola achada", "escolas achadas")}.` : "Nenhuma escola achada.");
+  };
+  campo.addEventListener("input", () => {
+    s.buscaDestino = campo.value;
+    void procurar();
+  });
+  if (s.buscaDestino.trim()) void procurar();
+  return h("div", { class: "sec-outra" },
+    h("label", { for: "sec-outra" }, "A escola da proposta não está na lista? Procure pelo nome ou pelo código INEP:"),
+    campo,
+    h("p", { id: "sec-outra-ajuda", class: "sec-ajuda" }, `Entre as escolas públicas ativas de ${UF_NOME[s.escola.uf] ?? s.escola.uf}, ` +
+      "pelo Censo Escolar do INEP; as do mesmo município aparecem primeiro."),
+    saida);
+}
+
+async function usarOutra(s: Estado, e: EscolaDaUf): Promise<void> {
+  const d = await destinoExtra(e, s.escola.uf);
+  if (S !== s) return;
+  const nome = nomeEscola(e.n);
+  if (!d.p) {
+    anunciar(`${nome} não tem coordenada pública no Catálogo de Escolas do INEP, e sem ela não dá para medir a estrada.`);
+    return;
+  }
+  if (!s.destinos.some((x) => x.r.c === e.c)) s.destinos.push(d);
+  const cabe = s.escolhidas.length < MAX_RECEPTORAS;
+  if (cabe && !s.escolhidas.includes(e.c)) s.escolhidas.push(e.c);
+  s.buscaDestino = "";
+  mudou();
+  document.getElementById(`sec-d-${e.c}`)?.focus();
+  anunciar(cabe ? `${nome} entrou na lista e foi marcada para comparar.`
+    : `${nome} entrou na lista sem marcar: já há ${MAX_RECEPTORAS} escolas marcadas. Desmarque uma para comparar esta.`);
+}
+
+function tirarDestino(s: Estado, i: number): void {
+  const [d] = s.destinos.splice(i, 1);
+  s.escolhidas = s.escolhidas.filter((c) => c !== d.r.c);
+  mudou();
+  document.getElementById("sec-outra")?.focus();
+  anunciar(`${nomeEscola(d.r.n)} saiu da lista.`);
 }
 
 // ---------- 5. o resultado ----------
@@ -920,6 +1027,14 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
   }).length;
   const chaoHoje = chao((i) => s.medidas![i].hoje);
   const chaoDepois = destinos.map((_, j) => chao((i) => s.medidas![i].depois[j]));
+  // tempo de ônibus escolar, com as velocidades declaradas da ficha (grafo.py): mediana e quem passa de 1 e de 2 horas
+  const minHoje = resumir(idx.map((i) => s.medidas![i].hoje.min));
+  const minDepois = destinos.map((_, j) => resumir(idx.map((i) => s.medidas![i].depois[j]?.min ?? null)));
+  const cercaDe = (r: Resumo) => (r.mediana === null ? "" : ` (cerca de ${horas(r.mediana)} de ônibus)`);
+  const acima = (r: (i: number) => Rota | undefined, min: number) => idx.filter((i) => (r(i)?.min ?? 0) > min).length;
+  const linhaTempo = (rotulo: string, min: number) => h("tr", null, h("th", { scope: "row" }, rotulo),
+    h("td", null, mil(acima((i) => s.medidas![i].hoje, min))),
+    ...destinos.map((_, j) => h("td", null, mil(acima((i) => s.medidas![i].depois[j], min)))));
   const etapasFaltam = (d: Destino) => Object.keys(e.e).filter((x) => !(d.r.etapas ?? []).includes(x)).map((x) => ETAPA_ROTULO[x] ?? x);
   return h("section", { class: "sec-papel", "aria-labelledby": "sec-papel-t" },
     h("h3", { id: "sec-papel-t" }, `Distância entre a casa e a escola: ${nomeEscola(e.n)}`),
@@ -942,9 +1057,9 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
       ` (sem localização ou ${foraDaConta === 1 ? "deixada" : "deixadas"} de fora pela Secretaria).`) : null,
     pequeno ? h("p", null, `Com menos de ${MIN_GRUPO} crianças, este resumo não mostra a distância típica: com tão poucas, ` +
       "uma criança a mais ou a menos a muda muito. Veja a tabela.") : h("ul", null,
-      h("li", null, `Hoje, até a ${nomeEscola(e.n)}: metade das crianças tem até ${mediana(rHoje)} de estrada por dia.`),
+      h("li", null, `Hoje, até a ${nomeEscola(e.n)}: metade das crianças tem até ${mediana(rHoje)} de estrada por dia${cercaDe(minHoje)}.`),
       destinos.map((d, j) => h("li", null, `Se forem para a ${nomeEscola(d.r.n)} (${j + 1}): metade teria até ${mediana(rDepois[j])} ` +
-        `de estrada por dia${rDepois[j].p75 !== null ? `, e um quarto delas mais de ${kmTxt(rDepois[j].p75!)}` : ""}; ` +
+        `de estrada por dia${cercaDe(minDepois[j])}${rDepois[j].p75 !== null ? `, e um quarto delas mais de ${kmTxt(rDepois[j].p75!)}` : ""}; ` +
         `${mil(mais10[j])} passariam a ter pelo menos 10 km a mais por dia.`))),
     h("div", { class: "tabela-rolagem" }, h("table", { class: "quadro" },
       h("caption", null, "Crianças por faixa de distância por dia (ida e volta)"),
@@ -955,11 +1070,14 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
           ...rDepois.map((r) => h("td", null, semRota(r)))),
         h("tr", { class: "sec-total" }, h("th", { scope: "row" }, "Total"), h("td", null, mil(n)), ...rDepois.map(() => h("td", null, mil(n)))),
         h("tr", null, h("th", { scope: "row" }, "Com mais da metade do caminho em estrada de chão"),
-          h("td", null, mil(chaoHoje)), ...chaoDepois.map((c) => h("td", null, mil(c))))))),
+          h("td", null, mil(chaoHoje)), ...chaoDepois.map((c) => h("td", null, mil(c)))),
+        linhaTempo("Com mais de 1 hora de ônibus por dia", 60),
+        linhaTempo("Com mais de 2 horas de ônibus por dia", 120)))),
     h("p", { class: "sec-papel-metodo" }, "Como foi medido: menor caminho pelo mapa de estradas do OpenStreetMap (colaboradores do " +
       "OpenStreetMap), da estrada mais perto da casa à estrada mais perto da escola, ida e volta. É o mínimo: o transporte " +
-      "escolar passa por outras casas e faz o caminho maior. A distância não diz o meio (transporte escolar, a pé, de " +
-      "barco) nem o tempo. “Estrada de chão”: como está marcada no mapa, que nem sempre diz. “Sem rota”: casa ou escola a mais de 1 km da estrada " +
+      "escolar passa por outras casas e faz o caminho maior. O tempo é o de um ônibus escolar sem paradas, com " +
+      "velocidade por tipo de estrada (no asfalto, de 15 a 80 km/h; na estrada de chão, de 10 a 35 km/h, conforme o piso); " +
+      "também é o mínimo, e quem vai a pé ou de barco leva outro tempo. “Estrada de chão”: como está marcada no mapa, que nem sempre diz. “Sem rota”: casa ou escola a mais de 1 km da estrada " +
       "mapeada, ou sem ligação por estrada (travessia de rio, por exemplo). A localização pelo nome do lugar aponta o " +
       "povoado, o córrego ou a rua, não a casa, e costuma errar algumas centenas de metros. Os endereços e a localização das crianças ficaram no computador da Secretaria."),
     h("p", { class: "sec-papel-metodo" }, "Escola em Pauta: ferramenta não oficial, feita por estudantes da FIAP. " +
@@ -970,7 +1088,7 @@ function tabelaCriancas(s: Estado, idx: number[], destinos: Destino[]): HTMLElem
   const casas = s.casas!;
   const ms = s.medidas!;
   const kmCel = (r: Rota | undefined) => (r?.km === null || r?.km === undefined ? h("td", { class: "sec-sem" }, r?.aviso ? "sem rota" : "—")
-    : h("td", { class: "num" }, kmTxt(r.km)));
+    : h("td", { class: "num" }, kmTxt(r.km), r.min !== null ? h("span", { class: "sec-min" }, ` · ${horas(r.min)}`) : null));
   const ordenados = [...idx].sort((a, b) => (aumento(ms[b], 0) ?? -1) - (aumento(ms[a], 0) ?? -1));
   return h("details", { class: "sec-criancas nao-imprime", open: true },
     h("summary", null, "Por criança (só nesta tela; não vai para o impresso)"),
@@ -1002,6 +1120,7 @@ function baixar(nome: string, conteudo: BlobPart, tipo: string): void {
 }
 
 const num = (x: number | null | undefined) => (x === null || x === undefined ? "" : x.toFixed(1).replace(".", ","));
+const minutos = (x: number | null | undefined) => (x === null || x === undefined ? "" : String(Math.round(x)));
 
 /** CSV para o Excel brasileiro: ponto e vírgula, vírgula decimal e a marca de UTF-8 (sem ela o Excel troca os acentos). */
 function baixarCsv(s: Estado, destinos: Destino[]): void {
@@ -1012,8 +1131,9 @@ function baixarCsv(s: Estado, destinos: Destino[]): void {
   // desarma. Só nos campos de texto: os números que a página gera (coordenada, km) continuam números
   const texto = (t: string) => campo(/^[=+\-@\t\r]/.test(t) ? `'${t}` : t);
   const cab = ["Linha da planilha", "Identificação", "Endereço", "Como foi localizada", "Latitude", "Longitude",
-    "Hoje: km por dia", "Hoje: km de chão", ...destinos.flatMap((d, j) => [`Escola ${j + 1} (${nomeEscola(d.r.n)}): km por dia`,
-      `Escola ${j + 1}: km de chão`, `Escola ${j + 1}: a mais por dia`]), "Observação"];
+    "Hoje: km por dia", "Hoje: km de chão", "Hoje: minutos de ônibus por dia",
+    ...destinos.flatMap((d, j) => [`Escola ${j + 1} (${nomeEscola(d.r.n)}): km por dia`, `Escola ${j + 1}: km de chão`,
+      `Escola ${j + 1}: minutos de ônibus por dia`, `Escola ${j + 1}: km a mais por dia`]), "Observação"];
   const linhas = casas.map((k, i) => {
     const m = ms[i];
     const obs = k.fora ? `deixada de fora: ${k.fora}` : !k.ponto ? "sem localização" : m?.hoje.aviso ?? "";
@@ -1021,7 +1141,8 @@ function baixarCsv(s: Estado, destinos: Destino[]): void {
       : k.opcoes.length > 1 ? (k.ok ? "nome do lugar, escolhido entre vários" : "nome do lugar, em dúvida entre vários")
       : `nome do lugar: ${nivelLegivel(k.nivel)}`;
     const numeros = [k.ponto ? k.ponto[0].toFixed(6).replace(".", ",") : "", k.ponto ? k.ponto[1].toFixed(6).replace(".", ",") : "",
-      num(m?.hoje.km), num(m?.hoje.chao), ...destinos.flatMap((_, j) => [num(m?.depois[j]?.km), num(m?.depois[j]?.chao), num(m ? aumento(m, j) : null)])];
+      num(m?.hoje.km), num(m?.hoje.chao), minutos(m?.hoje.min),
+      ...destinos.flatMap((_, j) => [num(m?.depois[j]?.km), num(m?.depois[j]?.chao), minutos(m?.depois[j]?.min), num(m ? aumento(m, j) : null)])];
     return [String(k.linha), texto(k.id ?? ""), texto(k.endereco), texto(como), ...numeros, texto(obs)].join(";");
   });
   baixar(`distancias-${s.escola.c}.csv`, "﻿" + [cab.map(campo).join(";"), ...linhas].join("\r\n") + "\r\n", "text/csv;charset=utf-8");
@@ -1032,18 +1153,21 @@ interface Trabalho {
   versao: 1;
   escola: number;
   escolhidas: number[];
+  /** As escolas de destino que a Secretaria procurou fora das receptoras da ficha (opcional: trabalho antigo não tem). */
+  extras?: number[];
   // sem "suspeita": é recalculada ao abrir
   casas: Pick<Casa, "linha" | "id" | "endereco" | "cidade" | "uf" | "ponto" | "como" | "nivel" | "opcoes" | "ok" | "fora" | "notaCoord" | "escola" | "inep">[];
 }
 
 function salvarTrabalho(s: Estado): void {
   const t: Trabalho = { formato: "escola-em-pauta/secretaria", versao: 1, escola: s.escola.c, escolhidas: s.escolhidas,
+    extras: s.destinos.filter((d) => d.extra).map((d) => d.r.c),
     casas: s.casas!.map(({ linha, id, endereco, cidade, uf, ponto, como, nivel, opcoes, ok, fora, notaCoord, escola, inep }) =>
       ({ linha, id, endereco, cidade, uf, ponto, como, nivel, opcoes, ok, fora, notaCoord, escola, inep })) };
   baixar(`trabalho-secretaria-${s.escola.c}.json`, JSON.stringify(t), "application/json");
 }
 
-function abrirTrabalho(s: Estado, bytes: Uint8Array): void {
+async function abrirTrabalho(s: Estado, bytes: Uint8Array): Promise<void> {
   let t: Trabalho;
   try {
     t = JSON.parse(new TextDecoder().decode(bytes));
@@ -1056,8 +1180,24 @@ function abrirTrabalho(s: Estado, bytes: Uint8Array): void {
     (k.ponto === null || (Array.isArray(k.ponto) && k.ponto.length === 2 && k.ponto.every(Number.isFinite))) &&
     (k.como === null || k.como === "planilha" || k.como === "nome" || k.como === "mapa") && (k.fora === null || typeof k.fora === "string") &&
     nivelValido(k.nivel) && Array.isArray(k.opcoes) && k.opcoes.every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)) && typeof k.ok === "boolean");
-  if (!ok) throw new ErroPlanilha("o trabalho salvo está corrompido ou foi editado à mão");
+  const extras = t.extras ?? [];
+  if (!ok || !Array.isArray(extras) || !extras.every(Number.isInteger)) throw new ErroPlanilha("o trabalho salvo está corrompido ou foi editado à mão");
   if (t.escola !== s.escola.c) throw new ErroPlanilha(`este trabalho é de outra escola (código ${t.escola}); abra a página dela primeiro`);
+  // as escolas que a Secretaria procurou voltam pela lista da UF (nome, etapas) e pelo Catálogo do INEP (coordenada)
+  const faltam = extras.filter((c) => !s.destinos.some((d) => d.r.c === c));
+  if (faltam.length) {
+    let lista: EscolaDaUf[];
+    try {
+      lista = await escolasDaUf(Math.floor(s.escola.c / 1_000_000));
+    } catch {
+      throw new ErroPlanilha("faltou internet para trazer a lista de escolas; religue-a e abra o trabalho de novo");
+    }
+    for (const c of faltam) {
+      const e = lista.find((x) => x.c === c);
+      if (e) s.destinos.push(await destinoExtra(e, s.escola.uf));
+    }
+    if (S !== s) return;
+  }
   s.arquivo = null;
   s.casas = t.casas.map((k) => ({ ...k, suspeita: null, coord: k.como === "planilha" && k.ponto ? [k.ponto[0], k.ponto[1]] : null }));
   marcarSuspeitas(s);

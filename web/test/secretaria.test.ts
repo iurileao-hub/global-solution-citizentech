@@ -2,7 +2,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import {
-  aumento, caixa, dentroDa, faixa, longeDaEscola, quantil, resumir, ROTULO_FAIXA,
+  aumento, buscarEscolas, caixa, dentroDa, type DocNomes, faixa, lerNomes, longeDaEscola, quantil, resumir, ROTULO_FAIXA,
 } from "../src/nucleo/secretaria";
 import type { Rota } from "../src/nucleo/rota";
 
@@ -42,5 +42,37 @@ describe("modo Secretaria", () => {
     expect(dentroDa(b, [-5.0, -40.65])).toBe(false);
     expect(longeDaEscola([-5.5, -40.6], [-5.5, -40.6])).toBe(false);
     expect(longeDaEscola([-5.8, -40.6], [-5.5, -40.6])).toBe(true); // ~33 km
+  });
+});
+
+describe("outra escola de destino", () => {
+  const doc: DocNomes = {
+    municipios: ["Crateús", "Novo Oriente"], colunas: ["c", "n", "m", "rural", "etapas"],
+    escolas: [
+      [23000001, "EEF JOSÉ DE ALENCAR", 1, 0, "pif"],
+      [23000002, "ESCOLA MUNICIPAL JOSE BONIFACIO", 0, 0, "if"],
+      [23000003, "EMEIEF SÃO JOSÉ", 1, 1, "cpi"],
+      [23099999, "E E M LICEU", 1, 0, "m"],
+    ],
+  };
+  const lista = lerNomes(doc);
+  const km: Record<number, number> = { 23000001: 12, 23000002: 3, 23000003: 30 };
+  const o = { municipio: "Novo Oriente", excluir: new Set<number>(), km: (c: number) => km[c] ?? null };
+
+  it("lê município, zona e etapas", () => {
+    expect(lista[2]).toMatchObject({ m: "Novo Oriente", rural: true, etapas: ["creche", "pre_escola", "anos_iniciais"] });
+    expect(lista[0].chave).toEqual(["EEF", "JOSE", "ALENCAR"]); // sem acento e sem "de"
+  });
+
+  it("acha pelo começo das palavras, sem acento, e põe o mesmo município primeiro", () => {
+    expect(buscarEscolas(lista, "josé", o).map((a) => a.e.c)).toEqual([23000001, 23000003, 23000002]);
+    expect(buscarEscolas(lista, "mun jos", o).map((a) => a.e.c)).toEqual([23000002]);
+    expect(buscarEscolas(lista, "s", o).map((a) => a.e.c)).toEqual([23000003]); // "s" não vira "são": acompanha a digitação
+  });
+
+  it("acha pelo código e respeita quem já está na lista", () => {
+    expect(buscarEscolas(lista, "2309", o).map((a) => a.e.c)).toEqual([23099999]);
+    expect(buscarEscolas(lista, "josé", { ...o, excluir: new Set([23000001]) }).map((a) => a.e.c)).toEqual([23000003, 23000002]);
+    expect(buscarEscolas(lista, "de", o)).toEqual([]); // só palavra de ligação: nada a procurar
   });
 });

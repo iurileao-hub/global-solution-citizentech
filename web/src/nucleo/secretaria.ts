@@ -89,3 +89,68 @@ export function aumento(m: Medidas, i: number): number | null {
   const b = m.depois[i]?.km ?? null;
   return a === null || b === null ? null : b - a;
 }
+
+// ---------- outra escola de destino (a que a proposta de fechamento cita) ----------
+
+/** As letras das etapas em malha/escolas/nomes-<UF>.json (scripts/exportar_escolas_web.py, LETRA_ETAPA). */
+export const LETRA_ETAPA: Readonly<Record<string, string>> = {
+  c: "creche", p: "pre_escola", i: "anos_iniciais", f: "anos_finais", m: "medio",
+};
+
+export interface DocNomes {
+  municipios: string[];
+  colunas: string[];
+  escolas: [number, string, number, number, string][];
+}
+
+export interface EscolaDaUf {
+  c: number;
+  n: string;
+  m: string;
+  rural: boolean;
+  etapas: string[];
+  /** O nome normalizado, para a busca. */
+  chave: string[];
+}
+
+/** Maiúsculas sem acento, sem pontuação e sem "de/da/e". Sem expandir abreviação: quem digita "s" ainda vai
+ * escrever "santa" ou "sao", e a busca acompanha letra a letra. */
+export function palavrasDoNome(s: string): string[] {
+  return s.toUpperCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9]+/g, " ")
+    .split(" ").filter((w) => w && !LIGACAO.has(w));
+}
+const LIGACAO = new Set(["DE", "DO", "DA", "DOS", "DAS", "E"]);
+
+export function lerNomes(doc: DocNomes): EscolaDaUf[] {
+  return doc.escolas.map(([c, n, m, rural, letras]) => ({
+    c, n, m: doc.municipios[m] ?? "", rural: rural === 1,
+    etapas: [...letras].map((l) => LETRA_ETAPA[l]).filter(Boolean), chave: palavrasDoNome(n),
+  }));
+}
+
+export interface Achada {
+  e: EscolaDaUf;
+  /** Linha reta até a escola de hoje (null: sem coordenada). */
+  km: number | null;
+}
+
+/**
+ * Busca por nome ou código INEP. Pelo código: os dígitos digitados são o começo do código. Pelo nome: cada palavra
+ * digitada tem de ser o começo de uma palavra do nome ("mun jose" acha "Escola Municipal José de Alencar").
+ * Ordem: o mesmo município da escola de hoje primeiro (é onde a proposta quase sempre aponta), depois a mais perto.
+ */
+export function buscarEscolas(lista: readonly EscolaDaUf[], consulta: string, o: {
+  municipio: string; excluir: ReadonlySet<number>; km: (c: number) => number | null; max?: number;
+}): Achada[] {
+  const digitos = consulta.replace(/\D/g, "");
+  const porCodigo = digitos.length >= 4 && !/[a-zA-ZÀ-ÿ]/.test(consulta);
+  const termos = palavrasDoNome(consulta);
+  if (!porCodigo && !termos.length) return [];
+  const casa = (e: EscolaDaUf) => porCodigo ? String(e.c).startsWith(digitos)
+    : termos.every((t) => e.chave.some((w) => w.startsWith(t)));
+  return lista.filter((e) => !o.excluir.has(e.c) && casa(e))
+    .map((e) => ({ e, km: o.km(e.c) }))
+    .sort((a, b) => Number(b.e.m === o.municipio) - Number(a.e.m === o.municipio) ||
+      (a.km ?? Infinity) - (b.km ?? Infinity) || a.e.n.localeCompare(b.e.n))
+    .slice(0, o.max ?? 8);
+}
