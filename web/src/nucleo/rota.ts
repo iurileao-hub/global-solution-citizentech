@@ -45,7 +45,7 @@ export function lerMalha(buf: ArrayBuffer | Uint8Array): Malha {
   const lon = Float64Array.from(i32(n), (x) => x / 1e7);
   const ordem = u32(n), ini = u32(n + 1), alvo = u32(m);
   const kmh = u8.subarray(p, p + m); p += m;
-  const chao = u8.slice(p, p + m);
+  const chao = Uint8Array.from(u8.subarray(p, p + m));  // cópia; e nunca um Buffer do Node
   const km = new Float64Array(m), min = new Float64Array(m);
   for (let a = 0; a < n; a++) {
     for (let e = ini[a]; e < ini[a + 1]; e++) {

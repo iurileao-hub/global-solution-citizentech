@@ -1,0 +1,175 @@
+{
+ "fontes_sha256": {
+  "src/escola_em_pauta/blocos.py": "e560ec625e663b76c5a9f6f12b5163a27b6a5675a574d18b1580391849eb001d",
+  "src/escola_em_pauta/grafo.py": "85a3d2098e7f94139fae58dd08abecf70a2f43c0f9f0c15248614a2e44bf8ecf"
+ },
+ "casos": [
+  {
+   "nome": "PB 25036831",
+   "bbox": [
+    -7.85,
+    -38.09,
+    -7.78,
+    -38.03
+   ],
+   "blocos": [
+    "-32_-153.epb.gz"
+   ],
+   "esperado": "esperado_PB_25036831.epm.gz",
+   "nos": 5726
+  },
+  {
+   "nome": "RS 43116477",
+   "bbox": [
+    -29.71,
+    -50.6,
+    -29.63,
+    -50.56
+   ],
+   "blocos": [
+    "-119_-203.epb.gz"
+   ],
+   "esperado": "esperado_RS_43116477.epm.gz",
+   "nos": 5098
+  },
+  {
+   "nome": "SE 28008596",
+   "bbox": [
+    -10.82,
+    -37.58,
+    -10.77,
+    -37.53
+   ],
+   "blocos": [
+    "-44_-151.epb.gz"
+   ],
+   "esperado": "esperado_SE_28008596.epm.gz",
+   "nos": 4707
+  },
+  {
+   "nome": "CE 23030550",
+   "bbox": [
+    -4.22,
+    -40.5,
+    -4.14,
+    -40.42
+   ],
+   "blocos": [
+    "-17_-162.epb.gz"
+   ],
+   "esperado": "esperado_CE_23030550.epm.gz",
+   "nos": 6387
+  },
+  {
+   "nome": "bloco inventado",
+   "bbox": [
+    -15.002,
+    -47.003,
+    -14.998,
+    -46.999
+   ],
+   "blocos": [
+    "sintetico.epb.gz"
+   ],
+   "esperado": "esperado_sintetico.epm.gz",
+   "nos": 7
+  },
+  {
+   "nome": "dois blocos, ids fora de ordem",
+   "bbox": [
+    -15.002,
+    -47.003,
+    -14.998,
+    -46.999
+   ],
+   "blocos": [
+    "sintetico_a.epb.gz",
+    "sintetico_b.epb.gz"
+   ],
+   "esperado": "esperado_dois_blocos.epm.gz",
+   "nos": 7
+  },
+  {
+   "nome": "duas partes do mesmo tamanho",
+   "bbox": [
+    -15.002,
+    -47.003,
+    -14.998,
+    -46.999
+   ],
+   "blocos": [
+    "sintetico_gemeas.epb.gz"
+   ],
+   "esperado": "esperado_gemeas.epm.gz",
+   "nos": 3
+  }
+ ],
+ "sintetico_vias": [
+  {
+   "id": 5,
+   "ida": true,
+   "volta": true,
+   "piso": "não marcada",
+   "kmh": 25,
+   "nos": [
+    100,
+    101,
+    102
+   ],
+   "lat": [
+    -150000000,
+    -150001000,
+    -150002500
+   ],
+   "lon": [
+    -470000000,
+    -470000900,
+    -469999000
+   ]
+  },
+  {
+   "id": 9,
+   "ida": true,
+   "volta": false,
+   "piso": "sem pavimento",
+   "kmh": 25,
+   "nos": [
+    102,
+    7,
+    103
+   ],
+   "lat": [
+    -150002500,
+    -149990000,
+    -150010000
+   ],
+   "lon": [
+    -469999000,
+    -470010000,
+    -470020000
+   ]
+  },
+  {
+   "id": 8000000300,
+   "ida": false,
+   "volta": true,
+   "piso": "pavimentada",
+   "kmh": 60,
+   "nos": [
+    103,
+    13000000000,
+    13000000001
+   ],
+   "lat": [
+    -150010000,
+    -150015000,
+    -150020000
+   ],
+   "lon": [
+    -470020000,
+    -470025000,
+    -470030000
+   ]
+  }
+ ]
+}

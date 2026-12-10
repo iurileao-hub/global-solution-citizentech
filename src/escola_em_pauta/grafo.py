@@ -207,18 +207,29 @@ class Grafo:
         return melhor, haversine_km(lat, lon, *self.coord[melhor])
 
 
+def mao_da_via(tags: dict) -> tuple[bool, bool]:
+    """(ida, volta): a via pode ser percorrida no sentido do desenho? E no contrário?"""
+    mao = tags.get("oneway")  # "yes": só no sentido do desenho; "-1": só no contrário
+    return mao != "-1", mao not in ("yes", "true", "1")
+
+
 def construir(malha: dict) -> Grafo:
     """Transforma vias do OSM em lista de adjacência e mantém só a maior componente conexa."""
     coord = {int(k): tuple(v) for k, v in malha["nos"].items()}
+    vias = ((via["nodes"], *velocidade_kmh(via["tags"]), *mao_da_via(via["tags"])) for via in malha["vias"])
+    return construir_vias(vias, coord, malha.get("data_osm"))
+
+
+def construir_vias(vias, coord: dict[int, tuple[float, float]], data_osm: str | None = None) -> Grafo:
+    """O miolo de construir(), com a velocidade e a mão de cada via já lidas das etiquetas.
+
+    `vias`: (nós, km/h, piso, ida, volta) na ordem do arquivo do OSM. Os blocos da malha do site
+    (blocos.py) guardam as vias já assim, e montam o grafo por aqui: mesmo grafo, mesma ordem.
+    """
     adj: dict[int, list[tuple[int, float, float, bool]]] = {}
     km_por_piso: dict[str, float] = {}
-    for via in malha["vias"]:
-        tags = via["tags"]
-        kmh, piso = velocidade_kmh(tags)
-        mao = tags.get("oneway")  # "yes": só no sentido do desenho; "-1": só no contrário
-        ida = mao != "-1"
-        volta = mao not in ("yes", "true", "1")
-        nos = [n for n in via["nodes"] if n in coord]
+    for nos_via, kmh, piso, ida, volta in vias:
+        nos = [n for n in nos_via if n in coord]
         for a, b in zip(nos, nos[1:]):
             km = haversine_km(*coord[a], *coord[b])
             minutos = km / kmh * 60
@@ -233,7 +244,7 @@ def construir(malha: dict) -> Grafo:
     # Pedaços soltos (uma rua sem ligação mapeada) fariam a escola "grudar" num nó sem saída.
     maior = _maior_componente(adj)
     adj = {n: [e for e in viz if e[0] in maior] for n, viz in adj.items() if n in maior}
-    return Grafo(adj=adj, coord={n: coord[n] for n in adj}, km_por_piso=km_por_piso, data_osm=malha.get("data_osm"))
+    return Grafo(adj=adj, coord={n: coord[n] for n in adj}, km_por_piso=km_por_piso, data_osm=data_osm)
 
 
 def _maior_componente(adj: dict[int, list]) -> set[int]:
