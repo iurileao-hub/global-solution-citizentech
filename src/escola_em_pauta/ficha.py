@@ -53,9 +53,18 @@ MINUSCULAS = {"de", "da", "do", "das", "dos", "e", "em", "na", "no"}
 
 def nome_legivel(nome: str) -> str:
     """O Censo grava nomes em caixa alta e sem acento; devolvemos siglas em maiúscula e o resto capitalizado."""
+    # sigla com letras separadas ("E M E F", "C M E I": 1 nome em 10 no Censo) vira uma palavra só
+    partes: list[tuple[str, bool]] = []
+    ps = nome.split()
+    letra = lambda j: 0 <= j < len(ps) and len(ps[j]) == 1 and "A" <= ps[j] <= "Z"  # noqa: E731
+    for j, p in enumerate(ps):
+        if letra(j) and letra(j - 1):
+            partes[-1] = (partes[-1][0] + p, True)
+        else:
+            partes.append((p, letra(j) and letra(j + 1)))
     saida = []
-    for i, p in enumerate(nome.split()):
-        if p in SIGLAS or not any(c in "AEIOU" for c in p):
+    for i, (p, sigla) in enumerate(partes):
+        if sigla or p in SIGLAS or not any(c in "AEIOU" for c in p):
             saida.append(p)
         elif i > 0 and p.lower() in MINUSCULAS:
             saida.append(p.lower())

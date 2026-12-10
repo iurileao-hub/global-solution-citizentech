@@ -26,4 +26,10 @@ describe("formatação", () => {
     expect([km(24.9), km(9.96), km(10), km(2.65), km(0.99)]).toEqual(["24", "9,9", "10", "2,6", "0,9"]));
   it("percentual sem ',0' sobrando", () => expect([pct(0.02), pct(0.045), pct(0.35)]).toEqual(["2%", "4,5%", "35%"]));
   it("nome do Censo legível", () => expect(nomeLegivel("EMEF DURVAL MAXIMO DE SOUZA")).toBe("EMEF Durval Maximo de Souza"));
+  it("sigla com letras separadas vira uma palavra", () => {
+    expect(nomeLegivel("FRANCISCO SEVERIANO SOUSA E E F")).toBe("Francisco Severiano Sousa EEF");
+    expect(nomeLegivel("E M E F SAO JOSE")).toBe("EMEF Sao Jose");
+    expect(nomeLegivel("MARIA E JOSE")).toBe("Maria e Jose");
+    expect(nomeLegivel("C M E I A B C")).toBe("CMEIABC");
+  });
 });

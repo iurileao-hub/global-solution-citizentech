@@ -48,7 +48,7 @@ export class MapaSecretaria {
   private arrasto: { x: number; y: number; cx: number; cy: number; moveu: boolean } | null = null;
   private pendente = false;
 
-  constructor(private readonly aoMarcar: (p: Ponto) => void) {
+  constructor(private readonly aoMarcar: (p: Ponto) => void, private readonly aoCancelar: () => void = () => {}) {
     this.tela = h("canvas", { class: "sec-mapa-tela", tabindex: 0, role: "img",
       "aria-label": "Mapa das estradas da região, com a escola e as casas. Setas movem, mais e menos aproximam." });
     this.aviso = h("p", { class: "sec-mapa-aviso", "aria-live": "polite" });
@@ -174,6 +174,7 @@ export class MapaSecretaria {
         this.redesenhar();
       } else if (ev.key === "+" || ev.key === "=") this.zoom(1.6);
       else if (ev.key === "-") this.zoom(1 / 1.6);
+      else if (ev.key === "Escape" && this.marcando) this.aoCancelar();
       else if (ev.key === "Enter" && this.marcando) {
         const { w, alt } = this.tamanho();
         this.aoMarcar(this.paraPonto(w / 2, alt / 2));

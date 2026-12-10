@@ -29,10 +29,22 @@ const SIGLAS = new Set(("EMEF EEEFM CEEFMTI CEI EPM EEEM EMEI EMEIEF CMEI CEF CE
   "EEFM CIEP CE UE ETEC IF JI").split(" "));
 const MINUSCULAS = new Set("de da do das dos e em na no".split(" "));
 
+/** Sigla escrita com letras separadas ("E M E F", "C M E I": 1 nome de escola em 10 no Censo) vira uma
+ * palavra só. Letra isolada entre palavras ("Maria E José") não é sigla e segue o resto da regra. */
+function juntarSiglas(partes: string[]): [string, boolean][] {
+  const letra = (x: string | undefined) => x !== undefined && /^[A-Z]$/.test(x);
+  const saida: [string, boolean][] = [];
+  partes.forEach((p, i) => {
+    if (letra(p) && letra(partes[i - 1])) saida[saida.length - 1][0] += p;
+    else saida.push([p, letra(p) && letra(partes[i + 1])]);
+  });
+  return saida;
+}
+
 /** O Censo grava nomes em caixa alta; siglas ficam em maiúscula e o resto ganha a inicial maiúscula. */
 export function nomeLegivel(nome: string): string {
-  return nome.split(/\s+/).filter(Boolean).map((p, i) => {
-    if (SIGLAS.has(p) || !/[AEIOUÁÉÍÓÚÂÊÔÃÕÀ]/i.test(p)) return p;
+  return juntarSiglas(nome.split(/\s+/).filter(Boolean)).map(([p, sigla], i) => {
+    if (sigla || SIGLAS.has(p) || !/[AEIOUÁÉÍÓÚÂÊÔÃÕÀ]/i.test(p)) return p;
     if (i > 0 && MINUSCULAS.has(p.toLowerCase())) return p.toLowerCase();
     return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase();
   }).join(" ");

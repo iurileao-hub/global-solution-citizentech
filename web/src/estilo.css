@@ -752,5 +752,7 @@ input.sr:focus-visible + .sec-zona { outline: 3px solid var(--rio); outline-offs
 .sec-opcoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
 .sec-opcao { font: inherit; font-size: 0.92rem; padding: 0.25rem 0.6rem; min-height: 2.3rem; border: 1px solid var(--ocre); background: var(--ocre-claro);
   color: var(--tinta); cursor: pointer; border-radius: 2px; }
-.sec-opcao.atual { border-width: 2px; font-weight: 700; }
-.sec-opcao[aria-pressed="true"] { background: var(--ocre); color: var(--papel); }
+.sec-opcao.palpite { border-style: dashed; border-width: 2px; }
+.sec-opcao.escolhida { background: var(--ocre); color: var(--papel); border-width: 2px; font-weight: 700; }
+.sec-guardar { margin-top: 1.2rem; border-top: 1px solid var(--fio); padding-top: 0.6rem; }
+.sec-papel .sec-total th, .sec-papel .sec-total td { border-top: 2px solid var(--tinta); font-weight: 700; }
