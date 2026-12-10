@@ -27,7 +27,7 @@ import type { Bbox } from "../nucleo/blocos";
 import type { Escola, Receptora } from "../nucleo/respostas";
 import type { Rota } from "../nucleo/rota";
 import {
-  aumento, caixa, contagemImpressa, longeDaEscola, MIN_GRUPO, type Medidas, type Ponto, ROTULO_FAIXA, resumir,
+  aumento, caixa, longeDaEscola, MIN_GRUPO, type Medidas, type Ponto, ROTULO_FAIXA, resumir,
   type Resumo,
 } from "../nucleo/secretaria";
 import { carregando } from "./componentes";
@@ -893,7 +893,8 @@ function resultado(s: Estado): HTMLElement {
     tabelaCriancas(s, idx, destinos));
 }
 
-/** O que vai para o processo: só faixas, sem pontos, sem máximo, e nada de faixa de grupo pequeno. */
+/** O que vai para o processo: só faixas, sem pontos e sem máximo. Contagens exatas (Iúri, 10/12: o documento é da
+ * Secretaria, no processo dela; a supressão "menos de 5" era desfazível por subtração do total). */
 function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois: Resumo[], idx: number[]): HTMLElement {
   const e = s.escola;
   const hoje = new Date().toLocaleDateString("pt-BR");
@@ -903,10 +904,10 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
   const comoPlanilha = idx.length - comoMapa - comoNome;
   const foraDaConta = s.casas!.length - idx.length;
   const linhaFaixa = (rotulo: string, k: number) =>
-    h("tr", null, h("th", { scope: "row" }, rotulo), h("td", null, contagemImpressa(rHoje.porFaixa[k])),
-      ...rDepois.map((r) => h("td", null, contagemImpressa(r.porFaixa[k]))));
+    h("tr", null, h("th", { scope: "row" }, rotulo), h("td", null, mil(rHoje.porFaixa[k])),
+      ...rDepois.map((r) => h("td", null, mil(r.porFaixa[k]))));
   const mediana = (r: Resumo) => (r.mediana === null ? "sem rota" : kmTxt(r.mediana));
-  const semRota = (r: Resumo) => (r.semRota ? contagemImpressa(r.semRota) : "0");
+  const semRota = (r: Resumo) => (r.semRota ? mil(r.semRota) : "0");
   const mais10 = destinos.map((_, j) => idx.filter((i) => (aumento(s.medidas![i], j) ?? 0) >= 10).length);
   const palpites = idx.filter((i) => aConferir(s.casas![i], s.ponto)).length;
   // mais da metade do caminho em estrada de chão (o dado vem da malha: estradas marcadas como de terra)
@@ -937,11 +938,11 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
     foraDaConta ? h("p", null, `Da lista da Secretaria, ${plural(foraDaConta, "criança não entrou", "crianças não entraram")} na conta` +
       ` (sem localização ou ${foraDaConta === 1 ? "deixada" : "deixadas"} de fora pela Secretaria).`) : null,
     pequeno ? h("p", null, `Com menos de ${MIN_GRUPO} crianças, este resumo não mostra a distância típica: com tão poucas, ` +
-      "os números apontariam casas.") : h("ul", null,
+      "uma criança a mais ou a menos a muda muito. Veja a tabela.") : h("ul", null,
       h("li", null, `Hoje, até a ${nomeEscola(e.n)}: metade das crianças tem até ${mediana(rHoje)} de estrada por dia.`),
       destinos.map((d, j) => h("li", null, `Se forem para a ${nomeEscola(d.r.n)} (${j + 1}): metade teria até ${mediana(rDepois[j])} ` +
         `de estrada por dia${rDepois[j].p75 !== null ? `, e um quarto delas mais de ${kmTxt(rDepois[j].p75!)}` : ""}; ` +
-        `${contagemImpressa(mais10[j])} passariam a ter pelo menos 10 km a mais por dia.`))),
+        `${mil(mais10[j])} passariam a ter pelo menos 10 km a mais por dia.`))),
     h("div", { class: "tabela-rolagem" }, h("table", { class: "quadro" },
       h("caption", null, "Crianças por faixa de distância por dia (ida e volta)"),
       h("thead", null, h("tr", null, h("th", { scope: "col" }, "Por dia"), h("th", { scope: "col" }, "Hoje"),
@@ -951,14 +952,13 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
           ...rDepois.map((r) => h("td", null, semRota(r)))),
         h("tr", { class: "sec-total" }, h("th", { scope: "row" }, "Total"), h("td", null, mil(n)), ...rDepois.map(() => h("td", null, mil(n)))),
         h("tr", null, h("th", { scope: "row" }, "Com mais da metade do caminho em estrada de chão"),
-          h("td", null, contagemImpressa(chaoHoje)), ...chaoDepois.map((c) => h("td", null, contagemImpressa(c))))))),
+          h("td", null, mil(chaoHoje)), ...chaoDepois.map((c) => h("td", null, mil(c))))))),
     h("p", { class: "sec-papel-metodo" }, "Como foi medido: menor caminho pelo mapa de estradas do OpenStreetMap (colaboradores do " +
       "OpenStreetMap), da estrada mais perto da casa à estrada mais perto da escola, ida e volta. É o mínimo: o transporte " +
       "escolar passa por outras casas e faz o caminho maior. A distância não diz o meio (transporte escolar, a pé, de " +
       "barco) nem o tempo. “Estrada de chão”: como está marcada no mapa, que nem sempre diz. “Sem rota”: casa ou escola a mais de 1 km da estrada " +
       "mapeada, ou sem ligação por estrada (travessia de rio, por exemplo). A localização pelo nome do lugar aponta o " +
-      "povoado, o córrego ou a rua, não a casa, e costuma errar algumas centenas de metros. Nas faixas de distância, 1 a 4 crianças aparecem como " +
-      "“menos de 5”. Os endereços e a localização das crianças ficaram no computador da Secretaria."),
+      "povoado, o córrego ou a rua, não a casa, e costuma errar algumas centenas de metros. Os endereços e a localização das crianças ficaram no computador da Secretaria."),
     h("p", { class: "sec-papel-metodo" }, "Escola em Pauta: ferramenta não oficial, feita por estudantes da FIAP. " +
       "Confira os números antes de usar numa decisão."));
 }

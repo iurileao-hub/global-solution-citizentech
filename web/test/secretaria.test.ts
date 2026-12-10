@@ -2,7 +2,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import {
-  aumento, caixa, contagemImpressa, dentroDa, faixa, longeDaEscola, quantil, resumir, ROTULO_FAIXA,
+  aumento, caixa, dentroDa, faixa, longeDaEscola, quantil, resumir, ROTULO_FAIXA,
 } from "../src/nucleo/secretaria";
 import type { Rota } from "../src/nucleo/rota";
 
@@ -26,9 +26,6 @@ describe("modo Secretaria", () => {
     expect(resumir([null])).toMatchObject({ n: 0, semRota: 1, mediana: null });
   });
 
-  it("no impresso, de 1 a 4 crianças numa faixa vira 'menos de 5'; zero continua zero", () => {
-    expect([0, 1, 4, 5, 30].map(contagemImpressa)).toEqual(["0", "menos de 5", "menos de 5", "5", "30"]);
-  });
 
   it("aumento só quando as duas distâncias existem", () => {
     expect(aumento({ hoje: rota(4), depois: [rota(30), rota(null)] }, 0)).toBe(26);

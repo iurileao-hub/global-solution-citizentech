@@ -70,16 +70,11 @@ export function resumir(valores: readonly (number | null)[]): Resumo {
 }
 
 /**
- * O que vai para o papel segue a regra do que o site publica: faixas, nunca o máximo, e nada de faixa de grupo
- * pequeno. Abaixo de MIN_GRUPO crianças, o impresso não traz mediana nem quartis (com 4 crianças, a "mediana" já
- * aponta casas). Faixa com 1 a MIN_CELULA - 1 crianças sai como "menos de 5".
+ * O impresso traz faixas com contagem exata e nunca o máximo (Iúri, 10/12: o documento é da Secretaria, no processo
+ * dela; a antiga supressão "menos de 5" era desfazível por subtração do total). Abaixo de MIN_GRUPO crianças, não
+ * traz mediana nem quartis: com tão poucas, uma criança a mais ou a menos muda a "metade".
  */
 export const MIN_GRUPO = 10;
-export const MIN_CELULA = 5;
-
-export function contagemImpressa(n: number): string {
-  return n > 0 && n < MIN_CELULA ? `menos de ${MIN_CELULA}` : String(n);
-}
 
 export interface Medidas {
   /** Hoje: da casa à escola atual. */
