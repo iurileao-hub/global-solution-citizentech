@@ -1,0 +1,6 @@
+"Código do aluno","Nome","CPF","Data de nascimento","Escola","Código INEP da escola","Logradouro","Número","Complemento","Bairro","CEP","Latitude","Longitude","Cidade","Sigla do Estado","Estado","País","Localização Diferenciada de Residência","Transporte escolar público"
+"1001","ALUNO FICTÍCIO UM","000.000.001-91","2016-03-01","EMEF CÓRREGO DO PALMITAL","32036731","CÓRREGO DO PALMITAL","S/N","","ZONA RURAL","29380-000","","","Muniz Freire","ES","Espírito Santo","Brasil","Não está em área de localização diferenciada","Municipal"
+"1002","ALUNO FICTÍCIO DOIS","000.000.002-72","2015-07-12","EMEF CÓRREGO DO PALMITAL","32036731","Estrada Vicinal","km 4","perto da igreja, ""casa azul""","Povoado São José","29380-000","","","Muniz Freire","ES","Espírito Santo","Brasil","","Municipal"
+"1003","ALUNA FICTÍCIA TRÊS","000.000.003-53","2014-11-30","EMEF SEDE","32036740","Rua Sete de Setembro","120","","Centro","29380-000","-20.4641","-41.4122","Muniz Freire","ES","Espírito Santo","Brasil","",""
+"1004","ALUNO FICTÍCIO QUATRO","000.000.004-34","2017-01-05","EMEF CÓRREGO DO PALMITAL","32036731","Sítio Boa Esperança","","linha 1
+linha 2","Córrego Alegre","","","","Muniz Freire","ES","Espírito Santo","Brasil","","Municipal"
