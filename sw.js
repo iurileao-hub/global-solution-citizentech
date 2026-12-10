@@ -10,10 +10,10 @@
  * Desligar (kill switch): publicar um arquivo "desligar-sw.txt" na raiz do site. Na próxima vez que a página abrir
  * com sinal, o service worker apaga o que guardou e se remove. Sem o arquivo, nada muda.
  */
-const VERSAO = "5b004833f4-1fc51947bd50"; // trocado pelo scripts/montar_site.mjs a cada build
+const VERSAO = "54e9d5bbfd-1fc51947bd50"; // trocado pelo scripts/montar_site.mjs a cada build
 const CASCA = "casca-" + VERSAO;
 const DADOS = "dados";
-const ARQUIVOS_CASCA = ["./","assets/alegreya-BG9rTJo4.woff2","assets/alegreya-italico-BXpar-rJ.woff2","assets/atkinson-next-BcXVPD7q.woff2","assets/ficha-D_2gCHC4.js","assets/formato-BkW4S0UP.js","assets/index-BHbgc3Jm.js","assets/index-vh0O0TFz.css","assets/prancha-gmBYrCJL.js","assets/retrato-Brvxbwk_.js","assets/secretaria-CfZuhiMQ.js","assets/secretaria.worker-g1dtluMB.js","assets/simulador-CzF41B9e.js","assets/sobre-CKjssXBI.js","assets/ufs-Bm-G0-1V.js","icone-192.png","icone-512.png","icone.svg","manifest.webmanifest"]; // lista trocada pelo scripts/montar_site.mjs
+const ARQUIVOS_CASCA = ["./","assets/alegreya-BG9rTJo4.woff2","assets/alegreya-italico-BXpar-rJ.woff2","assets/atkinson-next-BcXVPD7q.woff2","assets/ficha-D3-gsXXl.js","assets/formato-BkW4S0UP.js","assets/index-52N37Nha.js","assets/index-vh0O0TFz.css","assets/prancha-gmBYrCJL.js","assets/retrato-BgHDkZfX.js","assets/secretaria-VyQFsdNF.js","assets/secretaria.worker-g1dtluMB.js","assets/simulador-C_NkCLgh.js","assets/sobre-CKjssXBI.js","assets/ufs-Bm-G0-1V.js","icone-192.png","icone-512.png","icone.svg","manifest.webmanifest"]; // lista trocada pelo scripts/montar_site.mjs
 
 self.addEventListener("install", (ev) => {
   ev.waitUntil(caches.open(CASCA).then((c) => c.addAll(ARQUIVOS_CASCA)).then(() => self.skipWaiting()));
