@@ -4,7 +4,9 @@
 //   3. uma PRÉVIA por escola, escola/<código>.html: HTML mínimo com o nome e os números já escritos, para o
 //      link colado no WhatsApp mostrar um cartão (o robô que monta o cartão não roda JavaScript). Quem abre
 //      o link é levado para a ficha do app. Também mantém vivos os links antigos das 256 fichas do protótipo.
-//   4. o service worker com a versão e a lista da casca.
+//   4. o service worker com a versão e a lista da casca;
+//   5. a malha viária do país em blocos (site/malha, de scripts/exportar_blocos.py), para o modo Secretaria
+//      calcular rotas no navegador. ~560 MB: o service worker não guarda (só o cache HTTP do navegador).
 // Uso (em web/):  npm run build && node scripts/montar_site.mjs
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -17,10 +19,12 @@ const SITE = join(WEB, "..", "site");
 const DADOS = join(SITE, "dados");
 // o robô que monta o cartão do link (WhatsApp, Facebook) nem sempre resolve endereço relativo na og:image
 const URL_SITE = process.env.URL_SITE ?? "https://iurileao-hub.github.io/global-solution-citizentech/";
+const BLOCOS = join(WEB, "..", "dados", "processados", "blocos_web");
 const ORCAMENTO_PRIMEIRA_TELA = 100_000; // bytes comprimidos, sem as fontes: teto de peso da primeira tela
 
 if (!existsSync(join(DIST, "index.html"))) throw new Error("web/dist vazio: rode `npm run build` antes");
 if (!existsSync(join(DADOS, "versao.json"))) throw new Error("site/dados sem versao.json: rode scripts/dividir_para_web.py");
+if (!existsSync(join(BLOCOS, "indice.json"))) throw new Error("malha em blocos ausente: rode scripts/exportar_blocos.py");
 
 // 1. limpa site/ (menos os dados) e copia o app
 for (const nome of readdirSync(SITE)) if (nome !== "dados") rmSync(join(SITE, nome), { recursive: true, force: true });
@@ -37,6 +41,10 @@ function arquivos(dir) {
     return statSync(c).isDirectory() ? arquivos(c) : [c];
   });
 }
+
+// 5. malha em blocos
+cpSync(BLOCOS, join(SITE, "malha"), { recursive: true });
+const malha = JSON.parse(readFileSync(join(BLOCOS, "indice.json"), "utf-8"));
 
 // 4. service worker: versão = hash do app + versão dos dados
 const versaoDados = JSON.parse(readFileSync(join(DADOS, "versao.json"), "utf-8")).versao;
@@ -133,7 +141,8 @@ const gz = (b) => gzipSync(b, { level: 9 }).length;
 const primeira = gz(Buffer.from(index)) + entrada.reduce((s, a) => s + gz(readFileSync(join(SITE, a))), 0);
 const base = JSON.parse(readFileSync(join(DADOS, "manifesto.json"), "utf-8")).arquivos["base_orientacoes.json"].gzip;
 console.log(`site/: app ${versao} | ${n} prévias (${(bytes / 1e6).toFixed(1)} MB) | primeira tela ${(primeira / 1e3).toFixed(0)} KB ` +
-  `+ base ${(base / 1e3).toFixed(0)} KB comprimidos (orçamento ${ORCAMENTO_PRIMEIRA_TELA / 1e3} KB)`);
+  `+ base ${(base / 1e3).toFixed(0)} KB comprimidos (orçamento ${ORCAMENTO_PRIMEIRA_TELA / 1e3} KB) | ` +
+  `malha ${Object.keys(malha.blocos).length} blocos (${(malha.bytes / 1e6).toFixed(0)} MB)`);
 if (primeira + base > ORCAMENTO_PRIMEIRA_TELA) {
   console.error("ORÇAMENTO: a primeira tela passou do limite");
   process.exit(1);
