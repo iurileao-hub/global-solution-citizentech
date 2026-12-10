@@ -98,9 +98,14 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
     h("p", null, "Esta página não pede, não guarda e não envia nenhum dado pessoal. Não há cadastro, cookie de rastreamento ou " +
       "contador de visitas. O que você digita fica no seu aparelho: a busca acontece no próprio navegador. Depois da primeira " +
       "visita, a página e as fichas já abertas funcionam sem sinal."),
+    h("p", null, "O relevo e a imagem de satélite do mapa da ficha e do simulador vêm de dois serviços abertos de mapas, o " +
+      "Mapterhorn e a EOX. Ao abrir o mapa de uma escola, a página pede a eles as imagens daquela região, e eles recebem o " +
+      "endereço de internet do aparelho, como qualquer site. Quem preferir pode escolher \"Sem fundo\" embaixo do mapa: a " +
+      "escolha fica guardada neste aparelho."),
     h("p", null, "No modo Secretaria, a planilha dos alunos é lida no próprio navegador e não é enviada a lugar nenhum. A página " +
       "fica só com o endereço e a escola de cada criança e ignora nome, CPF e as outras colunas. O mapa é desenhado com as " +
-      "estradas baixadas junto com a página, sem servidor de mapa. Nada fica guardado: ao fechar a página, a lista some."),
+      "estradas baixadas junto com a página, sem servidor de mapa e sem relevo nem satélite, porque os pedidos de imagem " +
+      "diriam a esses serviços onde as crianças moram. Nada fica guardado: ao fechar a página, a lista some."),
 
     h("h2", null, "Quem fez"),
     h("p", null, "Projeto acadêmico do Grupo 9 de Ciência da Computação da FIAP, na Global Solution 2026 (tema CitizenTech): " +
@@ -108,6 +113,8 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
       "Maria Sophia Domingues dos Santos. O código e os dados estão no ",
     h("a", { href: "https://github.com/iurileao-hub/global-solution-citizentech" }, "repositório do projeto"), "."),
     h("p", { class: "legenda" }, `Dados: ${v.fonte}, baixados em ${data(v.data_verificacao)}. Versão dos dados ${v.versao}. ` +
-      "Estradas © colaboradores do OpenStreetMap (ODbL). Malha de UFs: IBGE.")));
+      "Estradas © colaboradores do OpenStreetMap (ODbL). Malha de UFs: IBGE. Relevo: Copernicus GLO-30 (© DLR e Airbus, " +
+      "pela União Europeia e ESA), via Mapterhorn. Imagem de satélite: Sentinel-2 cloudless 2024, de EOX IT Services " +
+      "(s2maps.eu), com dados Copernicus Sentinel modificados (CC BY-NC-SA 4.0).")));
   if (secao === "palavras") return palavras;
 }

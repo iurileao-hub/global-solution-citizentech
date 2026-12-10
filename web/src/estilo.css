@@ -411,6 +411,16 @@ main { display: block; max-width: 72rem; margin: 0 auto; padding: 0 var(--gutter
 .p-escala-b { fill: var(--papel); stroke: var(--tinta); stroke-width: 0.8; }
 .p-escala-txt { font: 13px var(--sans); fill: var(--tinta); }
 .p-norte { fill: var(--tinta); font: 700 15px var(--serifa); }
+.p-casco { display: none; fill: none; stroke: var(--papel); stroke-width: 6.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.p-casco.secundaria { stroke-width: 4.8; opacity: 0.55; }
+svg[data-fundo="relevo"] .p-casco, svg[data-fundo="satelite"] .p-casco { display: inline; }
+svg[data-fundo="relevo"] .p-norte, svg[data-fundo="satelite"] .p-norte { stroke: var(--papel); stroke-width: 3px; paint-order: stroke; }
+.p-sat-veu { fill: var(--papel); opacity: 0.2; } /* clareia a mata escura sem mudar a cor de nada */
+.p-seletor { border: 0; padding: 0; margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1rem; font-size: 0.88rem; }
+.p-seletor legend { float: left; padding: 0; margin-right: 0.2rem; color: var(--tinta-2); }
+.p-seletor label { display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; min-height: 2rem; }
+.p-seletor input { accent-color: var(--mata); margin: 0; }
+@media print { .p-seletor { display: none; } }
 
 /* mapa do Brasil (retrato) */
 .uf { stroke: var(--papel); stroke-width: 1.2; stroke-linejoin: round; }

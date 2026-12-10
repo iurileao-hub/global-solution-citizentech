@@ -11,6 +11,7 @@ import { h, s } from "../dom";
 import { km } from "../formato";
 import { decodificar } from "../polyline";
 import type { Escola, Receptora } from "../nucleo/respostas";
+import { type Area, fundoDaPrancha } from "./fundo";
 
 export const LETRAS = "ABCDEFGHIJ";
 
@@ -29,16 +30,17 @@ function passoGraus(span: number): number {
   return passos.find((p) => span / p <= 4) ?? 1;
 }
 
-function grau(v: number, eixo: "lat" | "lon"): string {
-  const a = Math.abs(v);
-  let g = Math.floor(a);
-  let m = Math.round((a - g) * 60);
-  if (m === 60) {
-    g += 1;
-    m = 0;
-  }
+/** Grau com minutos; com passo menor que 1′ (prancha de 1 ou 2 km), também os segundos, senão duas linhas da
+ * grade ganhariam o mesmo rótulo. */
+export function grau(v: number, eixo: "lat" | "lon", passo = 1): string {
+  const seg = passo < 1 / 60;
+  const a = Math.round(Math.abs(v) * (seg ? 3600 : 60)); // em segundos ou minutos inteiros
+  const g = Math.floor(a / (seg ? 3600 : 60));
+  const m = seg ? Math.floor((a % 3600) / 60) : a % 60;
+  const sg = seg ? a % 60 : 0;
   const lado = eixo === "lat" ? (v < 0 ? "S" : "N") : v < 0 ? "O" : "L";
-  return `${g}°${m ? String(m).padStart(2, "0") + "′" : ""} ${lado}`;
+  const mm = m || sg ? String(m).padStart(2, "0") + "′" : "";
+  return `${g}°${mm}${sg ? String(sg).padStart(2, "0") + "″" : ""} ${lado}`;
 }
 
 function escalaKm(kmPorUnidade: number): number {
@@ -64,7 +66,7 @@ export function trechos(n: number, pares: number[]): { i: number; j: number; cha
  * [lat, lon]. Usado pela ficha (uma escola e as receptoras) e pelo simulador (o plano inteiro). */
 export function quadro(todos: [number, number][]): {
   x: (lon: number) => number; y: (lat: number) => number; H: number; kmPorUnidade: number;
-  grade: (svg: SVGElement) => void; escalaENorte: (svg: SVGElement) => void;
+  grade: (svg: SVGElement) => void; escalaENorte: (svg: SVGElement) => void; area: Area;
 } {
   let [la0, la1] = [Math.min(...todos.map((p) => p[0])), Math.max(...todos.map((p) => p[0]))];
   let [lo0, lo1] = [Math.min(...todos.map((p) => p[1])), Math.max(...todos.map((p) => p[1]))];
@@ -93,6 +95,12 @@ export function quadro(todos: [number, number][]): {
   const x = (lon: number) => MARGEM + ((lon - lo0) * cos + w * folga) * k;
   const y = (lat: number) => MARGEM + ((la1 - lat) + alt * folga) * k;
   const kmPorUnidade = 111.32 / k;
+  // o retângulo de dentro da moldura, em graus (o inverso de x e y): é onde vai o fundo de relevo ou satélite
+  const area: Area = {
+    lim: { lon0: lo0 - (w * folga) / cos, lon1: lo0 + (dentroL / k - w * folga) / cos,
+      lat1: la1 + alt * folga, lat0: la1 + alt * folga - (H - 2 * MARGEM) / k },
+    x: MARGEM, y: MARGEM, larg: dentroL, alt: H - 2 * MARGEM,
+  };
 
   // gratícula e graus na moldura
   const grade = (svg: SVGElement) => {
@@ -106,12 +114,12 @@ export function quadro(todos: [number, number][]): {
       const yy = y(g);
       svg.append(s("line", { class: "p-grade", x1: MARGEM, x2: L - MARGEM, y1: yy, y2: yy }),
         s("text", { class: "p-grau", x: MARGEM - 9, y: yy, "text-anchor": "middle", transform: `rotate(-90 ${MARGEM - 9} ${yy})` },
-          grau(g, "lat").replace(" ", "")));
+          grau(g, "lat", pLat).replace(" ", "")));
     }
     for (let g = Math.ceil(lon0 / pLon) * pLon; g <= lon1; g += pLon) {
       const xx = x(g);
       svg.append(s("line", { class: "p-grade", y1: MARGEM, y2: H - MARGEM, x1: xx, x2: xx }),
-        s("text", { class: "p-grau", x: xx, y: MARGEM - 9, "text-anchor": "middle" }, grau(g, "lon").replace(" ", "")));
+        s("text", { class: "p-grau", x: xx, y: MARGEM - 9, "text-anchor": "middle" }, grau(g, "lon", pLon).replace(" ", "")));
     }
   };
 
@@ -132,7 +140,7 @@ export function quadro(todos: [number, number][]): {
     svg.append(s("path", { class: "p-norte", d: `M${nx},${ny - 8}l6,16l-6,-4l-6,4z` }),
       s("text", { class: "p-norte", x: nx, y: ny + 22, "text-anchor": "middle" }, "N"));
   };
-  return { x, y, H, kmPorUnidade, grade, escalaENorte };
+  return { x, y, H, kmPorUnidade, grade, escalaENorte, area };
 }
 
 export function prancha(e: Escola, receptoras: Receptora[], tracados: Tracado[] | null, principal: Receptora | null):
@@ -149,10 +157,12 @@ export function prancha(e: Escola, receptoras: Receptora[], tracados: Tracado[] 
   const { x, y, H } = q;
   const idTitulo = "prancha-t-" + e.c;
   const idDesc = "prancha-d-" + e.c;
+  const papel = s("rect", { class: "p-fundo", x: MARGEM, y: MARGEM, width: L - 2 * MARGEM, height: H - 2 * MARGEM });
   const svg = s("svg", { viewBox: `0 0 ${L} ${H}`, role: "img", "aria-labelledby": `${idTitulo} ${idDesc}` },
     s("title", { id: idTitulo }, `Mapa das estradas desta escola até ${rotas.length} escolas que poderiam receber os alunos`),
     s("desc", { id: idDesc }, rotas.map((x) => `${x.letra}: ${x.r.n}, ${x.r.km < 1 ? "menos de 1" : km(x.r.km)} km por dia, ida e volta`).join("; ")),
-    s("rect", { class: "p-fundo", x: MARGEM, y: MARGEM, width: L - 2 * MARGEM, height: H - 2 * MARGEM }));
+    papel);
+  const fundo = fundoDaPrancha(papel, q.area);
   q.grade(svg);
 
   // linhas retas de referência (só para quem não é a principal) e as rotas
@@ -161,6 +171,8 @@ export function prancha(e: Escola, receptoras: Receptora[], tracados: Tracado[] 
   const ordem = [...rotas].sort((a, b) => Number(a.r === principal) - Number(b.r === principal)); // principal por cima
   for (const rt of ordem) {
     const sec = rt.r !== principal && principal !== null;
+    // contorno claro por baixo da rota: só aparece com relevo ou satélite, para a estrada não sumir no fundo
+    svg.append(s("path", { class: `p-casco${sec ? " secundaria" : ""}`, d: caminho(rt.pontos) }));
     for (const t of trechos(rt.pontos.length, rt.chao)) {
       svg.append(s("path", {
         class: `p-rota${t.chao ? " chao" : ""}${sec ? " secundaria" : ""}`, d: caminho(rt.pontos.slice(t.i, t.j + 1)),
@@ -184,7 +196,10 @@ export function prancha(e: Escola, receptoras: Receptora[], tracados: Tracado[] 
   }
   const [oa, oo] = rotas[0].pontos[0];
   svg.append(s("rect", { class: "p-origem", x: x(oo) - 9, y: y(oa) - 9, width: 18, height: 18, transform: `rotate(45 ${x(oo)} ${y(oa)})` }),
-    s("text", { class: "p-rotulo-origem", x: x(oo) + 15, y: y(oa) - 12 }, "esta escola"));
+    // perto da borda direita, o rótulo vai para a esquerda da marca (senão a moldura corta "esta escola")
+    x(oo) > L - MARGEM - 95
+      ? s("text", { class: "p-rotulo-origem", x: x(oo) - 15, y: y(oa) - 12, "text-anchor": "end" }, "esta escola")
+      : s("text", { class: "p-rotulo-origem", x: x(oo) + 15, y: y(oa) - 12 }, "esta escola"));
 
   q.escalaENorte(svg);
 
@@ -192,6 +207,7 @@ export function prancha(e: Escola, receptoras: Receptora[], tracados: Tracado[] 
   const fig = h("figure", { class: "prancha", style: "margin:0" },
     h("div", { class: "prancha-titulo" }, h("h2", null, "Mapa da escola"), h("span", null, `${e.m}, ${e.uf}`)),
     h("div", { class: "prancha-moldura" }, svg),
+    fundo.seletor,
     h("div", { class: "convencoes" },
       h("h3", null, "Legenda"),
       amostra("origem"), h("span", null, "esta escola"),
@@ -199,7 +215,7 @@ export function prancha(e: Escola, receptoras: Receptora[], tracados: Tracado[] 
       amostra("pav"), h("span", null, "estrada pavimentada"),
       temChao ? amostra("chao") : null, temChao ? h("span", null, "estrada de chão") : null),
     h("figcaption", null, "Traçado da ida, de escola a escola, pela malha do OpenStreetMap. O ônibus de verdade passa de " +
-      "casa em casa: o caminho das crianças é maior."));
+      "casa em casa: o caminho das crianças é maior.", fundo.credito));
   animar(fig);
   return fig;
 }

@@ -11,6 +11,7 @@ import { type Tracado, tracados } from "../dados";
 import { h, s } from "../dom";
 import { decodificar } from "../polyline";
 import type { Resultado } from "../nucleo/simulacao";
+import { fundoDaPrancha } from "./fundo";
 import { amostra, L, MARGEM, quadro, trechos } from "./prancha";
 
 export const MAX_MAPA = 12;
@@ -64,9 +65,12 @@ export function mapaPlano(r: Resultado, nomes: Map<number, string>): HTMLElement
       else faltam++;
     }
     lugar.replaceChildren();
-    const fig = rotas.length ? desenhar(r, rotas, nomes, faltam) : null;
-    if (fig) lugar.append(fig);
-    else if (rotas.length) {
+    const feito = rotas.length ? desenhar(r, rotas, nomes, faltam) : null;
+    if (feito) {
+      lugar.append(feito.fig);
+      return feito.pronto; // imprimir espera o relevo também
+    }
+    if (rotas.length) {
       lugar.append(h("p", { class: "legenda" }, "As escolas deste plano ficam perto demais umas das outras para um mapa legível " +
         "nesta escala. Os cartões têm todos os destinos."));
     } else lugar.remove();
@@ -74,19 +78,21 @@ export function mapaPlano(r: Resultado, nomes: Map<number, string>): HTMLElement
   return lugar;
 }
 
-function desenhar(r: Resultado, rotas: Rota[], nomes: Map<number, string>, faltam: number): HTMLElement | null {
+function desenhar(r: Resultado, rotas: Rota[], nomes: Map<number, string>, faltam: number):
+  { fig: HTMLElement; pronto: Promise<void> } | null {
   const { letra, numero } = marcas(r);
-  const { x, y, H, kmPorUnidade, grade, escalaENorte } = quadro(rotas.flatMap((rt) => rt.pontos));
+  const { x, y, H, kmPorUnidade, grade, escalaENorte, area } = quadro(rotas.flatMap((rt) => rt.pontos));
   const descricao = [...new Set(rotas.map((rt) => rt.origem))].map((o) =>
     `${letra.get(o) ?? ""}, ${nomes.get(o) ?? o}, para ` +
     rotas.filter((rt) => rt.origem === o).map((rt) => `${numero.get(rt.destino)}, ${nomes.get(rt.destino) ?? rt.destino}`).join(" e "))
     .join("; ");
+  const papel = s("rect", { class: "p-fundo", x: MARGEM, y: MARGEM, width: L - 2 * MARGEM, height: H - 2 * MARGEM });
   const svg = s("svg", { viewBox: `0 0 ${L} ${H}`, role: "img", "aria-labelledby": "sim-mapa-t sim-mapa-d" },
     s("title", { id: "sim-mapa-t" }, "Mapa das estradas do plano: de cada escola que fecha até a escola que receberia"),
-    s("desc", { id: "sim-mapa-d" }, descricao),
-    s("rect", { class: "p-fundo", x: MARGEM, y: MARGEM, width: L - 2 * MARGEM, height: H - 2 * MARGEM }));
+    s("desc", { id: "sim-mapa-d" }, descricao), papel);
   grade(svg);
   const caminho = (pts: [number, number][]) => "M" + pts.map((p) => `${x(p[1]).toFixed(1)},${y(p[0]).toFixed(1)}`).join("L");
+  for (const rt of rotas) svg.append(s("path", { class: "p-casco", d: caminho(rt.pontos) })); // ver prancha.ts
   for (const rt of rotas) {
     for (const t of trechos(rt.pontos.length, rt.chao)) {
       svg.append(s("path", { class: `p-rota${t.chao ? " chao" : ""}`, "data-origem": String(rt.origem),
@@ -115,6 +121,7 @@ function desenhar(r: Resultado, rotas: Rota[], nomes: Map<number, string>, falta
     for (let j = i + 1; j < pontos.length; j++) if (Math.hypot(pontos[i][0] - pontos[j][0], pontos[i][1] - pontos[j][1]) < 30) colisoes++;
   }
   if (colisoes > MAX_COLISOES) return null;
+  const fundo = fundoDaPrancha(papel, area); // só depois de saber que o mapa sai: baixa imagens
   for (const g of grupos) {
     const larg = 30 + (g.rot.join(" ").length - 1) * 10;
     svg.append(s("rect", { class: "p-receptora", x: g.cx - larg / 2, y: g.cy - 15, width: larg, height: 30, rx: 15 }),
@@ -130,6 +137,7 @@ function desenhar(r: Resultado, rotas: Rota[], nomes: Map<number, string>, falta
   const temChao = rotas.some((rt) => rt.chao.length);
   const fig = h("figure", { class: "prancha", style: "margin:0" },
     h("div", { class: "prancha-moldura" }, svg),
+    fundo.seletor,
     h("div", { class: "convencoes" },
       h("h3", { class: "sr" }, "Legenda"),
       amostra("origem"), h("span", null, "escola do plano (a letra é a do cartão)"),
@@ -138,6 +146,6 @@ function desenhar(r: Resultado, rotas: Rota[], nomes: Map<number, string>, falta
       temChao ? amostra("chao") : null, temChao ? h("span", null, "estrada de chão") : null),
     h("figcaption", null, "Traçado da ida, de escola a escola, pela malha do OpenStreetMap. O ônibus passa de casa em casa: o " +
       "caminho das crianças é maior." + (faltam ? ` ${faltam === 1 ? "Uma rota não tem" : `${faltam} rotas não têm`} traçado e ` +
-      `${faltam === 1 ? "fica" : "ficam"} só nos cartões.` : "")));
-  return fig; // sem animação: a área se refaz a cada mudança do plano e o desenho piscaria
+      `${faltam === 1 ? "fica" : "ficam"} só nos cartões.` : ""), fundo.credito));
+  return { fig, pronto: fundo.pronto }; // sem animação: a área se refaz a cada mudança do plano e o desenho piscaria
 }
