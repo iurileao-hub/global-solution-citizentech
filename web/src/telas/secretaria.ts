@@ -21,6 +21,7 @@ import {
   type Crianca, daEscola, type EscolaNaPlanilha, escolasDaPlanilha, extrair, ignoradas, type Mapa, normalizar,
   type Papel, reconhecer,
 } from "../nucleo/importar";
+import { achar, type DocLugares, IndiceLugares, kmPlano, norm as normLugar } from "../nucleo/lugares";
 import { ErroPlanilha, lerPlanilha, type Planilha } from "../nucleo/planilha";
 import type { Bbox } from "../nucleo/blocos";
 import type { Escola, Receptora } from "../nucleo/respostas";
@@ -85,13 +86,24 @@ async function coordEscola(c: number): Promise<Ponto | null> {
 
 // ---------- estado (só na memória desta aba) ----------
 
-type Como = "planilha" | "mapa";
+type Como = "planilha" | "nome" | "mapa";
 
 interface Casa extends Crianca {
   ponto: Ponto | null;
   como: Como | null;
+  /** Como o nome de lugar achou (nível de lugares.ts), ou "não achado". */
+  nivel: string | null;
+  /** Lugares possíveis quando o nome é ambíguo (o ponto é um deles: o mais perto da escola). */
+  opcoes: Ponto[];
+  /** A Secretaria conferiu (escolheu o lugar ou confirmou o ponto longe da escola). */
+  ok: boolean;
   /** Motivo de ter ficado de fora da conta (a Secretaria decidiu). */
   fora: string | null;
+}
+
+/** Vai para a fila de conferência: sem lugar, em dúvida entre lugares, ou longe demais da escola. */
+function aConferir(k: Casa, escola: Ponto): boolean {
+  return !k.fora && !k.ok && (!k.ponto || k.opcoes.length > 1 || longeDaEscola(k.ponto, escola));
 }
 
 interface Destino {
@@ -118,7 +130,9 @@ interface Estado {
   arquivo: Arquivo | null;
   marcadas: Set<string>;
   casas: Casa[] | null;
-  filtro: "localizar" | "todas";
+  filtro: "conferir" | "todas";
+  /** Texto do localizador por nome enquanto trabalha (null: parado). */
+  procurando: string | null;
   selecionada: number | null;
   area: { bbox: Bbox; nos: number } | null;
   medidas: Medidas[] | null;
@@ -187,7 +201,7 @@ export async function telaSecretaria(main: HTMLElement, g: number, codigo: numbe
   if (!vivo(g)) return;
   const p = principal(e);
   S = { escola: e, ponto, destinos, escolhidas: p ? [p.c] : [], arquivo: null, marcadas: new Set(), casas: null,
-    filtro: "localizar", selecionada: null, area: null, medidas: null, velho: false, calculando: null };
+    filtro: "conferir", procurando: null, selecionada: null, area: null, medidas: null, velho: false, calculando: null };
   mapa = new MapaSecretaria(marcarAqui);
   raiz = h("article", { class: "secretaria" });
   trocar(main, raiz);
@@ -368,10 +382,68 @@ function usarAba(s: Estado, nome: string, planilha: Planilha, aba: number, mapaC
 function aplicarEscolas(s: Estado): void {
   const a = s.arquivo!;
   const minhas = a.escolas.length ? daEscola(a.todas, s.marcadas) : a.todas;
-  s.casas = minhas.map((k) => ({ ...k, ponto: k.coord, como: k.coord ? "planilha" : null, fora: null }));
+  s.casas = minhas.map((k) => ({ ...k, ponto: k.coord, como: k.coord ? "planilha" : null, nivel: null, opcoes: [], ok: false, fora: null }));
   s.selecionada = null;
-  s.filtro = s.casas.some((k) => !k.ponto) ? "localizar" : "todas";
+  s.filtro = "conferir";
   s.medidas = null;
+  void localizarPorNome(s);
+}
+
+// ---------- localizar pelo nome do lugar (malha/lugares/, CNEFE 2022) ----------
+
+let municipios: Promise<Record<string, Record<string, number>>> | null = null;
+const indicesLugares = new Map<number, Promise<IndiceLugares>>();
+
+async function gunzipJson<T>(url: string): Promise<T> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${r.status}`);
+  const fluxo = new Blob([await r.arrayBuffer()]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(fluxo).text()) as T;
+}
+
+/** O índice de nomes de lugar do município (pelo nome, como a ficha e a planilha escrevem), ou null. */
+async function indiceDe(uf: string, municipio: string): Promise<IndiceLugares | null> {
+  municipios ??= fetch(`${BASE_MALHA()}lugares/indice.json`).then((r) => (r.ok ? r.json() : {}));
+  const cod = (await municipios)[uf.toUpperCase()]?.[normLugar(municipio)];
+  if (!cod) return null;
+  if (!indicesLugares.has(cod)) {
+    indicesLugares.set(cod, gunzipJson<DocLugares>(`${BASE_MALHA()}lugares/${cod}.json.gz`).then((d) => new IndiceLugares(d)));
+  }
+  return indicesLugares.get(cod)!;
+}
+
+const distEscola = (p: Ponto, e: Ponto) => kmPlano(p[0], p[1], e[0], e[1]);
+
+/** Crianças sem coordenada e com endereço: procura os nomes de lugar do endereço no município. */
+async function localizarPorNome(s: Estado): Promise<void> {
+  const pendentes = (s.casas ?? []).filter((k) => !k.ponto && k.endereco && k.nivel === null);
+  if (!pendentes.length || typeof DecompressionStream === "undefined") return;
+  s.procurando = `Procurando ${plural(pendentes.length, "endereço", "endereços")} nos nomes de lugar do município...`;
+  desenhar();
+  for (const k of pendentes) {
+    // a criança pode morar no município vizinho: vale a cidade da planilha, se houver índice dela
+    const uf = k.uf && k.uf.length === 2 ? k.uf : s.escola.uf;
+    let ix: IndiceLugares | null = null;
+    try {
+      ix = (k.cidade ? await indiceDe(uf, k.cidade) : null) ?? await indiceDe(s.escola.uf, s.escola.m);
+    } catch {
+      ix = null;
+    }
+    if (S !== s) return;
+    if (!ix) {
+      k.nivel = "sem índice";
+      continue;
+    }
+    const r = achar(ix, k.endereco);
+    k.nivel = r.nivel;
+    if (!r.pontos.length) continue;
+    k.opcoes = r.pontos.map((x) => [x[0], x[1]] as const);
+    // em dúvida, o lugar mais perto da escola da criança é o melhor palpite (e ela confere)
+    k.ponto = k.opcoes.reduce((a, b) => (distEscola(b, s.ponto) < distEscola(a, s.ponto) ? b : a));
+    k.como = "nome";
+  }
+  s.procurando = null;
+  desenhar();
 }
 
 function resumoArquivo(s: Estado, a: Arquivo): HTMLElement {
@@ -441,48 +513,85 @@ function passoCasas(s: Estado): HTMLElement {
   if (!s.casas) return passo(3, "Onde as crianças moram", false, h("p", null, "Depois de abrir a lista dos alunos."), mapa!.el);
   const cs = s.casas;
   const dentro = cs.filter((k) => !k.fora);
-  const pelaPlanilha = dentro.filter((k) => k.como === "planilha").length;
-  const noMapa = dentro.filter((k) => k.como === "mapa").length;
+  const conta = (c: Como) => dentro.filter((k) => k.como === c).length;
   const faltam = dentro.filter((k) => !k.ponto).length;
   const fora = cs.length - dentro.length;
-  const conferir = dentro.filter((k) => k.ponto && longeDaEscola(k.ponto, s.ponto)).length;
-  const lista = s.filtro === "localizar" ? cs.map((k, i) => [k, i] as const).filter(([k]) => !k.ponto && !k.fora)
-    : cs.map((k, i) => [k, i] as const);
+  const conferir = cs.filter((k) => aConferir(k, s.ponto)).length;
+  const lista = (s.filtro === "conferir" ? cs.map((k, i) => [k, i] as const).filter(([k]) => aConferir(k, s.ponto))
+    : cs.map((k, i) => [k, i] as const));
   const aba = (f: Estado["filtro"], t: string) => h("button", { type: "button", class: "sec-aba", "aria-pressed": String(s.filtro === f),
     onclick: () => { s.filtro = f; desenhar(); } }, t);
   return passo(3, "Onde as crianças moram", true,
+    s.procurando ? h("p", { class: "sec-status", role: "status" }, s.procurando) : null,
     h("ul", { class: "sec-contas" },
-      h("li", null, h("b", null, mil(pelaPlanilha)), " pela coordenada da planilha"),
-      h("li", null, h("b", null, mil(noMapa)), " marcadas no mapa"),
+      h("li", null, h("b", null, mil(conta("planilha"))), " pela coordenada da planilha"),
+      h("li", null, h("b", null, mil(conta("nome"))), " pelo nome do lugar no endereço"),
+      h("li", null, h("b", null, mil(conta("mapa"))), " marcadas no mapa"),
       h("li", { class: faltam ? "sec-falta" : "" }, h("b", null, mil(faltam)), " sem localização"),
-      fora ? h("li", null, h("b", null, mil(fora)), " deixadas de fora") : null,
-      conferir ? h("li", { class: "sec-falta" }, h("b", null, mil(conferir)), " longe da escola: confira") : null),
-    faltam ? h("p", null, "Para cada criança sem localização, clique em “Marcar no mapa” e depois no lugar da casa. Quem " +
-      "conhece a região marca em segundos: o povoado, o córrego, a beira da estrada. A página passa sozinha para a próxima.") : null,
+      fora ? h("li", null, h("b", null, mil(fora)), " deixadas de fora") : null),
+    conta("nome") ? h("p", null, "Pelo nome do lugar, a página acha o povoado, o córrego ou a rua, não a casa: costuma errar " +
+      "algumas centenas de metros, às vezes alguns quilômetros. Quando o nome existe em mais de um lugar do município, ela " +
+      "marca o mais perto da escola e pede que você confira.") : null,
+    conferir ? h("p", null, h("b", null, `${plural(conferir, "criança pede", "crianças pedem")} conferência`), " (sem localização, " +
+      "em dúvida entre lugares ou longe da escola). Para marcar no mapa, clique em \u201cMarcar no mapa\u201d e depois no lugar " +
+      "da casa: quem conhece a região marca em segundos. A página passa sozinha para a próxima.")
+      : h("p", null, "Nenhuma criança pede conferência. Se quiser, olhe a lista inteira em \u201cTodas\u201d."),
     h("div", { class: "sec-casas-area" },
       mapa!.el,
       h("div", { class: "sec-casas-lado" },
         h("div", { class: "sec-abas", role: "group", "aria-label": "Mostrar" },
-          aba("localizar", `Sem localização (${faltam})`), aba("todas", `Todas (${cs.length})`)),
+          aba("conferir", `A conferir (${conferir})`), aba("todas", `Todas (${cs.length})`)),
         lista.length ? h("ol", { class: "sec-casas" }, lista.slice(0, 300).map(([k, i]) => itemCasa(s, k, i)))
-          : h("p", null, s.filtro === "localizar" ? "Todas as crianças estão localizadas." : "Nenhuma criança."),
+          : h("p", null, s.filtro === "conferir" ? "Nada a conferir." : "Nenhuma criança."),
         lista.length > 300 ? h("p", null, `Mostrando 300 de ${lista.length}.`) : null)));
 }
 
+const LETRAS = "ABCDEFGHIJ";
+
+function comoFoi(k: Casa): string {
+  if (k.fora) return `deixada de fora (${k.fora})`;
+  if (!k.ponto) {
+    return k.nivel === "não achado" ? "sem localização: o endereço não tem nome de lugar conhecido no município"
+      : k.nivel === "sem índice" ? "sem localização: não há índice de lugares para a cidade da planilha" : "sem localização";
+  }
+  if (k.como === "planilha") return "pela coordenada da planilha";
+  if (k.como === "mapa") return "marcada no mapa";
+  if (k.opcoes.length > 1) return k.ok ? "pelo nome do lugar, escolhido por você" : `em dúvida: ${k.opcoes.length} lugares com esse nome`;
+  return `pelo endereço: ${nivelLegivel(k.nivel)}`;
+}
+
+/** O nível do localizador em linguagem do serviço. */
+function nivelLegivel(nivel: string | null): string {
+  const parecido = nivel?.endsWith(" (nome parecido)") ? ", escrito um pouco diferente" : "";
+  const base = (nivel ?? "").replace(" (nome parecido)", "");
+  const t: Record<string, string> = { "rua + lugar": "a rua e a localidade batem", lugar: "pelo nome da localidade",
+    rua: "pelo nome da rua ou estrada", desambiguado: "dois nomes do endereço apontam o mesmo lugar", "ambíguo": "nome em mais de um lugar" };
+  return (t[base] ?? base) + parecido;
+}
+
 function itemCasa(s: Estado, k: Casa, i: number): HTMLElement {
-  const longe = k.ponto && longeDaEscola(k.ponto, s.ponto);
-  const situacao = k.fora ? `deixada de fora (${k.fora})` : !k.ponto ? "sem localização"
-    : k.como === "planilha" ? "pela coordenada da planilha" : "marcada no mapa";
-  const botao = (t: string, f: () => void, principal = false) =>
-    h("button", { type: "button", class: principal ? "botao sec-mini" : "botao secundario sec-mini", onclick: f }, t);
+  const longe = k.ponto && !k.ok && longeDaEscola(k.ponto, s.ponto);
+  const botao = (t: string, f: () => void, principal = false, rotulo?: string) =>
+    h("button", { type: "button", class: principal ? "botao sec-mini" : "botao secundario sec-mini", onclick: f, "aria-label": rotulo }, t);
+  const opcoes = k.opcoes.length > 1 && !k.fora ? h("p", { class: "sec-opcoes" },
+    h("span", null, "Qual destes? "),
+    k.opcoes.map((p, j) => {
+      const atual = k.ponto !== null && k.ponto[0] === p[0] && k.ponto[1] === p[1];
+      return h("button", { type: "button", class: `sec-opcao${atual ? " atual" : ""}`, "aria-pressed": String(atual && k.ok),
+        "aria-label": `Lugar ${LETRAS[j]}, a ${km(distEscola(p, s.ponto))} km da escola em linha reta`,
+        onclick: () => { k.ponto = p; k.ok = true; S!.selecionada = i; mapa?.centrar(p, 3); mudou(); } },
+      `${LETRAS[j]}: ${km(distEscola(p, s.ponto))} km da escola`);
+    })) : null;
   return h("li", { class: `sec-casa${s.selecionada === i ? " selecionada" : ""}`, id: `sec-casa-${i}` },
-    h("p", { class: "sec-casa-quem" }, h("b", null, rotuloCasa(k)), ` · ${situacao}`),
+    h("p", { class: "sec-casa-quem" }, h("b", null, rotuloCasa(k)), ` · ${comoFoi(k)}`),
     h("p", { class: "sec-casa-end" }, k.endereco || "(sem endereço na planilha)", k.cidade && normalizar(k.cidade) !== normalizar(s.escola.m) ? ` · ${k.cidade}` : ""),
     k.notaCoord ? h("p", { class: "sec-nota" }, `Coordenada da planilha não usada: ${k.notaCoord}.`) : null,
     longe ? h("p", { class: "sec-nota" }, "Fica a mais de 25 km da escola em linha reta: confira se é isso mesmo.") : null,
+    opcoes,
     h("p", { class: "sec-casa-acoes" },
       !k.fora ? botao(k.ponto ? "Mudar no mapa" : "Marcar no mapa", () => iniciarMarcacao(i), !k.ponto) : null,
       k.ponto && !k.fora ? botao("Ver no mapa", () => verNoMapa(i)) : null,
+      longe ? botao("Está certo", () => { k.ok = true; mudou(); }) : null,
       k.fora ? botao("Incluir de novo", () => { k.fora = null; mudou(); })
         : botao("Deixar de fora", () => { k.fora = "decisão da Secretaria"; if (s.selecionada === i) pararMarcacao(); mudou(); })));
 }
@@ -509,9 +618,12 @@ function marcarAqui(p: Ponto): void {
   const k = S.casas[S.selecionada];
   k.ponto = p;
   k.como = "mapa";
-  // a próxima sem localização, na ordem da planilha: a fila anda sozinha
-  const prox = S.casas.findIndex((x, j) => j > S!.selecionada! && !x.ponto && !x.fora);
-  const outra = prox >= 0 ? prox : S.casas.findIndex((x) => !x.ponto && !x.fora);
+  k.opcoes = [];
+  k.ok = true;
+  // a próxima a conferir, na ordem da planilha: a fila anda sozinha
+  const e = S.ponto;
+  const prox = S.casas.findIndex((x, j) => j > S!.selecionada! && aConferir(x, e));
+  const outra = prox >= 0 ? prox : S.casas.findIndex((x) => aConferir(x, e));
   mudou();
   if (outra >= 0) iniciarMarcacao(outra);
   else {
@@ -544,8 +656,10 @@ function atualizarMapa(enquadrar = false): void {
   });
   (S.casas ?? []).forEach((k, i) => {
     if (k.ponto && !k.fora) {
-      ms.push({ p: k.ponto, tipo: longeDaEscola(k.ponto, S!.ponto) ? "casa-conferir" : "casa", destaque: S!.selecionada === i });
+      ms.push({ p: k.ponto, tipo: aConferir(k, S!.ponto) ? "casa-conferir" : "casa", destaque: S!.selecionada === i });
     }
+    // a criança selecionada, em dúvida: os lugares possíveis com a letra dos botões
+    if (S!.selecionada === i && k.opcoes.length > 1) k.opcoes.forEach((p, j) => ms.push({ p, tipo: "candidato", rotulo: LETRAS[j] }));
   });
   mapa.marcas(ms);
   if (enquadrar) mapa.enquadrar(ms.map((m) => m.p), 1.5);
@@ -653,6 +767,8 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
   const hoje = new Date().toLocaleDateString("pt-BR");
   const pequeno = n < MIN_GRUPO;
   const comoMapa = idx.filter((i) => s.casas![i].como === "mapa").length;
+  const comoNome = idx.filter((i) => s.casas![i].como === "nome").length;
+  const comoPlanilha = idx.length - comoMapa - comoNome;
   const foraDaConta = s.casas!.length - idx.length;
   const linhaFaixa = (rotulo: string, k: number) =>
     h("tr", null, h("th", { scope: "row" }, rotulo), h("td", null, contagemImpressa(rHoje.porFaixa[k])),
@@ -663,10 +779,13 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
   return h("section", { class: "sec-papel", "aria-labelledby": "sec-papel-t" },
     h("h3", { id: "sec-papel-t" }, `Distância entre a casa e a escola: ${nomeEscola(e.n)}`),
     h("p", { class: "sec-papel-sub" }, `${e.m}/${e.uf} · código INEP ${e.c} · calculado em ${hoje} pela Secretaria, com o Escola em Pauta`),
-    h("p", null, `${plural(n, "criança considerada", "crianças consideradas")}, localizadas pela coordenada da planilha da Secretaria` +
-      `${comoMapa ? ` ou marcadas no mapa por quem conhece a região (${contagemImpressa(comoMapa)} delas)` : ""}. ` +
-      "Distância por dia, ida e volta, pela estrada mapeada entre a casa e a escola."),
-    foraDaConta ? h("p", null, `Da lista da Secretaria, ${contagemImpressa(foraDaConta)} não ${foraDaConta === 1 ? "entrou" : "entraram"} na conta` +
+    h("p", null, `${plural(n, "criança considerada", "crianças consideradas")}. Como a casa foi localizada: ` +
+      [comoPlanilha ? `pela coordenada da planilha da Secretaria (${contagemImpressa(comoPlanilha)})` : "",
+        comoNome ? `pelo nome do lugar no endereço, com o Cadastro Nacional de Endereços do IBGE (${contagemImpressa(comoNome)})` : "",
+        comoMapa ? `marcada no mapa por quem conhece a região (${contagemImpressa(comoMapa)})` : ""].filter(Boolean).join("; ") +
+      ". Distância por dia, ida e volta, pela estrada mapeada entre a casa e a escola."),
+    // com 1 a 4, sai "menos de 5" (plural); com 5 ou mais, plural também
+    foraDaConta ? h("p", null, `Da lista da Secretaria, ${contagemImpressa(foraDaConta)} crianças não entraram na conta` +
       ` (sem localização ou deixadas de fora pela Secretaria).`) : null,
     pequeno ? h("p", null, `Com menos de ${MIN_GRUPO} crianças, este resumo não mostra mediana nem quartis: com tão poucas, ` +
       "os números apontariam casas.") : h("ul", null,
@@ -684,7 +803,8 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
     h("p", { class: "sec-papel-metodo" }, "Como foi medido: menor caminho pela malha viária do OpenStreetMap (colaboradores do " +
       "OpenStreetMap), da estrada mais perto da casa à estrada mais perto da escola, ida e volta. É o mínimo: o transporte " +
       "escolar passa por outras casas e faz o caminho maior. “Sem rota”: casa ou escola a mais de 1 km da estrada " +
-      "mapeada, ou sem ligação por estrada (travessia de rio, por exemplo). Faixas com 1 a 4 crianças aparecem como " +
+      "mapeada, ou sem ligação por estrada (travessia de rio, por exemplo). A localização pelo nome do lugar aponta o " +
+      "povoado, o córrego ou a rua, não a casa, e costuma errar algumas centenas de metros. Faixas com 1 a 4 crianças aparecem como " +
       "“menos de 5”. Os endereços e a localização das crianças ficaram no computador da Secretaria."),
     h("p", { class: "sec-papel-metodo" }, "Escola em Pauta: ferramenta não oficial, feita por estudantes da FIAP. " +
       "Confira os números antes de usar numa decisão."));
@@ -738,7 +858,9 @@ function baixarCsv(s: Estado, destinos: Destino[]): void {
   const linhas = casas.map((k, i) => {
     const m = ms[i];
     const obs = k.fora ? `deixada de fora: ${k.fora}` : !k.ponto ? "sem localização" : m?.hoje.aviso ?? "";
-    const como = k.fora ? "" : k.como === "planilha" ? "coordenada da planilha" : k.como === "mapa" ? "marcada no mapa" : "";
+    const como = k.fora || !k.ponto ? "" : k.como === "planilha" ? "coordenada da planilha" : k.como === "mapa" ? "marcada no mapa"
+      : k.opcoes.length > 1 ? (k.ok ? "nome do lugar, escolhido entre vários" : "nome do lugar, em dúvida entre vários")
+      : `nome do lugar: ${nivelLegivel(k.nivel)}`;
     const numeros = [k.ponto ? k.ponto[0].toFixed(6).replace(".", ",") : "", k.ponto ? k.ponto[1].toFixed(6).replace(".", ",") : "",
       num(m?.hoje.km), num(m?.hoje.chao), ...destinos.flatMap((_, j) => [num(m?.depois[j]?.km), num(m?.depois[j]?.chao), num(m ? aumento(m, j) : null)])];
     return [String(k.linha), texto(k.id ?? ""), texto(k.endereco), como, ...numeros, texto(obs)].join(";");
@@ -751,13 +873,13 @@ interface Trabalho {
   versao: 1;
   escola: number;
   escolhidas: number[];
-  casas: Pick<Casa, "linha" | "id" | "endereco" | "cidade" | "uf" | "ponto" | "como" | "fora" | "notaCoord" | "escola" | "inep">[];
+  casas: Pick<Casa, "linha" | "id" | "endereco" | "cidade" | "uf" | "ponto" | "como" | "nivel" | "opcoes" | "ok" | "fora" | "notaCoord" | "escola" | "inep">[];
 }
 
 function salvarTrabalho(s: Estado): void {
   const t: Trabalho = { formato: "escola-em-pauta/secretaria", versao: 1, escola: s.escola.c, escolhidas: s.escolhidas,
-    casas: s.casas!.map(({ linha, id, endereco, cidade, uf, ponto, como, fora, notaCoord, escola, inep }) =>
-      ({ linha, id, endereco, cidade, uf, ponto, como, fora, notaCoord, escola, inep })) };
+    casas: s.casas!.map(({ linha, id, endereco, cidade, uf, ponto, como, nivel, opcoes, ok, fora, notaCoord, escola, inep }) =>
+      ({ linha, id, endereco, cidade, uf, ponto, como, nivel, opcoes, ok, fora, notaCoord, escola, inep })) };
   baixar(`trabalho-secretaria-${s.escola.c}.json`, JSON.stringify(t), "application/json");
 }
 
@@ -772,14 +894,16 @@ function abrirTrabalho(s: Estado, bytes: Uint8Array): void {
   const ok = Array.isArray(t.casas) && Array.isArray(t.escolhidas) && t.casas.every((k) =>
     Number.isInteger(k.linha) && typeof k.endereco === "string" && (k.id === null || typeof k.id === "string") &&
     (k.ponto === null || (Array.isArray(k.ponto) && k.ponto.length === 2 && k.ponto.every(Number.isFinite))) &&
-    (k.como === null || k.como === "planilha" || k.como === "mapa") && (k.fora === null || typeof k.fora === "string"));
+    (k.como === null || k.como === "planilha" || k.como === "nome" || k.como === "mapa") && (k.fora === null || typeof k.fora === "string") &&
+    Array.isArray(k.opcoes) && k.opcoes.every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)) && typeof k.ok === "boolean");
   if (!ok) throw new ErroPlanilha("o trabalho salvo está corrompido ou foi editado à mão");
   if (t.escola !== s.escola.c) throw new ErroPlanilha(`este trabalho é de outra escola (código ${t.escola}); abra a página dela primeiro`);
   s.arquivo = null;
   s.casas = t.casas.map((k) => ({ ...k, coord: k.como === "planilha" && k.ponto ? [k.ponto[0], k.ponto[1]] : null }));
+  s.procurando = null;
   s.escolhidas = t.escolhidas.filter((c) => s.destinos.some((d) => d.r.c === c));
   s.medidas = null;
   s.selecionada = null;
-  s.filtro = t.casas.some((k) => !k.ponto && !k.fora) ? "localizar" : "todas";
+  s.filtro = "conferir";
   desenhar();
 }
