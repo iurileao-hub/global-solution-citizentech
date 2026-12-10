@@ -43,7 +43,9 @@ function arquivos(dir) {
 }
 
 // 5. malha em blocos
-cpSync(BLOCOS, join(SITE, "malha"), { recursive: true });
+// os nomes de lugar (lugares/, 106 MB) vão para o segundo site (scripts/publicar_lugares.sh): com eles, este passava
+// de 1 GB e a publicação do Pages travava em "syncing_files" (10/12/2026)
+cpSync(BLOCOS, join(SITE, "malha"), { recursive: true, filter: (f) => !f.startsWith(join(BLOCOS, "lugares")) });
 const malha = JSON.parse(readFileSync(join(BLOCOS, "indice.json"), "utf-8"));
 
 // 4. service worker: versão = hash do app + versão dos dados

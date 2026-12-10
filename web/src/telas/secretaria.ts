@@ -69,6 +69,9 @@ class Calculo {
 let calculo: Calculo | null = null;
 const trabalhador = () => (calculo ??= new Calculo());
 const BASE_MALHA = () => new URL("malha/", location.href.split("#")[0]).href;
+/** Os nomes de lugar (106 MB) moram num segundo site do Pages: com eles, o principal passava do limite de 1 GB e a
+ * publicação travava (10/12/2026). Em desenvolvimento, o Vite serve a mesma pasta em /malha/lugares/. */
+const BASE_LUGARES = () => (import.meta.env.DEV ? `${BASE_MALHA()}lugares/` : "https://iurileao-hub.github.io/escola-em-pauta-lugares/");
 
 // ---------- coordenadas das escolas (malha/escolas/<UF>.json) ----------
 
@@ -415,7 +418,7 @@ function aplicarEscolas(s: Estado): void {
   void localizarPorNome(s);
 }
 
-// ---------- localizar pelo nome do lugar (malha/lugares/, CNEFE 2022) ----------
+// ---------- localizar pelo nome do lugar (segundo site, CNEFE 2022) ----------
 
 let municipios: Promise<Record<string, Record<string, number>>> | null = null;
 const indicesLugares = new Map<number, Promise<IndiceLugares>>();
@@ -430,12 +433,12 @@ async function gunzipJson<T>(url: string): Promise<T> {
 /** O índice de nomes de lugar do município (pelo nome, como a ficha e a planilha escrevem), ou null. */
 async function indiceDe(uf: string, municipio: string): Promise<IndiceLugares | null> {
   // falha de rede não fica guardada: a próxima tentativa baixa de novo
-  municipios ??= fetch(`${BASE_MALHA()}lugares/indice.json`).then((r) => (r.ok ? r.json() : {}))
+  municipios ??= fetch(`${BASE_LUGARES()}indice.json`).then((r) => (r.ok ? r.json() : {}))
     .catch((e) => { municipios = null; throw e; });
   const cod = (await municipios)[uf.toUpperCase()]?.[normLugar(municipio)];
   if (!cod) return null;
   if (!indicesLugares.has(cod)) {
-    indicesLugares.set(cod, gunzipJson<DocLugares>(`${BASE_MALHA()}lugares/${cod}.json.gz`).then((d) => new IndiceLugares(d))
+    indicesLugares.set(cod, gunzipJson<DocLugares>(`${BASE_LUGARES()}${cod}.json.gz`).then((d) => new IndiceLugares(d))
       .catch((e) => { indicesLugares.delete(cod); throw e; }));
   }
   return indicesLugares.get(cod)!;
