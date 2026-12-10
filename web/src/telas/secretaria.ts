@@ -728,17 +728,20 @@ const num = (x: number | null | undefined) => (x === null || x === undefined ? "
 function baixarCsv(s: Estado, destinos: Destino[]): void {
   const casas = s.casas!;
   const ms = s.medidas!;
-  const campo = (t: string) => (/[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
+  const campo = (t: string) => (/[;"\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t);
+  // texto vindo da planilha que começa com = + - @ viraria FÓRMULA no Excel (injeção por CSV): o apóstrofo a
+  // desarma. Só nos campos de texto: os números que a página gera (coordenada, km) continuam números
+  const texto = (t: string) => campo(/^[=+\-@\t\r]/.test(t) ? `'${t}` : t);
   const cab = ["Linha da planilha", "Identificação", "Endereço", "Como foi localizada", "Latitude", "Longitude",
     "Hoje: km por dia", "Hoje: km de chão", ...destinos.flatMap((d, j) => [`Escola ${j + 1} (${nomeEscola(d.r.n)}): km por dia`,
       `Escola ${j + 1}: km de chão`, `Escola ${j + 1}: a mais por dia`]), "Observação"];
   const linhas = casas.map((k, i) => {
     const m = ms[i];
     const obs = k.fora ? `deixada de fora: ${k.fora}` : !k.ponto ? "sem localização" : m?.hoje.aviso ?? "";
-    return [String(k.linha), k.id ?? "", k.endereco, k.fora ? "" : k.como === "planilha" ? "coordenada da planilha" : k.como === "mapa" ? "marcada no mapa" : "",
-      k.ponto ? k.ponto[0].toFixed(6).replace(".", ",") : "", k.ponto ? k.ponto[1].toFixed(6).replace(".", ",") : "",
-      num(m?.hoje.km), num(m?.hoje.chao), ...destinos.flatMap((_, j) => [num(m?.depois[j]?.km), num(m?.depois[j]?.chao), num(m ? aumento(m, j) : null)]),
-      obs].map(campo).join(";");
+    const como = k.fora ? "" : k.como === "planilha" ? "coordenada da planilha" : k.como === "mapa" ? "marcada no mapa" : "";
+    const numeros = [k.ponto ? k.ponto[0].toFixed(6).replace(".", ",") : "", k.ponto ? k.ponto[1].toFixed(6).replace(".", ",") : "",
+      num(m?.hoje.km), num(m?.hoje.chao), ...destinos.flatMap((_, j) => [num(m?.depois[j]?.km), num(m?.depois[j]?.chao), num(m ? aumento(m, j) : null)])];
+    return [String(k.linha), texto(k.id ?? ""), texto(k.endereco), como, ...numeros, texto(obs)].join(";");
   });
   baixar(`distancias-${s.escola.c}.csv`, "﻿" + [cab.map(campo).join(";"), ...linhas].join("\r\n") + "\r\n", "text/csv;charset=utf-8");
 }
@@ -766,6 +769,11 @@ function abrirTrabalho(s: Estado, bytes: Uint8Array): void {
     throw new ErroPlanilha("o arquivo .json não é um trabalho salvo por esta página");
   }
   if (t.formato !== "escola-em-pauta/secretaria") throw new ErroPlanilha("o arquivo .json não é um trabalho salvo por esta página");
+  const ok = Array.isArray(t.casas) && Array.isArray(t.escolhidas) && t.casas.every((k) =>
+    Number.isInteger(k.linha) && typeof k.endereco === "string" && (k.id === null || typeof k.id === "string") &&
+    (k.ponto === null || (Array.isArray(k.ponto) && k.ponto.length === 2 && k.ponto.every(Number.isFinite))) &&
+    (k.como === null || k.como === "planilha" || k.como === "mapa") && (k.fora === null || typeof k.fora === "string"));
+  if (!ok) throw new ErroPlanilha("o trabalho salvo está corrompido ou foi editado à mão");
   if (t.escola !== s.escola.c) throw new ErroPlanilha(`este trabalho é de outra escola (código ${t.escola}); abra a página dela primeiro`);
   s.arquivo = null;
   s.casas = t.casas.map((k) => ({ ...k, coord: k.como === "planilha" && k.ponto ? [k.ponto[0], k.ponto[1]] : null }));
