@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { achar, candidatos, IndiceLugares, norm } from "../src/nucleo/lugares";
+import { achar, candidatos, IndiceLugares, norm, semTipo, umaLetra } from "../src/nucleo/lugares";
 
 const PASTA = new URL("../../data/contrato_lugares/", import.meta.url);
 const contrato = JSON.parse(readFileSync(new URL("casos.json", PASTA), "utf-8"));
@@ -42,5 +42,15 @@ describe("localizador por nome de lugar", () => {
     expect(candidatos("Sítio Boa Esperança - Córrego Alegre, S/N, 29380-000 Muniz Freire - ES", "Muniz Freire"))
       .toEqual(["SITIO BOA ESPERANCA", "CORREGO ALEGRE", "BOA ESPERANCA", "ALEGRE"]);
     expect(candidatos("Córrego Fundo, s / n")).toEqual(["CORREGO FUNDO", "FUNDO"]);
+    expect(candidatos("Sítio no Sapatu")).toEqual(["SITIO NO SAPATU", "NO SAPATU", "SAPATU"]);
+    expect(semTipo("COMUNIDADE QUILOMBOLA NHUGUARA")).toBe("NHUGUARA");
+  });
+
+  it("uma letra de diferença", () => {
+    expect(umaLetra("NHUNGUARA", "NHUGUARA") && umaLetra("NHUGUARA", "NHUNGUARA")).toBe(true);
+    expect(umaLetra("PALMITAL", "PLAMITAL")).toBe(true);
+    expect(umaLetra("PALMITAL", "PALMITAS")).toBe(true);
+    expect(umaLetra("PALMITAL", "PELMITOL")).toBe(false);
+    expect(umaLetra("PALMITAL", "PALMITALES")).toBe(false);
   });
 });

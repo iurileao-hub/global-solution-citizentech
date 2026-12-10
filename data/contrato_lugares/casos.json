@@ -1,5 +1,5 @@
 {
-"lugares_py_sha256": "c509499c439ba966f2abc1f5b32bbe93447528e8c0e580697ddefbd862a92185",
+"lugares_py_sha256": "32268d8db268461c979cc3955ee58fe1f73df19ef8dfebdc815c19432082dabd",
 "casos": [
 {
 "m": 3203700,
@@ -285,6 +285,24 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Antonio Raimundo Deps",
+"pontos": [
+[
+-20.4649,
+-41.4112,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Casa na Centro",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
 "e": "RUA PROJETADA 4, S/N, ALTO NORTE",
 "pontos": [
 [
@@ -346,6 +364,24 @@
 {
 "m": 3203700,
 "e": "Rua 38, ALTO NORTE (projetada 4)",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Projetada 4",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Casa na Alto Norte",
 "pontos": [
 [
 -20.2402,
@@ -441,6 +477,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Joao",
+"pontos": [
+[
+-20.4088,
+-41.3501,
+81
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Casa na Sao Joao",
+"pontos": [
+[
+-20.4089,
+-41.3501,
+82
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "RUA FRANCISCO ANTONIO LUCIO, S/N, CENTRO",
 "pontos": [
 [
@@ -502,6 +562,18 @@
 {
 "m": 3203700,
 "e": "Rua 16, CENTRO (francisco antonio lucio)",
+"pontos": [
+[
+-20.4661,
+-41.4102,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Sítio no Francisco Antonio Lucio",
 "pontos": [
 [
 -20.4661,
@@ -597,6 +669,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Deolindo Machado",
+"pontos": [
+[
+-20.3359,
+-41.3937,
+8
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Casa na Piacu",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "RUA JOSE MORGADO, S/N, MENINO JESUS",
 "pontos": [
 [
@@ -678,6 +774,30 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Jose Morgado",
+"pontos": [
+[
+-20.4021,
+-41.4287,
+14
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Casa na Menino Jesus",
+"pontos": [
+[
+-20.4021,
+-41.4283,
+324
+]
+],
+"nivel": "lugar"
 },
 {
 "m": 3203700,
@@ -765,6 +885,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Simao",
+"pontos": [
+[
+-20.558,
+-41.4564,
+67
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Casa na Sao Simao",
+"pontos": [
+[
+-20.5627,
+-41.4538,
+133
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "RODOVIA TOUFIK FAISSAL, S/N, SAO SIMAO",
 "pontos": [
 [
@@ -844,6 +988,23 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Toufik Faissal",
+"pontos": [
+[
+-20.5675,
+-41.4519,
+37
+],
+[
+-20.4706,
+-41.4152,
+9
+]
+],
+"nivel": "ambíguo"
 },
 {
 "m": 3203700,
@@ -939,6 +1100,12 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Es 181",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
 "e": "RUA MANOEL JOSE VIANA, S/N, PIACU",
 "pontos": [
 [
@@ -1008,6 +1175,18 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Manoel Jose Viana",
+"pontos": [
+[
+-20.3362,
+-41.3933,
+31
+]
+],
+"nivel": "rua"
 },
 {
 "m": 3203700,
@@ -1095,6 +1274,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Willian Nicolau",
+"pontos": [
+[
+-20.4622,
+-41.4189,
+107
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Casa na Sao Vicente",
+"pontos": [
+[
+-20.463,
+-41.4197,
+367
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "RUA PROJETADA, S/N, ALTO NORTE",
 "pontos": [
 [
@@ -1152,6 +1355,12 @@
 ]
 ],
 "nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Projetada",
+"pontos": [],
+"nivel": "não achado"
 },
 {
 "m": 3203700,
@@ -1228,6 +1437,30 @@
 {
 "m": 3203700,
 "e": "Rua 88, RIBEIRAO SAO DOMINGOS (domingos)",
+"pontos": [
+[
+-20.539,
+-41.5902,
+61
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Domingos",
+"pontos": [
+[
+-20.5375,
+-41.5925,
+14
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "Casa na Ribeirao Sao Domingos",
 "pontos": [
 [
 -20.539,
@@ -1321,6 +1554,12 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no 262",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
 "e": "CORREGO RICO, S/N, CORREGO RICO",
 "pontos": [
 [
@@ -1394,6 +1633,30 @@
 {
 "m": 3203700,
 "e": "Rua 40, CORREGO RICO (rico)",
+"pontos": [
+[
+-20.4002,
+-41.3743,
+92
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Rico",
+"pontos": [
+[
+-20.398,
+-41.3745,
+192
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Casa na Corrego Rico",
 "pontos": [
 [
 -20.4002,
@@ -1489,6 +1752,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Guaribu",
+"pontos": [
+[
+-20.5004,
+-41.486,
+117
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Casa na Guaribu",
+"pontos": [
+[
+-20.5004,
+-41.486,
+117
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "SITIO NOVO DESTINO, S/N, NOVO DESNO",
 "pontos": [
 [
@@ -1573,6 +1860,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Novo Destino",
+"pontos": [
+[
+-20.3216,
+-41.3899,
+24
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Casa na Novo Desno",
+"pontos": [
+[
+-20.323,
+-41.3846,
+1
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "CORREGO BOM DESTINO, S/N, BOM DESTINO",
 "pontos": [
 [
@@ -1646,6 +1957,30 @@
 {
 "m": 3203700,
 "e": "Rua 13, BOM DESTINO (bom destino)",
+"pontos": [
+[
+-20.3685,
+-41.4321,
+180
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Bom Destino",
+"pontos": [
+[
+-20.3685,
+-41.4321,
+180
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Casa na Bom Destino",
 "pontos": [
 [
 -20.3685,
@@ -1741,6 +2076,40 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Cristal",
+"pontos": [
+[
+-20.4745,
+-41.4538,
+50
+],
+[
+-20.3104,
+-41.4128,
+41
+],
+[
+-20.362,
+-41.3807,
+20
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "Casa na Mata Pau",
+"pontos": [
+[
+-20.292,
+-41.4052,
+354
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "CORREGO ASSUNCAO, S/N, ALTO NORTE",
 "pontos": [
 [
@@ -1813,6 +2182,18 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Assuncao",
+"pontos": [
+[
+-20.2353,
+-41.3677,
+336
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "ESTRADA FORTALEZA, S/N, PIACU",
 "pontos": [
 [
@@ -1882,6 +2263,23 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Fortaleza",
+"pontos": [
+[
+-20.3581,
+-41.4051,
+139
+],
+[
+-20.4637,
+-41.3784,
+36
+]
+],
+"nivel": "ambíguo"
 },
 {
 "m": 3203700,
@@ -2074,6 +2472,60 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Vista Alegre",
+"pontos": [
+[
+-20.4954,
+-41.3647,
+63
+],
+[
+-20.4797,
+-41.4938,
+47
+],
+[
+-20.3879,
+-41.4334,
+46
+],
+[
+-20.4901,
+-41.5638,
+24
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "Casa na Vista Alegre",
+"pontos": [
+[
+-20.4954,
+-41.3647,
+63
+],
+[
+-20.4797,
+-41.4938,
+47
+],
+[
+-20.3879,
+-41.4334,
+46
+],
+[
+-20.4901,
+-41.5638,
+24
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
 "e": "RUA DEMERVAL RIBEIRO SOARES, S/N, CENTRO",
 "pontos": [
 [
@@ -2135,6 +2587,18 @@
 {
 "m": 3203700,
 "e": "Rua 66, CENTRO (demerval ribeiro soares)",
+"pontos": [
+[
+-20.4597,
+-41.4162,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Sítio no Demerval Ribeiro Soares",
 "pontos": [
 [
 -20.4597,
@@ -2230,6 +2694,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Cafe",
+"pontos": [
+[
+-20.3778,
+-41.4252,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Casa na Cafe",
+"pontos": [
+[
+-20.3778,
+-41.4252,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "AVENIDA HELIA DE ASSIS MARTINS, S/N, CENTRO SANTA BARBARA",
 "pontos": [
 [
@@ -2314,6 +2802,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Helia De Assis Martins",
+"pontos": [
+[
+-20.4571,
+-41.4096,
+66
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Casa na Centro Santa Barbara",
+"pontos": [
+[
+-20.4505,
+-41.4056,
+133
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "RUA SEM DENOMINACAO 2, S/N, PIACU",
 "pontos": [
 [
@@ -2371,6 +2883,18 @@
 ]
 ],
 "nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Sem Denominacao 2",
+"pontos": [
+[
+-20.461,
+-41.4108,
+20
+]
+],
+"nivel": "rua (nome parecido)"
 },
 {
 "m": 3203700,
@@ -2443,6 +2967,23 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Da Conceicao",
+"pontos": [
+[
+-20.3364,
+-41.3908,
+73
+],
+[
+-20.3787,
+-41.406,
+14
+]
+],
+"nivel": "ambíguo"
 },
 {
 "m": 3203700,
@@ -2530,6 +3071,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Moises Cogo",
+"pontos": [
+[
+-20.4359,
+-41.4467,
+61
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Casa na Sao Pedro",
+"pontos": [
+[
+-20.4347,
+-41.447,
+189
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "CORREGO CARNEIROS, S/N, BARRA TOMBOS",
 "pontos": [
 [
@@ -2611,6 +3176,30 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Carneiros",
+"pontos": [
+[
+-20.3508,
+-41.4169,
+26
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Casa na Barra Tombos",
+"pontos": [
+[
+-20.3508,
+-41.4169,
+26
+]
+],
+"nivel": "lugar"
 },
 {
 "m": 3203700,
@@ -2698,6 +3287,24 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Br 181",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Casa na Guarani",
+"pontos": [
+[
+-20.2896,
+-41.3768,
+214
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "RUA 27 DE SETEMBRO, S/N, SAO VICENTE",
 "pontos": [
 [
@@ -2770,6 +3377,18 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no 27 De Setembro",
+"pontos": [
+[
+-20.464,
+-41.4202,
+31
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
 "e": "RUA JOAQUIM RIBEIRO SOARES, S/N, SAO VICENTE",
 "pontos": [
 [
@@ -2839,6 +3458,18 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Joaquim Ribeiro Soares",
+"pontos": [
+[
+-20.4629,
+-41.4213,
+63
+]
+],
+"nivel": "rua"
 },
 {
 "m": 3203700,
@@ -2923,6 +3554,30 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Do Emboque",
+"pontos": [
+[
+-20.24,
+-41.3793,
+64
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Casa na Assuncao",
+"pontos": [
+[
+-20.2353,
+-41.3677,
+336
+]
+],
+"nivel": "lugar"
 },
 {
 "m": 3203700,
@@ -3034,6 +3689,24 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no 181",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Casa na Asfalto",
+"pontos": [
+[
+-20.3298,
+-41.3898,
+106
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "RUA LAURIDES SANGI BOREL, S/N, SANTA TEREZINHA",
 "pontos": [
 [
@@ -3118,6 +3791,30 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Laurides Sangi Borel",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+56
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Casa na Santa Terezinha",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+116
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
 "e": "RUA JOSE RIBEIRO PIMENTEL 2, S/N, MENINO JESUS",
 "pontos": [
 [
@@ -3190,6 +3887,18 @@
 },
 {
 "m": 3203700,
+"e": "Sítio no Jose Ribeiro Pimentel 2",
+"pontos": [
+[
+-20.4033,
+-41.4289,
+7
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
 "e": "RUA SAMUEL GONCALVES BASTOS, S/N, PIACU",
 "pontos": [
 [
@@ -3259,6 +3968,18 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sítio no Samuel Goncalves Bastos",
+"pontos": [
+[
+-20.337,
+-41.3906,
+45
+]
+],
+"nivel": "rua"
 },
 {
 "m": 3203700,
@@ -3348,6 +4069,23 @@
 {
 "m": 3203700,
 "e": "Rua 95, CENTRO (jose bazzarella)",
+"pontos": [
+[
+-20.4651,
+-41.4121,
+27
+],
+[
+-20.4028,
+-41.4289,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "Sítio no Jose Bazzarella",
 "pontos": [
 [
 -20.4651,
@@ -3900,6 +4638,24 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Clarindo Xavier",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Casa na Sede",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
 "e": "RUA JUCELINO KUBITSCHEK, S/N, SEDE",
 "pontos": [
 [
@@ -3961,6 +4717,18 @@
 {
 "m": 2309409,
 "e": "Rua 59, SEDE (jucelino kubitschek)",
+"pontos": [
+[
+-5.5351,
+-40.7794,
+105
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Jucelino Kubitschek",
 "pontos": [
 [
 -5.5351,
@@ -4056,6 +4824,30 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Malhada Grande",
+"pontos": [
+[
+-5.491,
+-40.742,
+270
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Casa na Malhada Grande",
+"pontos": [
+[
+-5.491,
+-40.742,
+270
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "RUA RAIMUNDO PEREIRA LEITE, S/N, SEDE",
 "pontos": [
 [
@@ -4122,6 +4914,18 @@
 -5.5279,
 -40.7781,
 64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Raimundo Pereira Leite",
+"pontos": [
+[
+-5.5357,
+-40.7796,
+55
 ]
 ],
 "nivel": "rua"
@@ -4212,6 +5016,30 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Flor Do Campo",
+"pontos": [
+[
+-5.5898,
+-40.6533,
+216
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Casa na Santa Maria",
+"pontos": [
+[
+-5.5305,
+-40.6668,
+167
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "RUA PEDRO CARVALHEDO, S/N, SEDE",
 "pontos": [
 [
@@ -4273,6 +5101,18 @@
 {
 "m": 2309409,
 "e": "Rua 60, SEDE (pedro carvalhedo)",
+"pontos": [
+[
+-5.5389,
+-40.7748,
+114
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Pedro Carvalhedo",
 "pontos": [
 [
 -5.5389,
@@ -4357,6 +5197,30 @@
 {
 "m": 2309409,
 "e": "Rua 35, OLHO DA AGUA (olho da agua)",
+"pontos": [
+[
+-5.518,
+-40.8399,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Sítio no Olho Da Agua",
+"pontos": [
+[
+-5.518,
+-40.8399,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Casa na Olho Da Agua",
 "pontos": [
 [
 -5.518,
@@ -4498,6 +5362,35 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Francisco Rufino",
+"pontos": [
+[
+-5.5338,
+-40.7756,
+46
+],
+[
+-5.7048,
+-40.7456,
+32
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "Casa na Sao Raimundo",
+"pontos": [
+[
+-5.696,
+-40.7447,
+875
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "RUA JOAO DONA, S/N, SEDE",
 "pontos": [
 [
@@ -4559,6 +5452,18 @@
 {
 "m": 2309409,
 "e": "Rua 90, SEDE (joao dona)",
+"pontos": [
+[
+-5.5392,
+-40.771,
+79
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Joao Dona",
 "pontos": [
 [
 -5.5392,
@@ -4642,6 +5547,18 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Frei Vidal",
+"pontos": [
+[
+-5.5335,
+-40.7842,
+24
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
 "e": "AVENIDA JOSE MARIA FERNANDES LEITAO, S/N, SEDE",
 "pontos": [
 [
@@ -4703,6 +5620,18 @@
 {
 "m": 2309409,
 "e": "Rua 19, SEDE (jose maria fernandes leitao)",
+"pontos": [
+[
+-5.5398,
+-40.7677,
+450
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Jose Maria Fernandes Leitao",
 "pontos": [
 [
 -5.5398,
@@ -4798,6 +5727,30 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Rogerio Sousa Pereira",
+"pontos": [
+[
+-5.5548,
+-40.7857,
+49
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Casa na Acude Oriente 2",
+"pontos": [
+[
+-5.5549,
+-40.7859,
+109
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 2309409,
 "e": "ESTRADA PARA O CAMPESTRE, S/N, ACAMPAMENTO",
 "pontos": [
 [
@@ -4882,6 +5835,30 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Para O Campestre",
+"pontos": [
+[
+-5.6216,
+-40.7291,
+21
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Casa na Acampamento",
+"pontos": [
+[
+-5.6217,
+-40.719,
+54
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "AVENIDA FRANCISCO, S/N, SEDE",
 "pontos": [
 [
@@ -4943,6 +5920,18 @@
 {
 "m": 2309409,
 "e": "Rua 3, SEDE (francisco)",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Francisco",
 "pontos": [
 [
 -5.5375,
@@ -5048,6 +6037,40 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Do Cavaco",
+"pontos": [
+[
+-5.535,
+-40.857,
+104
+],
+[
+-5.5343,
+-40.7921,
+54
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "Casa na Cavaco",
+"pontos": [
+[
+-5.535,
+-40.857,
+104
+],
+[
+-5.5343,
+-40.7921,
+54
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
 "e": "ENTRADA LAGOA DOS NERES A CRUZEIRO, S/N, SAO RAIMUNDO",
 "pontos": [
 [
@@ -5117,6 +6140,18 @@
 ]
 ],
 "nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Sítio no Lagoa Dos Neres A Cruzeiro",
+"pontos": [
+[
+-5.6815,
+-40.8232,
+28
+]
+],
+"nivel": "rua (nome parecido)"
 },
 {
 "m": 2309409,
@@ -5193,6 +6228,30 @@
 {
 "m": 2309409,
 "e": "Rua 3, PALESTINA (chapadinha)",
+"pontos": [
+[
+-5.6564,
+-40.7677,
+706
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Sítio no Chapadinha",
+"pontos": [
+[
+-5.608,
+-40.8224,
+3
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "Casa na Palestina",
 "pontos": [
 [
 -5.6564,
@@ -5288,12 +6347,36 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Baixio Do Maia",
+"pontos": [
+[
+-5.6424,
+-40.8209,
+107
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Casa na Baixio Do Maia",
+"pontos": [
+[
+-5.6424,
+-40.8209,
+107
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "ESTRADA CE 187 A BARRIGUDA, S/N, BARRIGUDA",
 "pontos": [
 [
--5.6096,
+-5.6099,
 -40.7918,
-76
+88
 ]
 ],
 "nivel": "lugar"
@@ -5303,9 +6386,9 @@
 "e": "ESTRADA CE 187 A BARRIGUDA - BARRIGUDA",
 "pontos": [
 [
--5.6096,
+-5.6099,
 -40.7918,
-76
+88
 ]
 ],
 "nivel": "lugar"
@@ -5327,9 +6410,9 @@
 "e": "ESTRADA CE 187 A ARRIGUDA, barriguda",
 "pontos": [
 [
--5.6096,
+-5.6099,
 -40.7918,
-76
+88
 ]
 ],
 "nivel": "lugar"
@@ -5339,9 +6422,9 @@
 "e": "BARRIGUDA",
 "pontos": [
 [
--5.6096,
+-5.6099,
 -40.7918,
-76
+88
 ]
 ],
 "nivel": "lugar"
@@ -5363,9 +6446,33 @@
 "e": "Rua 43, BARRIGUDA (ce 187 a barriguda)",
 "pontos": [
 [
--5.6096,
+-5.6099,
 -40.7918,
-76
+88
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Sítio no Ce 187 A Barriguda",
+"pontos": [
+[
+-5.6095,
+-40.7916,
+68
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "Casa na Barriguda",
+"pontos": [
+[
+-5.6099,
+-40.7918,
+88
 ]
 ],
 "nivel": "lugar"
@@ -5438,6 +6545,18 @@
 -5.5279,
 -40.7781,
 64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Gentil Aragao",
+"pontos": [
+[
+-5.5407,
+-40.7744,
+18
 ]
 ],
 "nivel": "rua"
@@ -5535,6 +6654,35 @@
 ]
 ],
 "nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Sítio no Mae De Deus",
+"pontos": [
+[
+-5.5638,
+-40.8079,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Casa na Emaus",
+"pontos": [
+[
+-5.5562,
+-40.8402,
+327
+],
+[
+-5.5048,
+-40.8669,
+50
+]
+],
+"nivel": "ambíguo"
 },
 {
 "m": 2309409,
@@ -5699,6 +6847,18 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Rodrigo",
+"pontos": [
+[
+-5.5347,
+-40.7741,
+51
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
 "e": "POVOADO VARZEA DO MORRO, S/N, VARZEA DO MORRO",
 "pontos": [
 [
@@ -5783,6 +6943,30 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Varzea Do Morro",
+"pontos": [
+[
+-5.5377,
+-40.7336,
+64
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Casa na Varzea Do Morro",
+"pontos": [
+[
+-5.5377,
+-40.7336,
+64
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "RUA COELHO MASCARENHAS, S/N, SEDE",
 "pontos": [
 [
@@ -5855,6 +7039,18 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Coelho Mascarenhas",
+"pontos": [
+[
+-5.5356,
+-40.7729,
+56
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
 "e": "RUA ANTONIO ALEXANDRE DA COSTA, S/N, SEDE",
 "pontos": [
 [
@@ -5916,6 +7112,18 @@
 {
 "m": 2309409,
 "e": "Rua 87, SEDE (antonio alexandre da costa)",
+"pontos": [
+[
+-5.5407,
+-40.7847,
+96
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Antonio Alexandre Da Costa",
 "pontos": [
 [
 -5.5407,
@@ -6047,6 +7255,30 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Milagres A Mata Limpa",
+"pontos": [
+[
+-5.5752,
+-40.9012,
+17
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Casa na Mata Limpa",
+"pontos": [
+[
+-5.5752,
+-40.9012,
+17
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "AGLOMERADO PEDRA PRETA, S/N, PEDRA PRETA",
 "pontos": [
 [
@@ -6131,6 +7363,30 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Pedra Preta",
+"pontos": [
+[
+-5.7339,
+-40.781,
+16
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Casa na Pedra Preta",
+"pontos": [
+[
+-5.7339,
+-40.781,
+16
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "RUA SETE DE SETEMBRO, S/N, SEDE",
 "pontos": [
 [
@@ -6203,6 +7459,18 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Sete De Setembro",
+"pontos": [
+[
+-5.5361,
+-40.7743,
+53
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
 "e": "RUA ALVARO COELHO, S/N, SEDE",
 "pontos": [
 [
@@ -6264,6 +7532,18 @@
 {
 "m": 2309409,
 "e": "Rua 89, SEDE (alvaro coelho)",
+"pontos": [
+[
+-5.5384,
+-40.7768,
+163
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Alvaro Coelho",
 "pontos": [
 [
 -5.5384,
@@ -6383,6 +7663,30 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Braz Candido Moreira",
+"pontos": [
+[
+-5.5384,
+-40.7857,
+41
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Casa na Lagoa Do Tigre Sul",
+"pontos": [
+[
+-5.5383,
+-40.7876,
+340
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "RUA MOISES PINHEIRO SAMPAIO, S/N, SEDE",
 "pontos": [
 [
@@ -6449,6 +7753,18 @@
 -5.5279,
 -40.7781,
 64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Sítio no Moises Pinheiro Sampaio",
+"pontos": [
+[
+-5.5401,
+-40.7839,
+28
 ]
 ],
 "nivel": "rua"
@@ -6539,6 +7855,30 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Morro",
+"pontos": [
+[
+-5.5337,
+-40.7038,
+62
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Casa na Morro",
+"pontos": [
+[
+-5.5337,
+-40.7038,
+62
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "POVOADO LAGOA DAS PEDRAS, S/N, SAO RAIMUNDO",
 "pontos": [
 [
@@ -6611,6 +7951,18 @@
 },
 {
 "m": 2309409,
+"e": "Sítio no Lagoa Das Pedras",
+"pontos": [
+[
+-5.6776,
+-40.7489,
+75
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
 "e": "AGLOMERADO MONTE ALEGRE, S/N, SAO RAIMUNDO",
 "pontos": [
 [
@@ -6680,6 +8032,18 @@
 ]
 ],
 "nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Sítio no Monte Alegre",
+"pontos": [
+[
+-5.6521,
+-40.7361,
+4
+]
+],
+"nivel": "rua (nome parecido)"
 },
 {
 "m": 2309409,
@@ -6756,6 +8120,30 @@
 {
 "m": 2309409,
 "e": "Rua 9, LAGOA DA AREIA (lagoa da areia)",
+"pontos": [
+[
+-5.4843,
+-40.7613,
+151
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Sítio no Lagoa Da Areia",
+"pontos": [
+[
+-5.4843,
+-40.7613,
+151
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Casa na Lagoa Da Areia",
 "pontos": [
 [
 -5.4843,
@@ -7439,6 +8827,30 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Canaticu",
+"pontos": [
+[
+-1.6425,
+-49.7476,
+1096
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Casa na Proximo A Vila Salmo 23",
+"pontos": [
+[
+-1.771,
+-49.7398,
+2
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 1502806,
 "e": "RIO CARUACA, S/N, PIRIA",
 "pontos": [
 [
@@ -7553,6 +8965,45 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Caruaca",
+"pontos": [
+[
+-1.6907,
+-50.2983,
+61
+],
+[
+-1.5994,
+-50.41,
+45
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "Casa na Piria",
+"pontos": [
+[
+-1.5795,
+-50.0052,
+517
+],
+[
+-1.6287,
+-50.3019,
+111
+],
+[
+-1.8078,
+-49.8006,
+100
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
 "e": "RUA MIRACI GAMA, S/N, CENTRO",
 "pontos": [
 [
@@ -7631,6 +9082,24 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Miraci Gama",
+"pontos": [
+[
+-1.8094,
+-49.7992,
+110
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Casa na Centro",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
 "e": "RUA DA MATA, S/N, CURRALINHO",
 "pontos": [
 [
@@ -7668,8 +9137,14 @@
 {
 "m": 1502806,
 "e": "RUA DA ATA, curralinho",
-"pontos": [],
-"nivel": "não achado"
+"pontos": [
+[
+-1.808,
+-49.8041,
+44
+]
+],
+"nivel": "rua (nome parecido)"
 },
 {
 "m": 1502806,
@@ -7700,6 +9175,24 @@
 ]
 ],
 "nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Sítio no Da Mata",
+"pontos": [
+[
+-1.808,
+-49.8041,
+44
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Casa na Curralinho",
+"pontos": [],
+"nivel": "não achado"
 },
 {
 "m": 1502806,
@@ -7784,6 +9277,35 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Sítio no Pacujuta",
+"pontos": [
+[
+-1.6813,
+-49.6012,
+42
+],
+[
+-1.6583,
+-49.6651,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "Casa na Pacujuta Do Meio",
+"pontos": [
+[
+-1.6852,
+-49.6079,
+12
+]
+],
+"nivel": "lugar"
 },
 {
 "m": 1502806,
@@ -7881,6 +9403,35 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Aramaquiri",
+"pontos": [
+[
+-1.5103,
+-49.7876,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Casa na Lado Esquerdo",
+"pontos": [
+[
+-1.5105,
+-49.8098,
+48
+],
+[
+-1.5556,
+-49.7825,
+38
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
 "e": "RIO CANATICU, S/N, CANATICU",
 "pontos": [
 [
@@ -7965,6 +9516,18 @@
 },
 {
 "m": 1502806,
+"e": "Casa na Canaticu",
+"pontos": [
+[
+-1.6425,
+-49.7476,
+1096
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
 "e": "AVENIDA FLORIANO PEIXOTO, S/N, CURRALINHO",
 "pontos": [
 [
@@ -8026,6 +9589,18 @@
 {
 "m": 1502806,
 "e": "Rua 74, CURRALINHO (floriano peixoto)",
+"pontos": [
+[
+-1.815,
+-49.8045,
+260
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Sítio no Floriano Peixoto",
 "pontos": [
 [
 -1.815,
@@ -8109,6 +9684,18 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Rosa",
+"pontos": [
+[
+-1.8118,
+-49.7986,
+233
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
 "e": "RIO GUAJARA, S/N, CURRALINHO",
 "pontos": [
 [
@@ -8170,6 +9757,18 @@
 {
 "m": 1502806,
 "e": "Rua 39, CURRALINHO (guajara)",
+"pontos": [
+[
+-1.6294,
+-50.27,
+228
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Sítio no Guajara",
 "pontos": [
 [
 -1.6294,
@@ -8254,6 +9853,30 @@
 {
 "m": 1502806,
 "e": "Rua 46, RIO MUTUACA (mutuaca)",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Sítio no Mutuaca",
+"pontos": [
+[
+-1.6033,
+-50.1827,
+635
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Casa na Rio Mutuaca",
 "pontos": [
 [
 -1.5147,
@@ -8388,6 +10011,40 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Boa Esperanca",
+"pontos": [
+[
+-1.7115,
+-49.756,
+113
+],
+[
+-1.7952,
+-49.7613,
+13
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "Casa na Boa Esperanca",
+"pontos": [
+[
+-1.7115,
+-49.756,
+113
+],
+[
+-1.7952,
+-49.7613,
+13
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
 "e": "RIO CARUACA, S/N, CARUACA",
 "pontos": [
 [
@@ -8459,6 +10116,23 @@
 {
 "m": 1502806,
 "e": "Rua 58, CARUACA (caruaca)",
+"pontos": [
+[
+-1.6907,
+-50.2983,
+61
+],
+[
+-1.5994,
+-50.41,
+45
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "Casa na Caruaca",
 "pontos": [
 [
 -1.6907,
@@ -8548,6 +10222,18 @@
 {
 "m": 1502806,
 "e": "Rua 82, CURRALINHO (alcides moura)",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Sítio no Alcides Moura",
 "pontos": [
 [
 -1.8103,
@@ -8660,6 +10346,18 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Da Matriz",
+"pontos": [
+[
+-1.8112,
+-49.7965,
+241
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
 "e": "RUA MIRACI GAMA, S/N, PERPETO SOCORRO",
 "pontos": [
 [
@@ -8732,6 +10430,18 @@
 },
 {
 "m": 1502806,
+"e": "Casa na Perpeto Socorro",
+"pontos": [
+[
+-1.8093,
+-49.7956,
+14
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
 "e": "ILHA ARARAS, S/N, CURRALINHO",
 "pontos": [
 [
@@ -8793,6 +10503,18 @@
 {
 "m": 1502806,
 "e": "Rua 88, CURRALINHO (araras)",
+"pontos": [
+[
+-1.8005,
+-50.1155,
+90
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Sítio no Araras",
 "pontos": [
 [
 -1.8005,
@@ -8888,6 +10610,30 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Cajual",
+"pontos": [
+[
+-1.6815,
+-50.0477,
+340
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Casa na Vila Recreio Do Piria",
+"pontos": [
+[
+-1.678,
+-50.0474,
+450
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
 "e": "RUA DA MARAMBAIA, S/N, CENTRO",
 "pontos": [
 [
@@ -8949,6 +10695,18 @@
 {
 "m": 1502806,
 "e": "Rua 65, CENTRO (da marambaia)",
+"pontos": [
+[
+-1.8125,
+-49.7955,
+480
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Sítio no Da Marambaia",
 "pontos": [
 [
 -1.8125,
@@ -9032,6 +10790,18 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Acara",
+"pontos": [
+[
+-1.7188,
+-50.0124,
+41
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
 "e": "TRAVESSA CAFEZAL, S/N, CURRALINHO",
 "pontos": [
 [
@@ -9093,6 +10863,18 @@
 {
 "m": 1502806,
 "e": "Rua 78, CURRALINHO (cafezal)",
+"pontos": [
+[
+-1.8132,
+-49.8044,
+171
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Sítio no Cafezal",
 "pontos": [
 [
 -1.8132,
@@ -9198,6 +10980,35 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Cuera",
+"pontos": [
+[
+-1.5522,
+-49.9641,
+15
+],
+[
+-1.5801,
+-49.9674,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "Casa na Menino Jesus",
+"pontos": [
+[
+-1.5829,
+-49.9388,
+152
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
 "e": "RUA RAIMUNDO, S/N, AEROPORTO",
 "pontos": [
 [
@@ -9282,6 +11093,30 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Raimundo",
+"pontos": [
+[
+-1.8042,
+-49.7959,
+14
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Casa na Aeroporto",
+"pontos": [
+[
+-1.803,
+-49.7981,
+136
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
 "e": "RIO MARUARU, S/N, COMUNIDADE NOVA ESPERANCA",
 "pontos": [
 [
@@ -9363,6 +11198,30 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Sítio no Maruaru",
+"pontos": [
+[
+-1.8001,
+-49.8179,
+106
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Casa na Comunidade Nova Esperanca",
+"pontos": [
+[
+-1.7965,
+-49.8187,
+32
+]
+],
+"nivel": "lugar"
 },
 {
 "m": 1502806,
@@ -9486,6 +11345,18 @@
 },
 {
 "m": 1502806,
+"e": "Casa na Reserva Terra Grande Pracuuba",
+"pontos": [
+[
+-1.3802,
+-49.7877,
+48
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
 "e": "RIO CANATICU km 22, 29380-000 Cidade - UF",
 "pontos": [
 [
@@ -9582,6 +11453,18 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Sandoval Teixeira",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
 "e": "IGARAPE JAMBU ACU, S/N, LD ESQ JAMBU ACU",
 "pontos": [
 [
@@ -9663,6 +11546,30 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Sítio no Jambu Acu",
+"pontos": [
+[
+-1.719,
+-49.6142,
+27
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Casa na Ld Esq Jambu Acu",
+"pontos": [
+[
+-1.7201,
+-49.6141,
+5
+]
+],
+"nivel": "lugar"
 },
 {
 "m": 1502806,
@@ -9822,6 +11729,18 @@
 },
 {
 "m": 1502806,
+"e": "Casa na Igarape Tucunare",
+"pontos": [
+[
+-1.7185,
+-49.6192,
+4
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
 "e": "RIO CANATICU, S/N, DO OLEIRO AO PANEMA",
 "pontos": [
 [
@@ -9891,6 +11810,18 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Casa na Do Oleiro Ao Panema",
+"pontos": [
+[
+-1.7291,
+-49.7211,
+10
+]
+],
+"nivel": "lugar"
 },
 {
 "m": 1502806,
@@ -10002,6 +11933,18 @@
 },
 {
 "m": 1502806,
+"e": "Sítio no Esmeralda Fonseca",
+"pontos": [
+[
+-1.8138,
+-49.802,
+318
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
 "e": "FURO GRANDE PACUJUTA DE CIMA, S/N, FURO GRANDE DE CIMA",
 "pontos": [
 [
@@ -10075,6 +12018,30 @@
 {
 "m": 1502806,
 "e": "Rua 75, FURO GRANDE DE CIMA (grande pacujuta de cima)",
+"pontos": [
+[
+-1.7199,
+-49.5949,
+11
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Sítio no Grande Pacujuta De Cima",
+"pontos": [
+[
+-1.7187,
+-49.5904,
+13
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "Casa na Furo Grande De Cima",
 "pontos": [
 [
 -1.7199,
@@ -10213,8 +12180,14 @@
 {
 "m": 2912509,
 "e": "POVOADO DE PITUCY, S/N PREDIO. ZONA RURAL. 46540-000 Ibipitanga - BA.",
-"pontos": [],
-"nivel": "não achado"
+"pontos": [
+[
+-12.7774,
+-42.4464,
+76
+]
+],
+"nivel": "lugar (nome parecido)"
 },
 {
 "m": 2912509,
@@ -10222,11 +12195,11 @@
 "pontos": [
 [
 -12.9279,
--42.3499,
-83
+-42.3506,
+42
 ]
 ],
-"nivel": "lugar"
+"nivel": "rua + lugar"
 },
 {
 "m": 2912509,
@@ -10422,6 +12395,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Sitio Novo",
+"pontos": [
+[
+-12.8913,
+-42.384,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Sitio Novo",
+"pontos": [
+[
+-12.8913,
+-42.384,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
 "e": "ESTRADA DO CAMPO GRANDE, S/N, SUTIL",
 "pontos": [
 [
@@ -10506,6 +12503,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Do Campo Grande",
+"pontos": [
+[
+-12.9772,
+-42.4105,
+150
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Sutil",
+"pontos": [
+[
+-12.943,
+-42.4441,
+56
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "RUA LIOBINO COIMBRA, S/N, CENTRO",
 "pontos": [
 [
@@ -10584,6 +12605,24 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Liobino Coimbra",
+"pontos": [
+[
+-12.8825,
+-42.4838,
+75
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Casa na Centro",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
 "e": "RUA 5, S/N, CENTRO",
 "pontos": [
 [
@@ -10653,6 +12692,12 @@
 ]
 ],
 "nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no 5",
+"pontos": [],
+"nivel": "não achado"
 },
 {
 "m": 2912509,
@@ -10755,6 +12800,40 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Rodeador",
+"pontos": [
+[
+-12.9649,
+-42.4178,
+35
+],
+[
+-12.8549,
+-42.2872,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Casa na Rodeador",
+"pontos": [
+[
+-12.9649,
+-42.4178,
+35
+],
+[
+-12.8549,
+-42.2872,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
 "e": "AVENIDA CLERISTON ANDRADE, S/N, CENTRO",
 "pontos": [
 [
@@ -10816,6 +12895,18 @@
 {
 "m": 2912509,
 "e": "Rua 84, CENTRO (cleriston andrade)",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Cleriston Andrade",
 "pontos": [
 [
 -12.8803,
@@ -10911,6 +13002,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Para Manito",
+"pontos": [
+[
+-12.825,
+-42.3167,
+6
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Casa na Alvinopolis",
+"pontos": [
+[
+-12.8239,
+-42.3168,
+178
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "SITIO VARGEM QUEIMADA, S/N, VARGEM QUEIMADA",
 "pontos": [
 [
@@ -10995,6 +13110,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Vargem Queimada",
+"pontos": [
+[
+-12.861,
+-42.4219,
+23
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Vargem Queimada",
+"pontos": [
+[
+-12.861,
+-42.4219,
+23
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "RUA JOAQUIM ANTONIO PEREIRA, S/N, CENTRO",
 "pontos": [
 [
@@ -11056,6 +13195,18 @@
 {
 "m": 2912509,
 "e": "Rua 90, CENTRO (joaquim antonio pereira)",
+"pontos": [
+[
+-12.8773,
+-42.4839,
+35
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Joaquim Antonio Pereira",
 "pontos": [
 [
 -12.8773,
@@ -11166,6 +13317,40 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Lagoa Grande",
+"pontos": [
+[
+-12.804,
+-42.3331,
+26
+],
+[
+-12.9395,
+-42.3843,
+4
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Casa na Lagoa Grande",
+"pontos": [
+[
+-12.804,
+-42.3331,
+26
+],
+[
+-12.9395,
+-42.3843,
+4
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
 "e": "3A RUA DO LOTEAMENTO JOSE DIAS, S/N, CENTRO",
 "pontos": [
 [
@@ -11227,6 +13412,18 @@
 {
 "m": 2912509,
 "e": "Rua 24, CENTRO (do loteamento jose dias)",
+"pontos": [
+[
+-12.8775,
+-42.4872,
+39
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Do Loteamento Jose Dias",
 "pontos": [
 [
 -12.8775,
@@ -11311,6 +13508,30 @@
 {
 "m": 2912509,
 "e": "Rua 80, SACO DO FOGO (saco do fogo)",
+"pontos": [
+[
+-13.0286,
+-42.3555,
+370
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sítio no Saco Do Fogo",
+"pontos": [
+[
+-13.0286,
+-42.3555,
+370
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Saco Do Fogo",
 "pontos": [
 [
 -13.0286,
@@ -11436,6 +13657,40 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Lagoa Queimada",
+"pontos": [
+[
+-12.9565,
+-42.3205,
+78
+],
+[
+-12.7112,
+-42.4093,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Casa na Lagoa Queimada",
+"pontos": [
+[
+-12.9565,
+-42.3205,
+78
+],
+[
+-12.7112,
+-42.4093,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
 "e": "VARZEA JOAO, S/N, VARZEA DO SAO JOAO",
 "pontos": [
 [
@@ -11520,6 +13775,24 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Joao",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Casa na Varzea Do Sao Joao",
+"pontos": [
+[
+-12.9813,
+-42.3205,
+38
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "RUA SEM DENOMINACAO 53, S/N, CENTRO",
 "pontos": [],
 "nivel": "não achado"
@@ -11565,6 +13838,18 @@
 ]
 ],
 "nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Sem Denominacao 53",
+"pontos": [
+[
+-12.789,
+-42.3247,
+23
+]
+],
+"nivel": "lugar (nome parecido)"
 },
 {
 "m": 2912509,
@@ -11652,6 +13937,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Que Da Acesso Aos Lotes",
+"pontos": [
+[
+-12.9721,
+-42.4118,
+30
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Casa na Campo Grande",
+"pontos": [
+[
+-12.9772,
+-42.4105,
+150
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "POVOADO CASTANHAO, S/N, COMUNIDADE QUILOMBOLA CASTANHAO",
 "pontos": [
 [
@@ -11680,11 +13989,11 @@
 "pontos": [
 [
 -12.9279,
--42.3499,
-83
+-42.3506,
+42
 ]
 ],
-"nivel": "lugar"
+"nivel": "rua + lugar"
 },
 {
 "m": 2912509,
@@ -11696,7 +14005,7 @@
 42
 ]
 ],
-"nivel": "lugar"
+"nivel": "rua + lugar"
 },
 {
 "m": 2912509,
@@ -11708,7 +14017,7 @@
 42
 ]
 ],
-"nivel": "lugar"
+"nivel": "rua + lugar"
 },
 {
 "m": 2912509,
@@ -11716,15 +14025,39 @@
 "pontos": [
 [
 -12.9279,
--42.3499,
-83
+-42.3506,
+42
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 52, COMUNIDADE QUILOMBOLA CASTANHAO (castanhao)",
+"pontos": [
+[
+-12.9279,
+-42.3506,
+42
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sítio no Castanhao",
+"pontos": [
+[
+-12.9279,
+-42.3503,
+125
 ]
 ],
 "nivel": "lugar"
 },
 {
 "m": 2912509,
-"e": "Rua 52, COMUNIDADE QUILOMBOLA CASTANHAO (castanhao)",
+"e": "Casa na Comunidade Quilombola Castanhao",
 "pontos": [
 [
 -12.9279,
@@ -11830,6 +14163,40 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Do Cipo",
+"pontos": [
+[
+-12.9234,
+-42.4187,
+62
+],
+[
+-12.7504,
+-42.4427,
+33
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Casa na Cipo",
+"pontos": [
+[
+-12.9234,
+-42.4187,
+62
+],
+[
+-12.7504,
+-42.4427,
+33
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
 "e": "BECO SEM DENOMINACAO, S/N, CENTRO",
 "pontos": [
 [
@@ -11899,6 +14266,18 @@
 ]
 ],
 "nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Sem Denominacao",
+"pontos": [
+[
+-12.789,
+-42.3247,
+23
+]
+],
+"nivel": "lugar (nome parecido)"
 },
 {
 "m": 2912509,
@@ -11986,6 +14365,18 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Sem Denominacao 180",
+"pontos": [
+[
+-12.789,
+-42.3247,
+23
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 2912509,
 "e": "RUA SEM DENOMINACAO 10, S/N, CENTRO",
 "pontos": [],
 "nivel": "não achado"
@@ -12031,6 +14422,18 @@
 ]
 ],
 "nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Sem Denominacao 10",
+"pontos": [
+[
+-12.789,
+-42.3247,
+23
+]
+],
+"nivel": "lugar (nome parecido)"
 },
 {
 "m": 2912509,
@@ -12118,6 +14521,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Lagrimas",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+175
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Lagrimas",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+175
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "RUA DO PIRES, S/N, CENTRO",
 "pontos": [
 [
@@ -12155,8 +14582,14 @@
 {
 "m": 2912509,
 "e": "RUA DO PRES, centro",
-"pontos": [],
-"nivel": "não achado"
+"pontos": [
+[
+-12.8828,
+-42.4846,
+5
+]
+],
+"nivel": "rua (nome parecido)"
 },
 {
 "m": 2912509,
@@ -12173,6 +14606,18 @@
 {
 "m": 2912509,
 "e": "Rua 91, CENTRO (do pires)",
+"pontos": [
+[
+-12.882,
+-42.484,
+61
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Do Pires",
 "pontos": [
 [
 -12.882,
@@ -12268,6 +14713,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Remanso",
+"pontos": [
+[
+-12.9705,
+-42.3346,
+30
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Remanso",
+"pontos": [
+[
+-12.9705,
+-42.3346,
+30
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "RUA SEM DENOMINACAO 19, S/N, CENTRO",
 "pontos": [],
 "nivel": "não achado"
@@ -12313,6 +14782,18 @@
 ]
 ],
 "nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Sem Denominacao 19",
+"pontos": [
+[
+-12.789,
+-42.3247,
+23
+]
+],
+"nivel": "lugar (nome parecido)"
 },
 {
 "m": 2912509,
@@ -12397,6 +14878,35 @@
 ]
 ],
 "nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sítio no Paramirim",
+"pontos": [
+[
+-12.8849,
+-42.485,
+39
+],
+[
+-12.8562,
+-42.4941,
+13
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Casa na Favela",
+"pontos": [
+[
+-12.8585,
+-42.4919,
+99
+]
+],
+"nivel": "lugar"
 },
 {
 "m": 2912509,
@@ -12499,6 +15009,40 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Caldeirao",
+"pontos": [
+[
+-12.8855,
+-42.3612,
+61
+],
+[
+-12.7902,
+-42.3957,
+9
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Casa na Caldeirao",
+"pontos": [
+[
+-12.8855,
+-42.3612,
+61
+],
+[
+-12.7902,
+-42.3957,
+9
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
 "e": "SITIO VARZEA DA PEDRA, S/N, VARGEM DA PEDRA",
 "pontos": [
 [
@@ -12583,6 +15127,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Varzea Da Pedra",
+"pontos": [
+[
+-12.7126,
+-42.4624,
+3
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Vargem Da Pedra",
+"pontos": [
+[
+-12.7117,
+-42.4617,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "RIO PARAMIRIM 2, S/N, QUEM QUEM",
 "pontos": [
 [
@@ -12656,6 +15224,35 @@
 {
 "m": 2912509,
 "e": "Rua 55, QUEM QUEM (paramirim 2)",
+"pontos": [
+[
+-12.8742,
+-42.4805,
+29
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sítio no Paramirim 2",
+"pontos": [
+[
+-12.8849,
+-42.485,
+39
+],
+[
+-12.8562,
+-42.4941,
+13
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Casa na Quem Quem",
 "pontos": [
 [
 -12.8742,
@@ -12751,6 +15348,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Roca Velha",
+"pontos": [
+[
+-12.9175,
+-42.4503,
+47
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Junco",
+"pontos": [
+[
+-12.9079,
+-42.4674,
+15
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "ENTRADA BAIXIOS, S/N, BAIXIOS",
 "pontos": [
 [
@@ -12835,6 +15456,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Baixios",
+"pontos": [
+[
+-12.8295,
+-42.4225,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Baixios",
+"pontos": [
+[
+-12.8295,
+-42.4225,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "RUA CECILIO SILVA, S/N, CENTRO",
 "pontos": [
 [
@@ -12896,6 +15541,18 @@
 {
 "m": 2912509,
 "e": "Rua 97, CENTRO (cecilio silva)",
+"pontos": [
+[
+-12.8816,
+-42.4894,
+89
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Cecilio Silva",
 "pontos": [
 [
 -12.8816,
@@ -13015,6 +15672,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Casinha Velha",
+"pontos": [
+[
+-12.7464,
+-42.3235,
+120
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Casinha Velha",
+"pontos": [
+[
+-12.7464,
+-42.3235,
+120
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "RUA SEM DENOMINACAO 15, S/N, CENTRO",
 "pontos": [],
 "nivel": "não achado"
@@ -13060,6 +15741,18 @@
 ]
 ],
 "nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Sítio no Sem Denominacao 15",
+"pontos": [
+[
+-12.789,
+-42.3247,
+23
+]
+],
+"nivel": "lugar (nome parecido)"
 },
 {
 "m": 2912509,
@@ -13140,6 +15833,23 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Bastiao",
+"pontos": [
+[
+-12.8664,
+-42.2932,
+49
+],
+[
+-12.8958,
+-42.3499,
+9
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
 "e": "SITIO CARAMBOLA, S/N, CARAMBOLA",
 "pontos": [
 [
@@ -13213,6 +15923,30 @@
 {
 "m": 2912509,
 "e": "Rua 68, CARAMBOLA (carambola)",
+"pontos": [
+[
+-13.0133,
+-42.282,
+20
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sítio no Carambola",
+"pontos": [
+[
+-13.0133,
+-42.282,
+20
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Carambola",
 "pontos": [
 [
 -13.0133,
@@ -13385,6 +16119,30 @@
 },
 {
 "m": 2912509,
+"e": "Sítio no Tanque Do Balduino",
+"pontos": [
+[
+-13.0039,
+-42.3201,
+12
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Casa na Tanque Do Balduino",
+"pontos": [
+[
+-13.0039,
+-42.3201,
+12
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
 "e": "",
 "pontos": [],
 "nivel": "não achado"
@@ -13427,6 +16185,3983 @@
 },
 {
 "m": 2912509,
+"e": "Córrego do Nada Que Existe, s/n",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "RUA 9 DE JULHO, 112 RUA. CENTRO. 11960-000 Eldorado - SP.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "RUA PAULA SOUZA, 145 RUA. CENTRO. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.523,
+-48.1109,
+14
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "EDWARD MANCIO, 99 DISTRITO DE ITAPEUNA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5967,
+-48.2175,
+330
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "PRACA PEDRO DE TOLEDO, 112 RUA. CENTRO. 11960-000 Eldorado - SP.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "RUA PREFEITO ANTONIO FERREIRA BARBOSA, 191 PREDIO. VILA NOVA ESPERANCA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5255,
+-48.114,
+765
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "VILA INCOMAGER, SN RUA. VILA INCOMAGER. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5162,
+-48.1079,
+16
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA FRANCISCO PINTO, 71 RUA. ITAPEUNA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5952,
+-48.2171,
+22
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA MANOEL HIGINO DE MORAIS, SN RUA. BOA ESPERANCA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5968,
+-48.2189,
+10
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "BAIRRO PEDRO CUBAS, SN RUA. PEDRO CUBAS. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5173,
+-48.2911,
+231
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA DOMINGOS ALVES, 74 RUA. VILA VICENTINA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5252,
+-48.1072,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "VILA INCOMAGER, 7 RUA. VILA INCOMAGER. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5162,
+-48.1079,
+16
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO SETE BARRAS, 21 RUA. ILHA RASA MARGEM DIREITA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.498,
+-48.0501,
+331
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO SETE BARRAS, SN RUA. ESTRADA ELDORADO SETE BARRAS. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.498,
+-48.0501,
+331
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORARO BRACO KM 20, SN RUA. RIO BATATAL. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.7163,
+-48.3348,
+124
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA MUNICIPAL DO BRACO KM 15, SN RUA. AREADO. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.6842,
+-48.3292,
+16
+],
+[
+-24.6937,
+-48.3744,
+9
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3514809,
+"e": "RODOVIA SP 165 KM 80, SN RUA. MENINOS. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.566,
+-48.1493,
+152
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO IPORANGA, SN RUA. GALVAO. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.543,
+-48.4303,
+97
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "EST ELDORADO IPORANGA SAO PEDRO, SN RUA. QUILOMBO SAO PEDRO. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5232,
+-48.4055,
+89
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "PRACA SANTA RITA DE CASSIA, 128 RUA. BRACO. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.6372,
+-48.2932,
+15
+],
+[
+-24.5231,
+-48.1059,
+9
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "RUA DOS LIRIOS, 2 RUA. JARIM NOVA ELDORADO. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5278,
+-48.1056,
+27
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "BAIRRO TAQUARI, SN RUA. TAQUARI. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5638,
+-48.1883,
+201
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA JOSE DE ALMEIDA PRADO, 311 RUA. VILA NOVA ESPERANCA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5263,
+-48.1134,
+43
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADOIPORANGA, SN RUA. ANDRE LOPES. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5494,
+-48.134,
+9
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "RUA JOAO GIANNI, 120 RUA. BATATAL. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.7153,
+-48.3338,
+312
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "PRACA MOISES SILVA LEITE, 280 RUA. BRACO. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.6389,
+-48.2932,
+6
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "BAIRRO ILHA RASA MD, SN RUA. BATATAL. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.7153,
+-48.3338,
+312
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "BAIRRO MENINOS, SN RUA. MENINOS. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.566,
+-48.1493,
+152
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADOJACUPIRANGA, SN RUA. POCA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.617,
+-48.1344,
+68
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "BAIRRO QUADRO VERGUEIRO, SN RUA. QUADRO VERGUEIRO. 11960-000 Eldorado - SP.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADOPORANGA, SN RUA. IVAPORANDUVA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5494,
+-48.134,
+9
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADOIPORANGA, SN RUA. SAPATU. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5932,
+-48.3257,
+12
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADOIPORANGA, SN RUA. NHUNGUARA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5494,
+-48.134,
+9
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "RUA PADRE ANCHIETA, 174 RUA. DISTRITO DO BRACO. 11960-000 Eldorado - SP.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "RUA MANOEL HIGINO DE MORAES, SN RUA. BOA ESPERANCA. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5968,
+-48.2189,
+10
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "RODOVIA BENEDITO PASCOAL DE FRANCA, KM 111 KM 111. ANDRE LOPES. 11960-000 Eldorado - SP.",
+"pontos": [
+[
+-24.5965,
+-48.2175,
+67
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RODOVIA BENEDITO PASCOAL FRANCA, S/N, PINHEIROS",
+"pontos": [
+[
+-24.5678,
+-48.185,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RODOVIA BENEDITO PASCOAL FRANCA - PINHEIROS",
+"pontos": [
+[
+-24.5678,
+-48.185,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rodovia Benedito Pascoal Franca; zona rural",
+"pontos": [
+[
+-24.5965,
+-48.2175,
+67
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RODOVIA BENEDITO PACOAL FRANCA, pinheiros",
+"pontos": [
+[
+-24.5675,
+-48.1643,
+32
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "PINHEIROS",
+"pontos": [
+[
+-24.5675,
+-48.1643,
+32
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RODOVIA BENEDITO PASCOAL FRANCA km 2, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5965,
+-48.2175,
+67
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 44, PINHEIROS (benedito pascoal franca)",
+"pontos": [
+[
+-24.5678,
+-48.185,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Benedito Pascoal Franca",
+"pontos": [
+[
+-24.5965,
+-48.2175,
+67
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Casa na Pinheiros",
+"pontos": [
+[
+-24.5675,
+-48.1643,
+32
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA IRIA RIBEIRO, S/N, BARRA DO BRACO",
+"pontos": [
+[
+-24.6383,
+-48.2921,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA IRIA RIBEIRO - BARRA DO BRACO",
+"pontos": [
+[
+-24.6383,
+-48.2921,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua Iria Ribeiro; zona rural",
+"pontos": [
+[
+-24.6383,
+-48.2921,
+13
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA IRIA RBEIRO, barra do braco",
+"pontos": [
+[
+-24.6392,
+-48.2923,
+337
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "BARRA DO BRACO",
+"pontos": [
+[
+-24.6392,
+-48.2923,
+337
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA IRIA RIBEIRO km 4, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.6383,
+-48.2921,
+13
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 29, BARRA DO BRACO (iria ribeiro)",
+"pontos": [
+[
+-24.6383,
+-48.2921,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Iria Ribeiro",
+"pontos": [
+[
+-24.6383,
+-48.2921,
+13
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Casa na Barra Do Braco",
+"pontos": [
+[
+-24.6392,
+-48.2923,
+337
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA PORFIRIO NETO DE OLIVEIRA, S/N, VILA INCOMAGER",
+"pontos": [
+[
+-24.5162,
+-48.1077,
+23
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA PORFIRIO NETO DE OLIVEIRA - VILA INCOMAGER",
+"pontos": [
+[
+-24.5162,
+-48.1077,
+23
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua Porfirio Neto De Oliveira; zona rural",
+"pontos": [
+[
+-24.5162,
+-48.1077,
+23
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA PORFIRIO NET DE OLIVEIRA, vila incomager",
+"pontos": [
+[
+-24.5162,
+-48.1079,
+16
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "VILA INCOMAGER",
+"pontos": [
+[
+-24.5162,
+-48.1079,
+16
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA PORFIRIO NETO DE OLIVEIRA km 26, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5162,
+-48.1077,
+23
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 93, VILA INCOMAGER (porfirio neto de oliveira)",
+"pontos": [
+[
+-24.5162,
+-48.1077,
+23
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Porfirio Neto De Oliveira",
+"pontos": [
+[
+-24.5162,
+-48.1077,
+23
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Casa na Vila Incomager",
+"pontos": [
+[
+-24.5162,
+-48.1079,
+16
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA GUAPIRUVU, S/N, TURVO DO ETA",
+"pontos": [
+[
+-24.3147,
+-48.1196,
+15
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA GUAPIRUVU - TURVO DO ETA",
+"pontos": [
+[
+-24.3147,
+-48.1196,
+15
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada Guapiruvu; zona rural",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA GUAPRUVU, turvo do eta",
+"pontos": [
+[
+-24.3136,
+-48.1167,
+17
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "TURVO DO ETA",
+"pontos": [
+[
+-24.3136,
+-48.1167,
+17
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA GUAPIRUVU km 28, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 55, TURVO DO ETA (guapiruvu)",
+"pontos": [
+[
+-24.3147,
+-48.1196,
+15
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Guapiruvu",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Turvo Do Eta",
+"pontos": [
+[
+-24.3136,
+-48.1167,
+17
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "COMUNIDADE QUILOMBO IVAPORUNDUVA, S/N, IVAPORUNDUVA",
+"pontos": [
+[
+-24.5636,
+-48.3921,
+131
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "COMUNIDADE QUILOMBO IVAPORUNDUVA - IVAPORUNDUVA",
+"pontos": [
+[
+-24.5636,
+-48.3921,
+131
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Comunidade Quilombo Ivaporunduva; zona rural",
+"pontos": [
+[
+-24.5636,
+-48.3921,
+131
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "COMUNIDADE QUILOMBO IAPORUNDUVA, ivaporunduva",
+"pontos": [
+[
+-24.5635,
+-48.3919,
+278
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "IVAPORUNDUVA",
+"pontos": [
+[
+-24.5635,
+-48.3919,
+278
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "COMUNIDADE QUILOMBO IVAPORUNDUVA km 13, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5636,
+-48.3921,
+131
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 55, IVAPORUNDUVA (quilombo ivaporunduva)",
+"pontos": [
+[
+-24.5635,
+-48.3919,
+278
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Quilombo Ivaporunduva",
+"pontos": [
+[
+-24.5635,
+-48.3919,
+278
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Ivaporunduva",
+"pontos": [
+[
+-24.5635,
+-48.3919,
+278
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RODOVIA ELDORADO IPORANGA, S/N, BARRA DO BATATAL",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RODOVIA ELDORADO IPORANGA - BARRA DO BATATAL",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rodovia Éldorado Iporanga; zona rural",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RODOVIA ELDORADOIPORANGA, barra do batatal",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+],
+[
+-24.5855,
+-48.2709,
+223
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3514809,
+"e": "BARRA DO BATATAL",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+],
+[
+-24.5855,
+-48.2709,
+223
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3514809,
+"e": "RODOVIA ELDORADO IPORANGA km 5, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 74, BARRA DO BATATAL (eldorado iporanga)",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Eldorado Iporanga",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Casa na Barra Do Batatal",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+],
+[
+-24.5855,
+-48.2709,
+223
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3514809,
+"e": "ESTRADA PEDRO CUBAS, S/N, PEDRO CUBAS",
+"pontos": [
+[
+-24.5174,
+-48.2911,
+113
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA PEDRO CUBAS - PEDRO CUBAS",
+"pontos": [
+[
+-24.5174,
+-48.2911,
+113
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada Pedro Cubas; zona rural",
+"pontos": [
+[
+-24.5174,
+-48.2911,
+113
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA PEDROCUBAS, pedro cubas",
+"pontos": [
+[
+-24.5173,
+-48.2911,
+231
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "PEDRO CUBAS",
+"pontos": [
+[
+-24.5173,
+-48.2911,
+231
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA PEDRO CUBAS km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5174,
+-48.2911,
+113
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 64, PEDRO CUBAS (pedro cubas)",
+"pontos": [
+[
+-24.5173,
+-48.2911,
+231
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Pedro Cubas",
+"pontos": [
+[
+-24.5173,
+-48.2911,
+231
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Pedro Cubas",
+"pontos": [
+[
+-24.5173,
+-48.2911,
+231
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA LEONCIO MARQUES DE FREITAS, S/N, CENTRO",
+"pontos": [
+[
+-24.5241,
+-48.1097,
+34
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA LEONCIO MARQUES DE FREITAS - CENTRO",
+"pontos": [
+[
+-24.5241,
+-48.1097,
+34
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua Leoncio Marques De Freitas; zona rural",
+"pontos": [
+[
+-24.5241,
+-48.1097,
+34
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA LEONCIO MARQUS DE FREITAS, centro",
+"pontos": [
+[
+-24.5241,
+-48.1097,
+34
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "RUA LEONCIO MARQUES DE FREITAS km 19, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5241,
+-48.1097,
+34
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 28, CENTRO (leoncio marques de freitas)",
+"pontos": [
+[
+-24.5241,
+-48.1097,
+34
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Sítio no Leoncio Marques De Freitas",
+"pontos": [
+[
+-24.5241,
+-48.1097,
+34
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Casa na Centro",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "RUA JOSE CARLOS RIBEIRO, S/N, VILA NOVA ESPERANCA",
+"pontos": [
+[
+-24.5249,
+-48.1149,
+67
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA JOSE CARLOS RIBEIRO - VILA NOVA ESPERANCA",
+"pontos": [
+[
+-24.5249,
+-48.1149,
+67
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua Jose Carlos Ribeiro; zona rural",
+"pontos": [
+[
+-24.5249,
+-48.1149,
+67
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA JOSE CARLS RIBEIRO, vila nova esperanca",
+"pontos": [
+[
+-24.5255,
+-48.114,
+765
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "VILA NOVA ESPERANCA",
+"pontos": [
+[
+-24.5255,
+-48.114,
+765
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA JOSE CARLOS RIBEIRO km 8, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5249,
+-48.1149,
+67
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 58, VILA NOVA ESPERANCA (jose carlos ribeiro)",
+"pontos": [
+[
+-24.5249,
+-48.1149,
+67
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Jose Carlos Ribeiro",
+"pontos": [
+[
+-24.5249,
+-48.1149,
+67
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Casa na Vila Nova Esperanca",
+"pontos": [
+[
+-24.5255,
+-48.114,
+765
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "AVENIDA INCOMAGER, S/N, VILA MARIA",
+"pontos": [
+[
+-24.5158,
+-48.1098,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "AVENIDA INCOMAGER - VILA MARIA",
+"pontos": [
+[
+-24.5158,
+-48.1098,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Avenida Incomager; zona rural",
+"pontos": [
+[
+-24.5162,
+-48.1079,
+16
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "AVENIDA INCOAGER, vila maria",
+"pontos": [
+[
+-24.5161,
+-48.1096,
+68
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "VILA MARIA",
+"pontos": [
+[
+-24.5161,
+-48.1096,
+68
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "AVENIDA INCOMAGER km 14, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5162,
+-48.1079,
+16
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 42, VILA MARIA (incomager)",
+"pontos": [
+[
+-24.5158,
+-48.1098,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Incomager",
+"pontos": [
+[
+-24.5159,
+-48.1077,
+201
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Vila Maria",
+"pontos": [
+[
+-24.5161,
+-48.1096,
+68
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA ANTONIO FELIPE BRAGA, S/N, VILA NOVA ESPERANCA",
+"pontos": [
+[
+-24.5258,
+-48.1142,
+74
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA ANTONIO FELIPE BRAGA - VILA NOVA ESPERANCA",
+"pontos": [
+[
+-24.5258,
+-48.1142,
+74
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua Antonio Felipe Braga; zona rural",
+"pontos": [
+[
+-24.5258,
+-48.1142,
+74
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA ANTONIO FEIPE BRAGA, vila nova esperanca",
+"pontos": [
+[
+-24.5255,
+-48.114,
+765
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA ANTONIO FELIPE BRAGA km 16, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5258,
+-48.1142,
+74
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 53, VILA NOVA ESPERANCA (antonio felipe braga)",
+"pontos": [
+[
+-24.5258,
+-48.1142,
+74
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Antonio Felipe Braga",
+"pontos": [
+[
+-24.5258,
+-48.1142,
+74
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "ESTRADA RIO DAS PEDRAS, S/N, RIO DAS PEDRAS",
+"pontos": [
+[
+-24.6859,
+-48.3179,
+51
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA RIO DAS PEDRAS - RIO DAS PEDRAS",
+"pontos": [
+[
+-24.6859,
+-48.3179,
+51
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Éstrada Rio Das Pedras; zona rural",
+"pontos": [
+[
+-24.6859,
+-48.3179,
+51
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA RIO DASPEDRAS, rio das pedras",
+"pontos": [
+[
+-24.6859,
+-48.3179,
+51
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RIO DAS PEDRAS",
+"pontos": [
+[
+-24.6859,
+-48.3179,
+51
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA RIO DAS PEDRAS km 26, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.6859,
+-48.3179,
+51
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 86, RIO DAS PEDRAS (rio das pedras)",
+"pontos": [
+[
+-24.6859,
+-48.3179,
+51
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Rio Das Pedras",
+"pontos": [
+[
+-24.6859,
+-48.3179,
+51
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Rio Das Pedras",
+"pontos": [
+[
+-24.6859,
+-48.3179,
+51
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA POCA AO LAGEADO, S/N, ESTRADA DA POCA",
+"pontos": [
+[
+-24.6129,
+-48.1303,
+44
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA POCA AO LAGEADO - ESTRADA DA POCA",
+"pontos": [
+[
+-24.6129,
+-48.1303,
+44
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada Poca Ao Lageado; zona rural",
+"pontos": [
+[
+-24.6142,
+-48.1357,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "ESTRADA POCA AOLAGEADO, estrada da poca",
+"pontos": [
+[
+-24.617,
+-48.1344,
+68
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DA POCA",
+"pontos": [
+[
+-24.617,
+-48.1344,
+68
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA POCA AO LAGEADO km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.6142,
+-48.1357,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 37, ESTRADA DA POCA (poca ao lageado)",
+"pontos": [
+[
+-24.6129,
+-48.1303,
+44
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Poca Ao Lageado",
+"pontos": [
+[
+-24.6142,
+-48.1357,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Casa na Estrada Da Poca",
+"pontos": [
+[
+-24.617,
+-48.1344,
+68
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DO ENGENHO, S/N, COMUNIDADE QUILOMBOLA QUILOMBO DO ENGENHO",
+"pontos": [
+[
+-24.5231,
+-48.062,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DO ENGENHO - COMUNIDADE QUILOMBOLA QUILOMBO DO ENGENHO",
+"pontos": [
+[
+-24.5231,
+-48.062,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada Do Engenho; zona rural",
+"pontos": [
+[
+-24.5231,
+-48.062,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DO ENENHO, comunidade quilombola quilombo do engenho",
+"pontos": [
+[
+-24.5237,
+-48.0605,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "COMUNIDADE QUILOMBOLA QUILOMBO DO ENGENHO",
+"pontos": [
+[
+-24.5237,
+-48.0605,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DO ENGENHO km 13, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5231,
+-48.062,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 78, COMUNIDADE QUILOMBOLA QUILOMBO DO ENGENHO (do engenho)",
+"pontos": [
+[
+-24.5237,
+-48.0605,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Do Engenho",
+"pontos": [
+[
+-24.5248,
+-48.062,
+28
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Comunidade Quilombola Quilombo Do Engenho",
+"pontos": [
+[
+-24.5237,
+-48.0605,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DO TAQUARI, S/N, TAQUARI",
+"pontos": [
+[
+-24.5639,
+-48.1884,
+97
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DO TAQUARI - TAQUARI",
+"pontos": [
+[
+-24.5639,
+-48.1884,
+97
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada Do Taquari; zona rural",
+"pontos": [
+[
+-24.5639,
+-48.1884,
+97
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DO TAUARI, taquari",
+"pontos": [
+[
+-24.5638,
+-48.1883,
+201
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "TAQUARI",
+"pontos": [
+[
+-24.5638,
+-48.1883,
+201
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DO TAQUARI km 24, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5639,
+-48.1884,
+97
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 95, TAQUARI (do taquari)",
+"pontos": [
+[
+-24.5638,
+-48.1883,
+201
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Do Taquari",
+"pontos": [
+[
+-24.5638,
+-48.1883,
+201
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Taquari",
+"pontos": [
+[
+-24.5638,
+-48.1883,
+201
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "TRAVESSA ESTRDA DO VERGUEIRO, S/N, VERGUEIRO",
+"pontos": [
+[
+-24.4315,
+-48.0538,
+115
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "TRAVESSA ESTRDA DO VERGUEIRO - VERGUEIRO",
+"pontos": [
+[
+-24.4315,
+-48.0538,
+115
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Travessa Estrda Do Vergueiro; zona rural",
+"pontos": [
+[
+-24.4316,
+-48.0538,
+120
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "TRAVESSA ESTRDA DOVERGUEIRO, vergueiro",
+"pontos": [
+[
+-24.4309,
+-48.0539,
+136
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "VERGUEIRO",
+"pontos": [
+[
+-24.4309,
+-48.0539,
+136
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "TRAVESSA ESTRDA DO VERGUEIRO km 1, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.4316,
+-48.0538,
+120
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 31, VERGUEIRO (estrda do vergueiro)",
+"pontos": [
+[
+-24.4315,
+-48.0538,
+115
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Estrda Do Vergueiro",
+"pontos": [
+[
+-24.4316,
+-48.0538,
+120
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Casa na Vergueiro",
+"pontos": [
+[
+-24.4309,
+-48.0539,
+136
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA 1, S/N, CAPAO REDONDO",
+"pontos": [
+[
+-24.5192,
+-48.1034,
+87
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA 1 - CAPAO REDONDO",
+"pontos": [
+[
+-24.5192,
+-48.1034,
+87
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 1; zona rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "RUA 1, capao redondo",
+"pontos": [
+[
+-24.5192,
+-48.1034,
+87
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "CAPAO REDONDO",
+"pontos": [
+[
+-24.5192,
+-48.1034,
+87
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA 1 km 21, 29380-000 Cidade - UF",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "Rua 22, CAPAO REDONDO (1)",
+"pontos": [
+[
+-24.5192,
+-48.1034,
+87
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no 1",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "Casa na Capao Redondo",
+"pontos": [
+[
+-24.5192,
+-48.1034,
+87
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RODOVIA SP 165, S/N, ABOBRAL",
+"pontos": [
+[
+-24.4822,
+-48.0445,
+147
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RODOVIA SP 165 - ABOBRAL",
+"pontos": [
+[
+-24.4822,
+-48.0445,
+147
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Rodovia Sp 165; zona rural",
+"pontos": [
+[
+-24.4831,
+-48.0442,
+118
+],
+[
+-24.5924,
+-48.312,
+27
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "RODOVIA SP 165, abobral",
+"pontos": [
+[
+-24.4822,
+-48.0445,
+147
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ABOBRAL",
+"pontos": [
+[
+-24.4822,
+-48.0445,
+147
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RODOVIA SP 165 km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.4831,
+-48.0442,
+118
+],
+[
+-24.5924,
+-48.312,
+27
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "Rua 32, ABOBRAL (sp 165)",
+"pontos": [
+[
+-24.4822,
+-48.0445,
+147
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Sp 165",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "Casa na Abobral",
+"pontos": [
+[
+-24.4822,
+-48.0445,
+147
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DA USINA, S/N, TAQUARI",
+"pontos": [
+[
+-24.533,
+-48.1396,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DA USINA - TAQUARI",
+"pontos": [
+[
+-24.533,
+-48.1396,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada Da Usina; zona rural",
+"pontos": [
+[
+-24.4755,
+-48.1559,
+89
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DA UINA, taquari",
+"pontos": [
+[
+-24.5638,
+-48.1883,
+201
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DA USINA km 2, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.4755,
+-48.1559,
+89
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 16, TAQUARI (da usina)",
+"pontos": [
+[
+-24.533,
+-48.1396,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Da Usina",
+"pontos": [
+[
+-24.4772,
+-48.1548,
+191
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNA A CAJATI, S/N, SERRINHA",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNA A CAJATI - SERRINHA",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Éstrada Itapeuna A Cajati; zona rural",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNAA CAJATI, serrinha",
+"pontos": [
+[
+-24.6266,
+-48.1912,
+95
+],
+[
+-24.681,
+-48.2372,
+37
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3514809,
+"e": "SERRINHA",
+"pontos": [
+[
+-24.6266,
+-48.1912,
+95
+],
+[
+-24.681,
+-48.2372,
+37
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNA A CAJATI km 28, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 80, SERRINHA (itapeuna a cajati)",
+"pontos": [
+[
+-24.681,
+-48.2372,
+37
+]
+],
+"nivel": "desambiguado"
+},
+{
+"m": 3514809,
+"e": "Sítio no Itapeuna A Cajati",
+"pontos": [
+[
+-24.6187,
+-48.1854,
+172
+],
+[
+-24.6802,
+-48.2373,
+37
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3514809,
+"e": "Casa na Serrinha",
+"pontos": [
+[
+-24.6266,
+-48.1912,
+95
+],
+[
+-24.681,
+-48.2372,
+37
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3514809,
+"e": "RUA FRANCA, S/N, CENTRO",
+"pontos": [
+[
+-24.5237,
+-48.1066,
+95
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA FRANCA - CENTRO",
+"pontos": [
+[
+-24.5237,
+-48.1066,
+95
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua Franca; zona rural",
+"pontos": [
+[
+-24.5237,
+-48.1066,
+95
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA FRANCA, centro",
+"pontos": [
+[
+-24.5237,
+-48.1066,
+95
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA FRANCA km 8, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5237,
+-48.1066,
+95
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 55, CENTRO (franca)",
+"pontos": [
+[
+-24.5237,
+-48.1066,
+95
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Sítio no Franca",
+"pontos": [
+[
+-24.5237,
+-48.1066,
+95
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA FRANCA, S/N, VILA VICENTINA",
+"pontos": [
+[
+-24.5251,
+-48.1068,
+43
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA FRANCA - VILA VICENTINA",
+"pontos": [
+[
+-24.5251,
+-48.1068,
+43
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA FRANCA, vila vicentina",
+"pontos": [
+[
+-24.5251,
+-48.1068,
+43
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "VILA VICENTINA",
+"pontos": [
+[
+-24.525,
+-48.1069,
+76
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA FRANCA km 26, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5237,
+-48.1066,
+95
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 47, VILA VICENTINA (franca)",
+"pontos": [
+[
+-24.5251,
+-48.1068,
+43
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Vila Vicentina",
+"pontos": [
+[
+-24.525,
+-48.1069,
+76
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA DANIEL ROESE, S/N, VILA MARIA",
+"pontos": [
+[
+-24.5162,
+-48.1095,
+20
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA DANIEL ROESE - VILA MARIA",
+"pontos": [
+[
+-24.5162,
+-48.1095,
+20
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua Daniel Roese; zona rural",
+"pontos": [
+[
+-24.5162,
+-48.1095,
+20
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA DANIELROESE, vila maria",
+"pontos": [
+[
+-24.5161,
+-48.1096,
+68
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA DANIEL ROESE km 9, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5162,
+-48.1095,
+20
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 48, VILA MARIA (daniel roese)",
+"pontos": [
+[
+-24.5162,
+-48.1095,
+20
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Daniel Roese",
+"pontos": [
+[
+-24.5162,
+-48.1095,
+20
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "ESTRADA GUAPIRUVU, S/N, GUAPIRUVU",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA GUAPIRUVU - GUAPIRUVU",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA GUAPRUVU, guapiruvu",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "GUAPIRUVU",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA GUAPIRUVU km 4, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 89, GUAPIRUVU (guapiruvu)",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Guapiruvu",
+"pontos": [
+[
+-24.3082,
+-48.105,
+170
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "COMUNIDADE QUILOMBO IVAPORUNDUVA km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5636,
+-48.3921,
+131
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 89, IVAPORUNDUVA (quilombo ivaporunduva)",
+"pontos": [
+[
+-24.5635,
+-48.3919,
+278
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA ANDRE CURSINO DE OLIVEIRA, S/N, JARDIM LORENA",
+"pontos": [
+[
+-24.5242,
+-48.1044,
+28
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA ANDRE CURSINO DE OLIVEIRA - JARDIM LORENA",
+"pontos": [
+[
+-24.5242,
+-48.1044,
+28
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua Ándre Cursino De Oliveira; zona rural",
+"pontos": [
+[
+-24.5242,
+-48.1044,
+66
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA ANDRE CURSIN DE OLIVEIRA, jardim lorena",
+"pontos": [
+[
+-24.5247,
+-48.1055,
+199
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "JARDIM LORENA",
+"pontos": [
+[
+-24.5247,
+-48.1055,
+199
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA ANDRE CURSINO DE OLIVEIRA km 6, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5242,
+-48.1044,
+66
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 46, JARDIM LORENA (andre cursino de oliveira)",
+"pontos": [
+[
+-24.5239,
+-48.1046,
+39
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Andre Cursino De Oliveira",
+"pontos": [
+[
+-24.5242,
+-48.1044,
+66
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Casa na Jardim Lorena",
+"pontos": [
+[
+-24.5247,
+-48.1055,
+199
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Travessa Éstrda Do Vergueiro; zona rural",
+"pontos": [
+[
+-24.4316,
+-48.0538,
+120
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "TRAVESSA ESTRDA DO VERGUEIRO km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.4316,
+-48.0538,
+120
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 95, VERGUEIRO (estrda do vergueiro)",
+"pontos": [
+[
+-24.4315,
+-48.0538,
+115
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO SETE BARRAS, S/N, BIQUINHA",
+"pontos": [
+[
+-24.5107,
+-48.1034,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO SETE BARRAS - BIQUINHA",
+"pontos": [
+[
+-24.5107,
+-48.1034,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada Eldorado Sete Barras; zona rural",
+"pontos": [
+[
+-24.498,
+-48.0501,
+331
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO STE BARRAS, biquinha",
+"pontos": [
+[
+-24.4867,
+-48.089,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "BIQUINHA",
+"pontos": [
+[
+-24.4867,
+-48.089,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO SETE BARRAS km 18, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.498,
+-48.0501,
+331
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 76, BIQUINHA (eldorado sete barras)",
+"pontos": [
+[
+-24.5107,
+-48.1034,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Eldorado Sete Barras",
+"pontos": [
+[
+-24.498,
+-48.0501,
+331
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Biquinha",
+"pontos": [
+[
+-24.4867,
+-48.089,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "VILA SOSSEGO, S/N, BARRA DO BRACO",
+"pontos": [
+[
+-24.6501,
+-48.2891,
+20
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "VILA SOSSEGO - BARRA DO BRACO",
+"pontos": [
+[
+-24.6501,
+-48.2891,
+20
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Vila Sossego; zona rural",
+"pontos": [
+[
+-24.6501,
+-48.2891,
+20
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "VILA SOSEGO, barra do braco",
+"pontos": [
+[
+-24.6392,
+-48.2923,
+337
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "VILA SOSSEGO km 27, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.6501,
+-48.2891,
+20
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 40, BARRA DO BRACO (sossego)",
+"pontos": [
+[
+-24.6501,
+-48.2891,
+20
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Sossego",
+"pontos": [
+[
+-24.6501,
+-48.2891,
+20
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO SETE BARRAS, S/N, PRIMEIRA ILHA",
+"pontos": [
+[
+-24.497,
+-48.0479,
+259
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO SETE BARRAS - PRIMEIRA ILHA",
+"pontos": [
+[
+-24.497,
+-48.0479,
+259
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Éstrada Éldorado Sete Barras; zona rural",
+"pontos": [
+[
+-24.498,
+-48.0501,
+331
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO STE BARRAS, primeira ilha",
+"pontos": [
+[
+-24.4973,
+-48.049,
+275
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "PRIMEIRA ILHA",
+"pontos": [
+[
+-24.4973,
+-48.049,
+275
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ELDORADO SETE BARRAS km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.498,
+-48.0501,
+331
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 93, PRIMEIRA ILHA (eldorado sete barras)",
+"pontos": [
+[
+-24.4969,
+-48.048,
+264
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Primeira Ilha",
+"pontos": [
+[
+-24.4973,
+-48.049,
+275
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada Itapeuna A Cajati; zona rural",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNA A CAJATI km 24, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 78, SERRINHA (itapeuna a cajati)",
+"pontos": [
+[
+-24.681,
+-48.2372,
+37
+]
+],
+"nivel": "desambiguado"
+},
+{
+"m": 3514809,
+"e": "Rodovia Eldorado Iporanga; zona rural",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RODOVIA ELDORADO IPORANGA km 9, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 67, BARRA DO BATATAL (eldorado iporanga)",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNA A CAJATI, S/N, ITAPEUNA",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNA A CAJATI - ITAPEUNA",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNAA CAJATI, itapeuna",
+"pontos": [
+[
+-24.5967,
+-48.2175,
+330
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ITAPEUNA",
+"pontos": [
+[
+-24.5967,
+-48.2175,
+330
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNA A CAJATI km 9, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 24, ITAPEUNA (itapeuna a cajati)",
+"pontos": [
+[
+-24.5967,
+-48.2175,
+330
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Casa na Itapeuna",
+"pontos": [
+[
+-24.5967,
+-48.2175,
+330
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA NUNO SILVA BUENO, S/N, CENTRO",
+"pontos": [
+[
+-24.5232,
+-48.1075,
+73
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA NUNO SILVA BUENO - CENTRO",
+"pontos": [
+[
+-24.5232,
+-48.1075,
+73
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua Nuno Silva Bueno; zona rural",
+"pontos": [
+[
+-24.5232,
+-48.1075,
+73
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA NUNO SILA BUENO, centro",
+"pontos": [
+[
+-24.5232,
+-48.1075,
+71
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "RUA NUNO SILVA BUENO km 10, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5232,
+-48.1075,
+73
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 34, CENTRO (nuno silva bueno)",
+"pontos": [
+[
+-24.5232,
+-48.1075,
+73
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Sítio no Nuno Silva Bueno",
+"pontos": [
+[
+-24.5232,
+-48.1075,
+73
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DOS MARTINS, S/N, BARRA DO BRACO",
+"pontos": [
+[
+-24.6566,
+-48.2836,
+30
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DOS MARTINS - BARRA DO BRACO",
+"pontos": [
+[
+-24.6566,
+-48.2836,
+30
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada Dos Martins; zona rural",
+"pontos": [
+[
+-24.6613,
+-48.2789,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DOS MRTINS, barra do braco",
+"pontos": [
+[
+-24.6392,
+-48.2923,
+337
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA DOS MARTINS km 8, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.6613,
+-48.2789,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 33, BARRA DO BRACO (dos martins)",
+"pontos": [
+[
+-24.6563,
+-48.2839,
+33
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Dos Martins",
+"pontos": [
+[
+-24.6571,
+-48.2832,
+49
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "RUA JACINTO SOUZA PACHECO, S/N, VILA INCOMAGER",
+"pontos": [
+[
+-24.5159,
+-48.1069,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA JACINTO SOUZA PACHECO - VILA INCOMAGER",
+"pontos": [
+[
+-24.5159,
+-48.1069,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua Jacinto Souza Pacheco; zona rural",
+"pontos": [
+[
+-24.5159,
+-48.1069,
+31
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA JACINTO SOZA PACHECO, vila incomager",
+"pontos": [
+[
+-24.5162,
+-48.1079,
+16
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA JACINTO SOUZA PACHECO km 24, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5159,
+-48.1069,
+31
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 41, VILA INCOMAGER (jacinto souza pacheco)",
+"pontos": [
+[
+-24.5159,
+-48.1069,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no Jacinto Souza Pacheco",
+"pontos": [
+[
+-24.5159,
+-48.1069,
+31
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "ESTRADA 165, S/N, BIQUINHA",
+"pontos": [
+[
+-24.4867,
+-48.089,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA 165 - BIQUINHA",
+"pontos": [
+[
+-24.4867,
+-48.089,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Estrada 165; zona rural",
+"pontos": [
+[
+-24.4866,
+-48.0877,
+70
+],
+[
+-24.5666,
+-48.1577,
+29
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "ESTRADA 165, biquinha",
+"pontos": [
+[
+-24.4867,
+-48.089,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "ESTRADA 165 km 2, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.4866,
+-48.0877,
+70
+],
+[
+-24.5666,
+-48.1577,
+29
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "Rua 94, BIQUINHA (165)",
+"pontos": [
+[
+-24.4867,
+-48.089,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3514809,
+"e": "Sítio no 165",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "Rua 94, BARRA DO BATATAL (eldorado iporanga)",
+"pontos": [
+[
+-24.5996,
+-48.407,
+298
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "RUA CARLOS PAIVA, S/N, CENTRO",
+"pontos": [
+[
+-24.5196,
+-48.1086,
+16
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA CARLOS PAIVA - CENTRO",
+"pontos": [
+[
+-24.5196,
+-48.1086,
+16
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua Carlos Paiva; zona rural",
+"pontos": [
+[
+-24.5196,
+-48.1086,
+16
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "RUA CARLOSPAIVA, centro",
+"pontos": [
+[
+-24.5196,
+-48.1086,
+16
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3514809,
+"e": "RUA CARLOS PAIVA km 30, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.5196,
+-48.1086,
+16
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Rua 51, CENTRO (carlos paiva)",
+"pontos": [
+[
+-24.5196,
+-48.1086,
+16
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "Sítio no Carlos Paiva",
+"pontos": [
+[
+-24.5196,
+-48.1086,
+16
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3514809,
+"e": "ESTRADA ITAPEUNA A CAJATI km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-24.6069,
+-48.2017,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3514809,
+"e": "Rua 83, SERRINHA (itapeuna a cajati)",
+"pontos": [
+[
+-24.681,
+-48.2372,
+37
+]
+],
+"nivel": "desambiguado"
+},
+{
+"m": 3514809,
+"e": "",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "Zona Rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "S/N",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "Rua 12, 120",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "Eldorado",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
+"e": "zzzz qqqq",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3514809,
 "e": "Córrego do Nada Que Existe, s/n",
 "pontos": [],
 "nivel": "não achado"

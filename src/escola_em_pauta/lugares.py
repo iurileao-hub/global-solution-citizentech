@@ -36,7 +36,11 @@ GENERICOS = {"ZONA RURAL", "RURAL", "AREA RURAL", "ZONA URBANA", "SN", "S N", "S
 TIPOS = {"RUA", "AVENIDA", "TRAVESSA", "RODOVIA", "ESTRADA", "CORREGO", "FAZENDA", "SITIO", "POVOADO", "VILA",
          "COMUNIDADE", "ASSENTAMENTO", "RAMAL", "VICINAL", "TRAVESSAO", "LOCALIDADE", "GLEBA", "LOTEAMENTO", "RIO",
          "IGARAPE", "LINHA", "BR", "ALAMEDA", "PRACA", "CHACARA", "AREA", "ILHA", "LAGO", "SERRA", "BAIRRO",
-         "DISTRITO", "REGIAO", "ALDEIA", "QUILOMBO", "ACAMPAMENTO", "LUGAR", "LUGAREJO"}
+         "DISTRITO", "REGIAO", "ALDEIA", "QUILOMBO", "ACAMPAMENTO", "LUGAR", "LUGAREJO",
+         # adjetivos que vêm colados no tipo: "Comunidade Quilombola Nhuguara", "Aldeia Indígena X"
+         "QUILOMBOLA", "INDIGENA", "RIBEIRINHA"}
+# "Sítio no Sapatu", "Casa na Barra": o nome do lugar é o que vem depois da contração (só na consulta)
+CONTRACAO = {"NO", "NA", "NOS", "NAS"}
 # tipos de logradouro que são LUGAR (o nome vale mais que nome de rua: "Rua Principal" existe em todo povoado)
 LUGAR = {"POVOADO", "COMUNIDADE", "CORREGO", "FAZENDA", "SITIO", "RIO", "VILA", "ASSENTAMENTO", "LOCALIDADE", "IGARAPE",
          "LAGO", "ALDEIA", "QUILOMBO", "GLEBA", "LINHA", "RAMAL", "TRAVESSAO", "VICINAL", "CHACARA", "ILHA", "SERRA",
@@ -59,6 +63,27 @@ def sem_tipo(s: str) -> str:
     while ws and ws[0] in TIPOS:
         ws = ws[1:]
     return " ".join(ws)
+
+
+def depois_da_contracao(s: str) -> str:
+    ws = s.split()
+    for i, w in enumerate(ws[:-1]):
+        if w in CONTRACAO:
+            return " ".join(ws[i + 1:])
+    return ""
+
+
+def uma_letra(a: str, b: str) -> bool:
+    """Diferem em no máximo uma letra: trocada, faltando, sobrando, ou duas vizinhas invertidas."""
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1:
+        return False
+    i = 0
+    while i < min(la, lb) and a[i] == b[i]:
+        i += 1
+    if la == lb:
+        return a[i + 1:] == b[i + 1:] or (i + 1 < la and a[i] == b[i + 1] and a[i + 1] == b[i] and a[i + 2:] == b[i + 2:])
+    return a[i + 1:] == b[i:] if la > lb else a[i:] == b[i + 1:]
 
 
 def trigramas(s: str) -> set[str]:
@@ -170,14 +195,16 @@ def candidatos(endereco: str, municipio: str = "") -> list[str]:
     m = norm(municipio)
     cand = [t for t in trechos if t and t not in GENERICOS and t != m]
     cand += [sem_tipo(t) for t in cand if sem_tipo(t) and sem_tipo(t) not in GENERICOS and sem_tipo(t) != m]
-    return list(dict.fromkeys(cand))
+    depois = [depois_da_contracao(t) for t in cand]
+    depois = [x for x in depois + [sem_tipo(x) for x in depois] if x and x not in GENERICOS and x != m]
+    return list(dict.fromkeys(cand + depois))
 
 
 def achar(ix: Indice, endereco: str) -> tuple[list[tuple[float, float, int]], str]:
     """-> (pontos, nível). Um ponto = localizado; vários = ambíguo (núcleos de um nome); nenhum = não achado.
 
     Níveis: "rua + lugar", "lugar", "rua", "desambiguado", "ambíguo" (com " (nome parecido)" se veio de um nome
-    escrito diferente) e "não achado".
+    escrito diferente: trigramas em comum acima de PARECIDO ou, sem isso, uma letra de diferença) e "não achado".
     """
     cand = candidatos(endereco, ix.municipio)
     for a in cand:
@@ -196,7 +223,20 @@ def achar(ix: Indice, endereco: str) -> tuple[list[tuple[float, float, int]], st
                 s = len(tt & kt) / len(tt | kt)
                 if s > sim:
                     melhor, sim = j, s
-        if melhor >= 0 and sim >= PARECIDO:
+        if not (melhor >= 0 and sim >= PARECIDO):
+            # uma letra de diferença num nome de 6 ou mais ("Nhunguara" e "Nhuguara"): os trigramas punem demais
+            # palavra curta; entre vários assim, o de mais trigramas em comum
+            melhor, sim = -1, 0.0
+            for t in cand:
+                if len(t) < 6:
+                    continue
+                tt = trigramas(t)
+                for j, k in enumerate(ix.nomes):
+                    if uma_letra(t, k):
+                        s = len(tt & ix.tri[j]) / len(tt | ix.tri[j])
+                        if s > sim:
+                            melhor, sim = j, s
+        if melhor >= 0:
             achados, sufixo = {ix.nomes[melhor]: ix.nuc[melhor]}, " (nome parecido)"
     if not achados:
         return [], "não achado"

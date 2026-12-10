@@ -26,7 +26,8 @@ from escola_em_pauta import lugares  # noqa: E402
 from exportar_lugares import indice_do_municipio, municipios_da_uf, nomes_municipios  # noqa: E402
 
 SAIDA = RAIZ / "data" / "contrato_lugares"
-MUNICIPIOS = [3203700, 2309409, 1502806, 2912509]  # Muniz Freire/ES, Novo Oriente/CE, Curralinho/PA, Ibipitanga/BA
+MUNICIPIOS = [3203700, 2309409, 1502806, 2912509, 3514809]  # Muniz Freire/ES, Novo Oriente/CE, Curralinho/PA, Ibipitanga/BA,
+# Eldorado/SP (comunidades quilombolas do Vale do Ribeira)
 ACENTOS = {"A": "Á", "O": "Ó", "E": "É", "C": "Ç"}
 
 
@@ -36,7 +37,8 @@ def variantes(r: random.Random, tipo: str, nome: str, loc: str) -> list[str]:
     com_acento = "".join(ACENTOS.get(c, c) if r.random() < 0.15 else c for c in rua.title())
     erro = nome[:max(1, len(nome) // 2)] + nome[len(nome) // 2 + 1:] if len(nome) > 6 else nome
     return [f"{rua}, S/N, {loc}", f"{curta} - {loc}", f"{com_acento}; zona rural", f"{tipo} {erro}, {loc.lower()}",
-            loc, f"{rua} km {r.randint(1, 30)}, 29380-000 Cidade - UF", f"Rua {r.randint(1, 99)}, {loc} ({nome.lower()})"]
+            loc, f"{rua} km {r.randint(1, 30)}, 29380-000 Cidade - UF", f"Rua {r.randint(1, 99)}, {loc} ({nome.lower()})",
+            f"Sítio no {nome.title()}", f"Casa na {loc.title()}"]
 
 
 def main() -> None:

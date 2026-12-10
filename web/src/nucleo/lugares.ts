@@ -40,7 +40,11 @@ const GENERICOS = new Set(["ZONA RURAL", "RURAL", "AREA RURAL", "ZONA URBANA", "
 const TIPOS = new Set(["RUA", "AVENIDA", "TRAVESSA", "RODOVIA", "ESTRADA", "CORREGO", "FAZENDA", "SITIO", "POVOADO", "VILA",
   "COMUNIDADE", "ASSENTAMENTO", "RAMAL", "VICINAL", "TRAVESSAO", "LOCALIDADE", "GLEBA", "LOTEAMENTO", "RIO",
   "IGARAPE", "LINHA", "BR", "ALAMEDA", "PRACA", "CHACARA", "AREA", "ILHA", "LAGO", "SERRA", "BAIRRO",
-  "DISTRITO", "REGIAO", "ALDEIA", "QUILOMBO", "ACAMPAMENTO", "LUGAR", "LUGAREJO"]);
+  "DISTRITO", "REGIAO", "ALDEIA", "QUILOMBO", "ACAMPAMENTO", "LUGAR", "LUGAREJO",
+  // adjetivos que vêm colados no tipo: "Comunidade Quilombola Nhuguara", "Aldeia Indígena X"
+  "QUILOMBOLA", "INDIGENA", "RIBEIRINHA"]);
+/** "Sítio no Sapatu", "Casa na Barra": o nome do lugar é o que vem depois da contração (só na consulta). */
+const CONTRACAO = new Set(["NO", "NA", "NOS", "NAS"]);
 
 export function norm(s: string): string {
   const t = s.toUpperCase().normalize("NFKD").replace(/[^\x00-\x7f]/g, "").replace(/[^A-Z0-9 ]/g, " ");
@@ -52,6 +56,25 @@ export function semTipo(s: string): string {
   let i = 0;
   while (i < ws.length && TIPOS.has(ws[i])) i++;
   return ws.slice(i).join(" ");
+}
+
+export function depoisDaContracao(s: string): string {
+  const ws = s.split(" ").filter(Boolean);
+  for (let i = 0; i < ws.length - 1; i++) if (CONTRACAO.has(ws[i])) return ws.slice(i + 1).join(" ");
+  return "";
+}
+
+/** Diferem em no máximo uma letra: trocada, faltando, sobrando, ou duas vizinhas invertidas. */
+export function umaLetra(a: string, b: string): boolean {
+  const [la, lb] = [a.length, b.length];
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0;
+  while (i < Math.min(la, lb) && a[i] === b[i]) i++;
+  if (la === lb) {
+    return a.slice(i + 1) === b.slice(i + 1) ||
+      (i + 1 < la && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
 }
 
 function trigramas(s: string): Set<string> {
@@ -96,7 +119,10 @@ export function candidatos(endereco: string, municipio = ""): string[] {
   const m = norm(municipio);
   const cand = trechos.filter((t) => t && !GENERICOS.has(t) && t !== m);
   const extra = cand.map(semTipo).filter((t) => t && !GENERICOS.has(t) && t !== m);
-  return [...new Set([...cand, ...extra])];
+  const todos = [...cand, ...extra];
+  const depois = todos.map(depoisDaContracao);
+  const ok = (t: string) => t && !GENERICOS.has(t) && t !== m;
+  return [...new Set([...todos, ...[...depois, ...depois.map(semTipo)].filter(ok)])];
 }
 
 export type Nivel = "rua + lugar" | "lugar" | "rua" | "desambiguado" | "ambíguo" | "não achado";
@@ -142,7 +168,28 @@ export function achar(ix: IndiceLugares, endereco: string): Achado {
         }
       });
     }
-    if (melhor >= 0 && sim >= PARECIDO) {
+    if (!(melhor >= 0 && sim >= PARECIDO)) {
+      // uma letra de diferença num nome de 6 ou mais ("Nhunguara" e "Nhuguara"): os trigramas punem demais
+      // palavra curta; entre vários assim, o de mais trigramas em comum
+      melhor = -1;
+      sim = 0;
+      const tri = ix.trigramas();
+      for (const t of cand) {
+        if (t.length < 6) continue;
+        const tt = trigramas(t);
+        ix.doc.nomes.forEach((k, j) => {
+          if (!umaLetra(t, k)) return;
+          let comum = 0;
+          for (const x of tt) if (tri[j].has(x)) comum += 1;
+          const s = comum / (tt.size + tri[j].size - comum);
+          if (s > sim) {
+            melhor = j;
+            sim = s;
+          }
+        });
+      }
+    }
+    if (melhor >= 0) {
       achados = new Map([[ix.doc.nomes[melhor], ix.nuc[melhor]]]);
       sufixo = " (nome parecido)";
     }
