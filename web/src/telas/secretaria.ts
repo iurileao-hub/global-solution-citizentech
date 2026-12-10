@@ -935,7 +935,7 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
           (faltam.length ? `, não oferece ${listaPt(faltam)}` : "");
       }).join("; ") + ".") : null,
     foraDaConta ? h("p", null, `Da lista da Secretaria, ${plural(foraDaConta, "criança não entrou", "crianças não entraram")} na conta` +
-      ` (sem localização ou deixadas de fora pela Secretaria).`) : null,
+      ` (sem localização ou ${foraDaConta === 1 ? "deixada" : "deixadas"} de fora pela Secretaria).`) : null,
     pequeno ? h("p", null, `Com menos de ${MIN_GRUPO} crianças, este resumo não mostra a distância típica: com tão poucas, ` +
       "os números apontariam casas.") : h("ul", null,
       h("li", null, `Hoje, até a ${nomeEscola(e.n)}: metade das crianças tem até ${mediana(rHoje)} de estrada por dia.`),
