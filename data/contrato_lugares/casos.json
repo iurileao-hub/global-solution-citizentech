@@ -1,0 +1,13505 @@
+{
+"lugares_py_sha256": "c509499c439ba966f2abc1f5b32bbe93447528e8c0e580697ddefbd862a92185",
+"casos": [
+{
+"m": 3203700,
+"e": "RUA JOSE CABRIANO DE AGUILAR, S/N PREDIO. CENTRO. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4652,
+-41.4127,
+25
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "MUNIZ FREIRE, 29380-000 Muniz Freire - ES.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "RIBEIRAO DO LAJE, SN ZONA RURAL. 29380-000 Muniz Freire - ES.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "RUA CAPITAO JOAO ALVES, 60 PREDIO. CENTRO. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4624,
+-41.413,
+26
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "RUA MANOEL ALONSO PORTELA, 146 CENTRO. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4673,
+-41.4147,
+106
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA SANTANA, 81 CENTRO. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4619,
+-41.4154,
+10
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA SEBASTIAO COSTA, 27 DISTRITO DE ITAICI. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.5309,
+-41.5097,
+24
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA FRANCELINO GOULART, 76 DISTRITO DE MENINO JESUS. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4007,
+-41.4273,
+72
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA MOISES COGO, S/N, DISTRITO DE SAO PEDRO. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4359,
+-41.4467,
+61
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "ALTO NORTE, S/N ZONA RURAL. ZONA RURAL. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "ROD. 181 - KM 01, S/N ZONA RURAL. ASSUNCAO. 29387-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.2353,
+-41.3677,
+336
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA NOSSA SENHORA DA CONCEICAO, SN ESCOLA. PIACU. 29386-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA MARIA ASCENCAO SOARES, 134 DISTRITO DE VIEIRA MACHADO. 29383-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4976,
+-41.334,
+137
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO DE TOMBOS, ZONA RURAL. PIACU. 29386-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.3469,
+-41.4355,
+102
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "JOAQUIM LOPES SOBRINHO, SN PREDIO PROPRIO. PIACU. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.3374,
+-41.3911,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA FRANCISCO ANTONIO LUCIO, 107 CASA. SANTA TEREZINHA. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+116
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA FRANCELINO GOULART, 76 MENINO JESUS. 29380-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4007,
+-41.4273,
+72
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA MARIA ASCENSAO SOARES, 134 ZN URB VIEIRA MACHADO. 29383-000 Muniz Freire - ES.",
+"pontos": [
+[
+-20.4966,
+-41.3353,
+35
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA ANTONIO RAIMUNDO DEPS, S/N, CENTRO",
+"pontos": [
+[
+-20.4649,
+-41.4112,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA ANTONIO RAIMUNDO DEPS - CENTRO",
+"pontos": [
+[
+-20.4649,
+-41.4112,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua Antonio Raimundo Deps; zona rural",
+"pontos": [
+[
+-20.4649,
+-41.4112,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA ANTONIO RAMUNDO DEPS, centro",
+"pontos": [
+[
+-20.4649,
+-41.4112,
+18
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "RUA ANTONIO RAIMUNDO DEPS km 25, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4649,
+-41.4112,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 30, CENTRO (antonio raimundo deps)",
+"pontos": [
+[
+-20.4649,
+-41.4112,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA PROJETADA 4, S/N, ALTO NORTE",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA PROJETADA 4 - ALTO NORTE",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Projetada 4; zona rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "RUA PROJEADA 4, alto norte",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "ALTO NORTE",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA PROJETADA 4 km 21, 29380-000 Cidade - UF",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Rua 38, ALTO NORTE (projetada 4)",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO JOAO, S/N, SAO JOAO",
+"pontos": [
+[
+-20.4088,
+-41.3501,
+81
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Cor. JOAO - SAO JOAO",
+"pontos": [
+[
+-20.4088,
+-41.3501,
+81
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Corrego Joao; zona rural",
+"pontos": [
+[
+-20.4088,
+-41.3501,
+81
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO JOAO, sao joao",
+"pontos": [
+[
+-20.4088,
+-41.3501,
+81
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "SAO JOAO",
+"pontos": [
+[
+-20.4089,
+-41.3501,
+82
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO JOAO km 22, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4088,
+-41.3501,
+81
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 63, SAO JOAO (joao)",
+"pontos": [
+[
+-20.4088,
+-41.3501,
+81
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA FRANCISCO ANTONIO LUCIO, S/N, CENTRO",
+"pontos": [
+[
+-20.4661,
+-41.4102,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA FRANCISCO ANTONIO LUCIO - CENTRO",
+"pontos": [
+[
+-20.4661,
+-41.4102,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua Francisco Antonio Lucio; zona rural",
+"pontos": [
+[
+-20.4661,
+-41.4102,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA FRANCISCO ATONIO LUCIO, centro",
+"pontos": [
+[
+-20.4661,
+-41.4102,
+69
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "RUA FRANCISCO ANTONIO LUCIO km 13, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4661,
+-41.4102,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 16, CENTRO (francisco antonio lucio)",
+"pontos": [
+[
+-20.4661,
+-41.4102,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA DEOLINDO MACHADO, S/N, PIACU",
+"pontos": [
+[
+-20.3359,
+-41.3937,
+8
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA DEOLINDO MACHADO - PIACU",
+"pontos": [
+[
+-20.3359,
+-41.3937,
+8
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Deolindo Machado; zona rural",
+"pontos": [
+[
+-20.3359,
+-41.3937,
+8
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA DEOLINDOMACHADO, piacu",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "PIACU",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA DEOLINDO MACHADO km 10, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.3359,
+-41.3937,
+8
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 4, PIACU (deolindo machado)",
+"pontos": [
+[
+-20.3359,
+-41.3937,
+8
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE MORGADO, S/N, MENINO JESUS",
+"pontos": [
+[
+-20.4021,
+-41.4287,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE MORGADO - MENINO JESUS",
+"pontos": [
+[
+-20.4021,
+-41.4287,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Jose Morgado; zona rural",
+"pontos": [
+[
+-20.4021,
+-41.4287,
+14
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE MRGADO, menino jesus",
+"pontos": [
+[
+-20.4021,
+-41.4283,
+324
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "MENINO JESUS",
+"pontos": [
+[
+-20.4021,
+-41.4283,
+324
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE MORGADO km 26, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4021,
+-41.4287,
+14
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 21, MENINO JESUS (jose morgado)",
+"pontos": [
+[
+-20.4021,
+-41.4287,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO SIMAO, S/N, SAO SIMAO",
+"pontos": [
+[
+-20.558,
+-41.4564,
+67
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Cor. SIMAO - SAO SIMAO",
+"pontos": [
+[
+-20.558,
+-41.4564,
+67
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Corrego Simao; zona rural",
+"pontos": [
+[
+-20.558,
+-41.4564,
+67
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO SIMAO, sao simao",
+"pontos": [
+[
+-20.558,
+-41.4564,
+67
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "SAO SIMAO",
+"pontos": [
+[
+-20.5627,
+-41.4538,
+133
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO SIMAO km 2, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.558,
+-41.4564,
+67
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 55, SAO SIMAO (simao)",
+"pontos": [
+[
+-20.558,
+-41.4564,
+67
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA TOUFIK FAISSAL, S/N, SAO SIMAO",
+"pontos": [
+[
+-20.5675,
+-41.4519,
+37
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA TOUFIK FAISSAL - SAO SIMAO",
+"pontos": [
+[
+-20.5675,
+-41.4519,
+37
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rodovia Toufik Faissal; zona rural",
+"pontos": [
+[
+-20.5675,
+-41.4519,
+37
+],
+[
+-20.4706,
+-41.4152,
+9
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "RODOVIA TOUFIK AISSAL, sao simao",
+"pontos": [
+[
+-20.5627,
+-41.4538,
+133
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA TOUFIK FAISSAL km 9, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.5675,
+-41.4519,
+37
+],
+[
+-20.4706,
+-41.4152,
+9
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "Rua 14, SAO SIMAO (toufik faissal)",
+"pontos": [
+[
+-20.5675,
+-41.4519,
+37
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA ES 181, S/N, PIACU",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA ES 181 - PIACU",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rodovia Es 181; zona rural",
+"pontos": [
+[
+-20.2514,
+-41.364,
+55
+],
+[
+-20.3448,
+-41.3948,
+34
+],
+[
+-20.4989,
+-41.4201,
+31
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "RODOVIA ES 181, piacu",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA ES 181 km 8, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.2514,
+-41.364,
+55
+],
+[
+-20.3448,
+-41.3948,
+34
+],
+[
+-20.4989,
+-41.4201,
+31
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "Rua 98, PIACU (es 181)",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA MANOEL JOSE VIANA, S/N, PIACU",
+"pontos": [
+[
+-20.3362,
+-41.3933,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA MANOEL JOSE VIANA - PIACU",
+"pontos": [
+[
+-20.3362,
+-41.3933,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Manoel Jose Viana; zona rural",
+"pontos": [
+[
+-20.3362,
+-41.3933,
+31
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA MANOEL JSE VIANA, piacu",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA MANOEL JOSE VIANA km 19, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.3362,
+-41.3933,
+31
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 63, PIACU (manoel jose viana)",
+"pontos": [
+[
+-20.3362,
+-41.3933,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA WILLIAN NICOLAU, S/N, SAO VICENTE",
+"pontos": [
+[
+-20.4621,
+-41.4192,
+33
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA WILLIAN NICOLAU - SAO VICENTE",
+"pontos": [
+[
+-20.4621,
+-41.4192,
+33
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Willian Nicolau; zona rural",
+"pontos": [
+[
+-20.4622,
+-41.4189,
+107
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA WILLIANNICOLAU, sao vicente",
+"pontos": [
+[
+-20.463,
+-41.4197,
+367
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "SAO VICENTE",
+"pontos": [
+[
+-20.463,
+-41.4197,
+367
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA WILLIAN NICOLAU km 27, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4622,
+-41.4189,
+107
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 92, SAO VICENTE (willian nicolau)",
+"pontos": [
+[
+-20.4621,
+-41.4192,
+33
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA PROJETADA, S/N, ALTO NORTE",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA PROJETADA - ALTO NORTE",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Projetada; zona rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "RUA PROJTADA, alto norte",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA PROJETADA km 14, 29380-000 Cidade - UF",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Rua 26, ALTO NORTE (projetada)",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RIBEIRAO DOMINGOS, S/N, RIBEIRAO SAO DOMINGOS",
+"pontos": [
+[
+-20.5416,
+-41.5858,
+44
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RIBEIRAO DOMINGOS - RIBEIRAO SAO DOMINGOS",
+"pontos": [
+[
+-20.5416,
+-41.5858,
+44
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Ribeirao Domingos; zona rural",
+"pontos": [
+[
+-20.5413,
+-41.5854,
+45
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RIBEIRAO DOMIGOS, ribeirao sao domingos",
+"pontos": [
+[
+-20.539,
+-41.5902,
+61
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RIBEIRAO SAO DOMINGOS",
+"pontos": [
+[
+-20.539,
+-41.5902,
+61
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RIBEIRAO DOMINGOS km 30, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.5413,
+-41.5854,
+45
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 88, RIBEIRAO SAO DOMINGOS (domingos)",
+"pontos": [
+[
+-20.539,
+-41.5902,
+61
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA 262, S/N, ALTO NORTE",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA 262 - ALTO NORTE",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rodovia 262; zona rural",
+"pontos": [
+[
+-20.2374,
+-41.4088,
+14
+],
+[
+-20.2285,
+-41.3727,
+8
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "RODOVIA 262, alto norte",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA 262 km 15, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.2374,
+-41.4088,
+14
+],
+[
+-20.2285,
+-41.3727,
+8
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "Rua 2, ALTO NORTE (262)",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO RICO, S/N, CORREGO RICO",
+"pontos": [
+[
+-20.4002,
+-41.3743,
+92
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Cor. RICO - CORREGO RICO",
+"pontos": [
+[
+-20.3982,
+-41.3747,
+95
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Corrego Rico; zona rural",
+"pontos": [
+[
+-20.4002,
+-41.3743,
+92
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO RICO, corrego rico",
+"pontos": [
+[
+-20.4002,
+-41.3743,
+92
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO RICO",
+"pontos": [
+[
+-20.4002,
+-41.3743,
+92
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO RICO km 3, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4002,
+-41.3743,
+92
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 40, CORREGO RICO (rico)",
+"pontos": [
+[
+-20.4002,
+-41.3743,
+92
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO GUARIBU, S/N, GUARIBU",
+"pontos": [
+[
+-20.5016,
+-41.4856,
+42
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Cor. GUARIBU - GUARIBU",
+"pontos": [
+[
+-20.5004,
+-41.486,
+117
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Corrego Guaribu; zona rural",
+"pontos": [
+[
+-20.5016,
+-41.4856,
+42
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO GUAIBU, guaribu",
+"pontos": [
+[
+-20.5004,
+-41.486,
+117
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "GUARIBU",
+"pontos": [
+[
+-20.5004,
+-41.486,
+117
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO GUARIBU km 16, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.5016,
+-41.4856,
+42
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 30, GUARIBU (guaribu)",
+"pontos": [
+[
+-20.5004,
+-41.486,
+117
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "SITIO NOVO DESTINO, S/N, NOVO DESNO",
+"pontos": [
+[
+-20.323,
+-41.3846,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sit. NOVO DESTINO - NOVO DESNO",
+"pontos": [
+[
+-20.323,
+-41.3846,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Sitio Novo Destino; zona rural",
+"pontos": [
+[
+-20.3216,
+-41.3899,
+24
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "SITIO NOVO DSTINO, novo desno",
+"pontos": [
+[
+-20.323,
+-41.3846,
+1
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "NOVO DESNO",
+"pontos": [
+[
+-20.323,
+-41.3846,
+1
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "SITIO NOVO DESTINO km 27, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.3216,
+-41.3899,
+24
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 9, NOVO DESNO (novo destino)",
+"pontos": [
+[
+-20.323,
+-41.3846,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO BOM DESTINO, S/N, BOM DESTINO",
+"pontos": [
+[
+-20.3689,
+-41.432,
+79
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Cor. BOM DESTINO - BOM DESTINO",
+"pontos": [
+[
+-20.3685,
+-41.4321,
+180
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Corrego Bom Destino; zona rural",
+"pontos": [
+[
+-20.3689,
+-41.432,
+79
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO BOM DSTINO, bom destino",
+"pontos": [
+[
+-20.3685,
+-41.4321,
+180
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "BOM DESTINO",
+"pontos": [
+[
+-20.3685,
+-41.4321,
+180
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO BOM DESTINO km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.3689,
+-41.432,
+79
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 13, BOM DESTINO (bom destino)",
+"pontos": [
+[
+-20.3685,
+-41.4321,
+180
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO CRISTAL, S/N, MATA PAU",
+"pontos": [
+[
+-20.3104,
+-41.4128,
+41
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Cor. CRISTAL - MATA PAU",
+"pontos": [
+[
+-20.3104,
+-41.4128,
+41
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Corrego Cristal; zona rural",
+"pontos": [
+[
+-20.362,
+-41.3807,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO CRITAL, mata pau",
+"pontos": [
+[
+-20.292,
+-41.4052,
+354
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "MATA PAU",
+"pontos": [
+[
+-20.292,
+-41.4052,
+354
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO CRISTAL km 13, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.362,
+-41.3807,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 59, MATA PAU (cristal)",
+"pontos": [
+[
+-20.3104,
+-41.4128,
+41
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO ASSUNCAO, S/N, ALTO NORTE",
+"pontos": [
+[
+-20.2254,
+-41.3678,
+19
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Cor. ASSUNCAO - ALTO NORTE",
+"pontos": [
+[
+-20.2254,
+-41.3678,
+19
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Corrego Assuncao; zona rural",
+"pontos": [
+[
+-20.2224,
+-41.3676,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO ASSUCAO, alto norte",
+"pontos": [
+[
+-20.2402,
+-41.4025,
+512
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO ASSUNCAO km 2, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.2224,
+-41.3676,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 40, ALTO NORTE (assuncao)",
+"pontos": [
+[
+-20.2254,
+-41.3678,
+19
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "ESTRADA FORTALEZA, S/N, PIACU",
+"pontos": [
+[
+-20.3558,
+-41.4041,
+106
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "ESTRADA FORTALEZA - PIACU",
+"pontos": [
+[
+-20.3558,
+-41.4041,
+106
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Estrada Fortaleza; zona rural",
+"pontos": [
+[
+-20.3558,
+-41.4041,
+107
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "ESTRADA FORTLEZA, piacu",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "ESTRADA FORTALEZA km 7, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.3558,
+-41.4041,
+107
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 97, PIACU (fortaleza)",
+"pontos": [
+[
+-20.3558,
+-41.4041,
+111
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO VISTA ALEGRE, S/N, VISTA ALEGRE",
+"pontos": [
+[
+-20.4954,
+-41.3647,
+63
+],
+[
+-20.4797,
+-41.4938,
+47
+],
+[
+-20.3879,
+-41.4334,
+46
+],
+[
+-20.4901,
+-41.5638,
+24
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "Cor. VISTA ALEGRE - VISTA ALEGRE",
+"pontos": [
+[
+-20.4954,
+-41.3647,
+63
+],
+[
+-20.4797,
+-41.4938,
+47
+],
+[
+-20.3879,
+-41.4334,
+46
+],
+[
+-20.4901,
+-41.5638,
+24
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "Corrego Vista Alegre; zona rural",
+"pontos": [
+[
+-20.4954,
+-41.3647,
+63
+],
+[
+-20.4797,
+-41.4938,
+47
+],
+[
+-20.3879,
+-41.4334,
+46
+],
+[
+-20.4901,
+-41.5638,
+24
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "CORREGO VISTA LEGRE, vista alegre",
+"pontos": [
+[
+-20.4954,
+-41.3647,
+63
+],
+[
+-20.4797,
+-41.4938,
+47
+],
+[
+-20.3879,
+-41.4334,
+46
+],
+[
+-20.4901,
+-41.5638,
+24
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "VISTA ALEGRE",
+"pontos": [
+[
+-20.4954,
+-41.3647,
+63
+],
+[
+-20.4797,
+-41.4938,
+47
+],
+[
+-20.3879,
+-41.4334,
+46
+],
+[
+-20.4901,
+-41.5638,
+24
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "CORREGO VISTA ALEGRE km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4954,
+-41.3647,
+63
+],
+[
+-20.4797,
+-41.4938,
+47
+],
+[
+-20.3879,
+-41.4334,
+46
+],
+[
+-20.4901,
+-41.5638,
+24
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "Rua 97, VISTA ALEGRE (vista alegre)",
+"pontos": [
+[
+-20.4954,
+-41.3647,
+63
+],
+[
+-20.4797,
+-41.4938,
+47
+],
+[
+-20.3879,
+-41.4334,
+46
+],
+[
+-20.4901,
+-41.5638,
+24
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "RUA DEMERVAL RIBEIRO SOARES, S/N, CENTRO",
+"pontos": [
+[
+-20.4597,
+-41.4162,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA DEMERVAL RIBEIRO SOARES - CENTRO",
+"pontos": [
+[
+-20.4597,
+-41.4162,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua Demerval Ribeiro Soares; zona rural",
+"pontos": [
+[
+-20.4597,
+-41.4162,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA DEMERVAL RIEIRO SOARES, centro",
+"pontos": [
+[
+-20.4597,
+-41.4162,
+69
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "RUA DEMERVAL RIBEIRO SOARES km 17, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4597,
+-41.4162,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 66, CENTRO (demerval ribeiro soares)",
+"pontos": [
+[
+-20.4597,
+-41.4162,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "ESTRADA CAFE, S/N, CAFE",
+"pontos": [
+[
+-20.3778,
+-41.4252,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "ESTRADA CAFE - CAFE",
+"pontos": [
+[
+-20.3778,
+-41.4252,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Estrada Cafe; zona rural",
+"pontos": [
+[
+-20.3778,
+-41.4252,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "ESTRADA CAFE, cafe",
+"pontos": [
+[
+-20.3778,
+-41.4252,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CAFE",
+"pontos": [
+[
+-20.3778,
+-41.4252,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "ESTRADA CAFE km 23, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.3778,
+-41.4252,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 58, CAFE (cafe)",
+"pontos": [
+[
+-20.3778,
+-41.4252,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "AVENIDA HELIA DE ASSIS MARTINS, S/N, CENTRO SANTA BARBARA",
+"pontos": [
+[
+-20.4575,
+-41.4097,
+58
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "AVENIDA HELIA DE ASSIS MARTINS - CENTRO SANTA BARBARA",
+"pontos": [
+[
+-20.4575,
+-41.4097,
+58
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Avenida Helia De Ássis Martins; zona rural",
+"pontos": [
+[
+-20.4571,
+-41.4096,
+66
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "AVENIDA HELIA DE ASIS MARTINS, centro santa barbara",
+"pontos": [
+[
+-20.4505,
+-41.4056,
+133
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CENTRO SANTA BARBARA",
+"pontos": [
+[
+-20.4505,
+-41.4056,
+133
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "AVENIDA HELIA DE ASSIS MARTINS km 22, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4571,
+-41.4096,
+66
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 40, CENTRO SANTA BARBARA (helia de assis martins)",
+"pontos": [
+[
+-20.4575,
+-41.4097,
+58
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA SEM DENOMINACAO 2, S/N, PIACU",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA SEM DENOMINACAO 2 - PIACU",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Sem Denominacao 2; zona rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "RUA SEM DENOINACAO 2, piacu",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA SEM DENOMINACAO 2 km 7, 29380-000 Cidade - UF",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Rua 44, PIACU (sem denominacao 2)",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA DA CONCEICAO, S/N, PIACU",
+"pontos": [
+[
+-20.3364,
+-41.3908,
+73
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA DA CONCEICAO - PIACU",
+"pontos": [
+[
+-20.3364,
+-41.3908,
+73
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Da Conceicao; zona rural",
+"pontos": [
+[
+-20.3364,
+-41.3908,
+73
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA DA CONEICAO, piacu",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA DA CONCEICAO km 12, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.3364,
+-41.3908,
+73
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 85, PIACU (da conceicao)",
+"pontos": [
+[
+-20.3364,
+-41.3908,
+73
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA MOISES COGO, S/N, SAO PEDRO",
+"pontos": [
+[
+-20.4359,
+-41.4467,
+61
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA MOISES COGO - SAO PEDRO",
+"pontos": [
+[
+-20.4359,
+-41.4467,
+61
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Moises Cogo; zona rural",
+"pontos": [
+[
+-20.4359,
+-41.4467,
+61
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA MOISE COGO, sao pedro",
+"pontos": [
+[
+-20.4347,
+-41.447,
+189
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "SAO PEDRO",
+"pontos": [
+[
+-20.4347,
+-41.447,
+189
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA MOISES COGO km 28, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4359,
+-41.4467,
+61
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 94, SAO PEDRO (moises cogo)",
+"pontos": [
+[
+-20.4359,
+-41.4467,
+61
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO CARNEIROS, S/N, BARRA TOMBOS",
+"pontos": [
+[
+-20.3507,
+-41.4168,
+25
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Cor. CARNEIROS - BARRA TOMBOS",
+"pontos": [
+[
+-20.3507,
+-41.4168,
+25
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Çorrego Carneiros; zona rural",
+"pontos": [
+[
+-20.3508,
+-41.4169,
+26
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO CARNIROS, barra tombos",
+"pontos": [
+[
+-20.3508,
+-41.4169,
+26
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "BARRA TOMBOS",
+"pontos": [
+[
+-20.3508,
+-41.4169,
+26
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO CARNEIROS km 9, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.3508,
+-41.4169,
+26
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 85, BARRA TOMBOS (carneiros)",
+"pontos": [
+[
+-20.3507,
+-41.4168,
+25
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA BR 181, S/N, GUARANI",
+"pontos": [
+[
+-20.2896,
+-41.3768,
+214
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA BR 181 - GUARANI",
+"pontos": [
+[
+-20.2896,
+-41.3768,
+214
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rodovia Br 181; zona rural",
+"pontos": [
+[
+-20.2558,
+-41.3636,
+15
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "RODOVIA BR 181, guarani",
+"pontos": [
+[
+-20.2896,
+-41.3768,
+214
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "GUARANI",
+"pontos": [
+[
+-20.2896,
+-41.3768,
+214
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RODOVIA BR 181 km 1, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.2558,
+-41.3636,
+15
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "Rua 98, GUARANI (br 181)",
+"pontos": [
+[
+-20.2896,
+-41.3768,
+214
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA 27 DE SETEMBRO, S/N, SAO VICENTE",
+"pontos": [
+[
+-20.463,
+-41.4197,
+367
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA 27 DE SETEMBRO - SAO VICENTE",
+"pontos": [
+[
+-20.463,
+-41.4197,
+367
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 27 De Setembro; zona rural",
+"pontos": [
+[
+-20.464,
+-41.4202,
+31
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "RUA 27 DE STEMBRO, sao vicente",
+"pontos": [
+[
+-20.463,
+-41.4197,
+367
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA 27 DE SETEMBRO km 29, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.464,
+-41.4202,
+31
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "Rua 47, SAO VICENTE (27 de setembro)",
+"pontos": [
+[
+-20.463,
+-41.4197,
+367
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOAQUIM RIBEIRO SOARES, S/N, SAO VICENTE",
+"pontos": [
+[
+-20.4629,
+-41.4212,
+56
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOAQUIM RIBEIRO SOARES - SAO VICENTE",
+"pontos": [
+[
+-20.4629,
+-41.4212,
+56
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Joaquim Ribeiro Soares; zona rural",
+"pontos": [
+[
+-20.4629,
+-41.4213,
+63
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA JOAQUIM RIBIRO SOARES, sao vicente",
+"pontos": [
+[
+-20.463,
+-41.4197,
+367
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOAQUIM RIBEIRO SOARES km 13, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4629,
+-41.4213,
+63
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 52, SAO VICENTE (joaquim ribeiro soares)",
+"pontos": [
+[
+-20.4629,
+-41.4212,
+56
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO DO EMBOQUE, S/N, ASSUNCAO",
+"pontos": [
+[
+-20.2399,
+-41.3786,
+56
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Cor. DO EMBOQUE - ASSUNCAO",
+"pontos": [
+[
+-20.2399,
+-41.3786,
+56
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Corrego Do Emboque; zona rural",
+"pontos": [
+[
+-20.24,
+-41.3793,
+64
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO DO EMOQUE, assuncao",
+"pontos": [
+[
+-20.2353,
+-41.3677,
+336
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "ASSUNCAO",
+"pontos": [
+[
+-20.2353,
+-41.3677,
+336
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "CORREGO DO EMBOQUE km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.24,
+-41.3793,
+64
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua 5, ASSUNCAO (do emboque)",
+"pontos": [
+[
+-20.2399,
+-41.3786,
+56
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA FRANCISCO ANTONIO LUCIO km 9, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4661,
+-41.4102,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 38, CENTRO (francisco antonio lucio)",
+"pontos": [
+[
+-20.4661,
+-41.4102,
+69
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "ESTRADA 181, S/N, ASFALTO",
+"pontos": [
+[
+-20.3298,
+-41.3898,
+106
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "ESTRADA 181 - ASFALTO",
+"pontos": [
+[
+-20.3298,
+-41.3898,
+106
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Estrada 181; zona rural",
+"pontos": [
+[
+-20.33,
+-41.3899,
+103
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "ESTRADA 181, asfalto",
+"pontos": [
+[
+-20.3298,
+-41.3898,
+106
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "ASFALTO",
+"pontos": [
+[
+-20.3298,
+-41.3898,
+106
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "ESTRADA 181 km 24, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.33,
+-41.3899,
+103
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "Rua 24, ASFALTO (181)",
+"pontos": [
+[
+-20.3298,
+-41.3898,
+106
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA LAURIDES SANGI BOREL, S/N, SANTA TEREZINHA",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+56
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA LAURIDES SANGI BOREL - SANTA TEREZINHA",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+56
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Laurides Sangi Borel; zona rural",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+56
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA LAURIDES SNGI BOREL, santa terezinha",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+116
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "SANTA TEREZINHA",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+116
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA LAURIDES SANGI BOREL km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+56
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 38, SANTA TEREZINHA (laurides sangi borel)",
+"pontos": [
+[
+-20.4676,
+-41.4082,
+56
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE RIBEIRO PIMENTEL 2, S/N, MENINO JESUS",
+"pontos": [
+[
+-20.4021,
+-41.4283,
+324
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE RIBEIRO PIMENTEL 2 - MENINO JESUS",
+"pontos": [
+[
+-20.4021,
+-41.4283,
+324
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Jose Ribeiro Pimentel 2; zona rural",
+"pontos": [
+[
+-20.4033,
+-41.4289,
+7
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE RIBEIR PIMENTEL 2, menino jesus",
+"pontos": [
+[
+-20.4021,
+-41.4283,
+324
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE RIBEIRO PIMENTEL 2 km 14, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4033,
+-41.4289,
+7
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "Rua 11, MENINO JESUS (jose ribeiro pimentel 2)",
+"pontos": [
+[
+-20.4021,
+-41.4283,
+324
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA SAMUEL GONCALVES BASTOS, S/N, PIACU",
+"pontos": [
+[
+-20.337,
+-41.3906,
+45
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA SAMUEL GONCALVES BASTOS - PIACU",
+"pontos": [
+[
+-20.337,
+-41.3906,
+45
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "Rua Samuel Goncalves Bastos; zona rural",
+"pontos": [
+[
+-20.337,
+-41.3906,
+45
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "RUA SAMUEL GONCLVES BASTOS, piacu",
+"pontos": [
+[
+-20.3367,
+-41.393,
+871
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 3203700,
+"e": "RUA SAMUEL GONCALVES BASTOS km 5, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.337,
+-41.3906,
+45
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 1, PIACU (samuel goncalves bastos)",
+"pontos": [
+[
+-20.337,
+-41.3906,
+45
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE BAZZARELLA, S/N, CENTRO",
+"pontos": [
+[
+-20.4651,
+-41.4121,
+27
+],
+[
+-20.4028,
+-41.4289,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE BAZZARELLA - CENTRO",
+"pontos": [
+[
+-20.4651,
+-41.4121,
+27
+],
+[
+-20.4028,
+-41.4289,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "Rua Jose Bazzarella; zona rural",
+"pontos": [
+[
+-20.4651,
+-41.4121,
+27
+],
+[
+-20.4028,
+-41.4289,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE BAZARELLA, centro",
+"pontos": [
+[
+-20.4651,
+-41.4121,
+27
+],
+[
+-20.4028,
+-41.4289,
+5
+]
+],
+"nivel": "ambíguo (nome parecido)"
+},
+{
+"m": 3203700,
+"e": "RUA JOSE BAZZARELLA km 3, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.4651,
+-41.4121,
+27
+],
+[
+-20.4028,
+-41.4289,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "Rua 95, CENTRO (jose bazzarella)",
+"pontos": [
+[
+-20.4651,
+-41.4121,
+27
+],
+[
+-20.4028,
+-41.4289,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 3203700,
+"e": "RUA DA CONCEICAO km 22, 29380-000 Cidade - UF",
+"pontos": [
+[
+-20.3364,
+-41.3908,
+73
+]
+],
+"nivel": "rua"
+},
+{
+"m": 3203700,
+"e": "Rua 27, PIACU (da conceicao)",
+"pontos": [
+[
+-20.3364,
+-41.3908,
+73
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 3203700,
+"e": "",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Zona Rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "S/N",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Rua 12, 120",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Muniz Freire",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "zzzz qqqq",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 3203700,
+"e": "Córrego do Nada Que Existe, s/n",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "SITIO MACACOS, S/N 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.52,
+-40.8263,
+59
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "DISTRITO DE SANTA MARIA, S/N 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5305,
+-40.6668,
+167
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA SAO JOSE, 201 CENTRO. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.7662,
+-40.8565,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "BAIXIO DA FORTALEZA, 63740-000 Novo Oriente - CE.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "RUA WILLISSES GUIMARAES, 700 VILA FELIZ. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5406,
+-40.7829,
+44
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA CAPITAO RODRIGO, 71 CENTRO. 63740-000 Novo Oriente - CE.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "DISTRITO DE PALESTINA, S/N ZONA RURAL. ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.6564,
+-40.7677,
+706
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "DISTRITO DE TRES IRMAOS, S/N VILA DOS BORGES. ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5897,
+-40.8439,
+429
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "DISTRITO DE SAO RAIMUNDO, S/N ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.696,
+-40.7447,
+875
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA FREI VIDAL, S/N LAGOA DO TIGRE NORTE. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5318,
+-40.7851,
+397
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA SANTA FE, S/N ACUDE ORIENTE I. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5549,
+-40.7859,
+109
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "SITIO SAO PEDRO, S/N ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5678,
+-40.8866,
+75
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "SITIO LAGOA DOS NERES, S/N ZONA RURAL. ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.665,
+-40.8285,
+4
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "SITIO OLHO DAGUA, S/N ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5178,
+-40.8439,
+14
+],
+[
+-5.6325,
+-40.6374,
+8
+],
+[
+-5.7552,
+-40.8188,
+3
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "SITIO MONTE ALEGRE, S/N ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.6521,
+-40.7361,
+4
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "SITIO LAGOA DA AREIA, S/N ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.4843,
+-40.7613,
+151
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "POVOADO DE TATAJUBA, S/N COM RENATO VITURIANO. ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "SITIO BOM SUCESSO, S/N ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "DISTRITO DE TRES IRMAOS, S/N IGREJA ASSEM DE DEUS. ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5897,
+-40.8439,
+429
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA TENENTE FERREIRA, S/N ACUDE ORIENTE II. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5549,
+-40.7859,
+109
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA FRANCISCO ALEXANDRE SOARES, S/N LAGOA DO TIGRE SUL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5389,
+-40.7879,
+59
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "TRAVESSA FRANCISCO RUFINO, 23 CENTRO. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5338,
+-40.7756,
+46
+],
+[
+-5.7048,
+-40.7456,
+32
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "RUA LUIZ BEZERRA, S/N ALTO ALEGRE. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5376,
+-40.7703,
+28
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "AGROVILA, S/N ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5976,
+-40.7358,
+66
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "DISTRITO DE TRES IRMAOS, S/N ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5897,
+-40.8439,
+429
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA DR JOSE MARIA FERNANDES LEITAO, S/N TRECHO TAUA. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5398,
+-40.7677,
+450
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "AV ALCIDES SALES TEIXEIRA, S/N CENTRO. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5311,
+-40.7871,
+32
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ULISSES GUIMARAES, SN VILA FELIZ. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5406,
+-40.7829,
+44
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AV SAO FRANCISCO, 400 CENTRO. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "LAGOINHA DOS POTIGUARA, SN ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.6564,
+-40.8231,
+20
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "POVOADO DE CAVACO, ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.535,
+-40.857,
+104
+],
+[
+-5.5343,
+-40.7921,
+54
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "ASSENTAMENTO MILAGRES, ZONA RURAL. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5841,
+-40.8947,
+10
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA DEOCLECIANO ARAGAO, 209 CENTRO. 63740-000 Novo Oriente - CE.",
+"pontos": [
+[
+-5.5362,
+-40.7779,
+125
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA CLARINDO XAVIER, S/N, SEDE",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA CLARINDO XAVIER - SEDE",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Çlarindo Xavier; zona rural",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA CLARIND XAVIER, sede",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "SEDE",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "RUA CLARINDO XAVIER km 22, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 34, SEDE (clarindo xavier)",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA JUCELINO KUBITSCHEK, S/N, SEDE",
+"pontos": [
+[
+-5.5351,
+-40.7794,
+105
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA JUCELINO KUBITSCHEK - SEDE",
+"pontos": [
+[
+-5.5351,
+-40.7794,
+105
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Jucelino Kubitschek; zona rural",
+"pontos": [
+[
+-5.5351,
+-40.7794,
+105
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA JUCELINO UBITSCHEK, sede",
+"pontos": [
+[
+-5.5351,
+-40.7794,
+105
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA JUCELINO KUBITSCHEK km 4, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5351,
+-40.7794,
+105
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 59, SEDE (jucelino kubitschek)",
+"pontos": [
+[
+-5.5351,
+-40.7794,
+105
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "ESTRADA MALHADA GRANDE, S/N, MALHADA GRANDE",
+"pontos": [
+[
+-5.4897,
+-40.7447,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA MALHADA GRANDE - MALHADA GRANDE",
+"pontos": [
+[
+-5.4897,
+-40.7447,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Estrada Malhada Grande; zona rural",
+"pontos": [
+[
+-5.4897,
+-40.7447,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA MALHADAGRANDE, malhada grande",
+"pontos": [
+[
+-5.491,
+-40.742,
+270
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "MALHADA GRANDE",
+"pontos": [
+[
+-5.491,
+-40.742,
+270
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA MALHADA GRANDE km 24, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.4897,
+-40.7447,
+31
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Rua 17, MALHADA GRANDE (malhada grande)",
+"pontos": [
+[
+-5.491,
+-40.742,
+270
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA RAIMUNDO PEREIRA LEITE, S/N, SEDE",
+"pontos": [
+[
+-5.5357,
+-40.7796,
+55
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA RAIMUNDO PEREIRA LEITE - SEDE",
+"pontos": [
+[
+-5.5357,
+-40.7796,
+55
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Raimundo Pereira Leite; zona rural",
+"pontos": [
+[
+-5.5357,
+-40.7796,
+55
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA RAIMUNDO PEEIRA LEITE, sede",
+"pontos": [
+[
+-5.5357,
+-40.7796,
+55
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA RAIMUNDO PEREIRA LEITE km 14, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5357,
+-40.7796,
+55
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 23, SEDE (raimundo pereira leite)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "ESTRADA FLOR DO CAMPO, S/N, SANTA MARIA",
+"pontos": [
+[
+-5.5621,
+-40.6666,
+2
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA FLOR DO CAMPO - SANTA MARIA",
+"pontos": [
+[
+-5.5621,
+-40.6666,
+2
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Éstrada Flor Do Campo; zona rural",
+"pontos": [
+[
+-5.5902,
+-40.641,
+54
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA FLOR D CAMPO, santa maria",
+"pontos": [
+[
+-5.5305,
+-40.6668,
+167
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "SANTA MARIA",
+"pontos": [
+[
+-5.5305,
+-40.6668,
+167
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA FLOR DO CAMPO km 12, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5902,
+-40.641,
+54
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Rua 65, SANTA MARIA (flor do campo)",
+"pontos": [
+[
+-5.5621,
+-40.6666,
+2
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "RUA PEDRO CARVALHEDO, S/N, SEDE",
+"pontos": [
+[
+-5.5389,
+-40.7748,
+114
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA PEDRO CARVALHEDO - SEDE",
+"pontos": [
+[
+-5.5389,
+-40.7748,
+114
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Pedro Carvalhedo; zona rural",
+"pontos": [
+[
+-5.5389,
+-40.7748,
+114
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA PEDRO CAVALHEDO, sede",
+"pontos": [
+[
+-5.5388,
+-40.7748,
+108
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA PEDRO CARVALHEDO km 13, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5389,
+-40.7748,
+114
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 60, SEDE (pedro carvalhedo)",
+"pontos": [
+[
+-5.5389,
+-40.7748,
+114
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO OLHO DA AGUA, S/N, OLHO DA AGUA",
+"pontos": [
+[
+-5.518,
+-40.8393,
+65
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO OLHO DA AGUA - OLHO DA AGUA",
+"pontos": [
+[
+-5.518,
+-40.8393,
+65
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Aglomerado Olho Da Agua; zona rural",
+"pontos": [
+[
+-5.518,
+-40.8393,
+65
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO OLHO D AGUA, olho da agua",
+"pontos": [
+[
+-5.518,
+-40.8399,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "OLHO DA AGUA",
+"pontos": [
+[
+-5.518,
+-40.8399,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO OLHO DA AGUA km 14, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.518,
+-40.8393,
+65
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 35, OLHO DA AGUA (olho da agua)",
+"pontos": [
+[
+-5.518,
+-40.8399,
+79
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Rua Clarindo Xavier; zona rural",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA CLARINDO XAVIER km 16, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 37, SEDE (clarindo xavier)",
+"pontos": [
+[
+-5.5391,
+-40.7729,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA FRANCISCO RUFINO, S/N, SAO RAIMUNDO",
+"pontos": [
+[
+-5.7048,
+-40.7456,
+32
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "RUA FRANCISCO RUFINO - SAO RAIMUNDO",
+"pontos": [
+[
+-5.7048,
+-40.7456,
+32
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Rua Francisco Rufino; zona rural",
+"pontos": [
+[
+-5.5338,
+-40.7756,
+46
+],
+[
+-5.7048,
+-40.7456,
+32
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "RUA FRANCISC RUFINO, sao raimundo",
+"pontos": [
+[
+-5.696,
+-40.7447,
+875
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "SAO RAIMUNDO",
+"pontos": [
+[
+-5.696,
+-40.7447,
+875
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA FRANCISCO RUFINO km 6, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5338,
+-40.7756,
+46
+],
+[
+-5.7048,
+-40.7456,
+32
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "Rua 21, SAO RAIMUNDO (francisco rufino)",
+"pontos": [
+[
+-5.7048,
+-40.7456,
+32
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "RUA JOAO DONA, S/N, SEDE",
+"pontos": [
+[
+-5.5392,
+-40.771,
+79
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA JOAO DONA - SEDE",
+"pontos": [
+[
+-5.5392,
+-40.771,
+79
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Joao Dona; zona rural",
+"pontos": [
+[
+-5.5392,
+-40.771,
+79
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA JOAODONA, sede",
+"pontos": [
+[
+-5.5392,
+-40.771,
+79
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA JOAO DONA km 7, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5392,
+-40.771,
+79
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 90, SEDE (joao dona)",
+"pontos": [
+[
+-5.5392,
+-40.771,
+79
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA FREI VIDAL, S/N, SEDE",
+"pontos": [
+[
+-5.5335,
+-40.7842,
+24
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA FREI VIDAL - SEDE",
+"pontos": [
+[
+-5.5335,
+-40.7842,
+24
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Frei Vidal; zona rural",
+"pontos": [
+[
+-5.5335,
+-40.7842,
+24
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA FREI IDAL, sede",
+"pontos": [
+[
+-5.5335,
+-40.7842,
+24
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA FREI VIDAL km 10, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5335,
+-40.7842,
+24
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 24, SEDE (frei vidal)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AVENIDA JOSE MARIA FERNANDES LEITAO, S/N, SEDE",
+"pontos": [
+[
+-5.5398,
+-40.7677,
+450
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AVENIDA JOSE MARIA FERNANDES LEITAO - SEDE",
+"pontos": [
+[
+-5.5398,
+-40.7677,
+450
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Avenida Jose Maria Fernandes Leitao; zona rural",
+"pontos": [
+[
+-5.5398,
+-40.7677,
+450
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AVENIDA JOSE MARIA FENANDES LEITAO, sede",
+"pontos": [
+[
+-5.5398,
+-40.7677,
+450
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "AVENIDA JOSE MARIA FERNANDES LEITAO km 18, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5398,
+-40.7677,
+450
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 19, SEDE (jose maria fernandes leitao)",
+"pontos": [
+[
+-5.5398,
+-40.7677,
+450
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ROGERIO SOUSA PEREIRA, S/N, ACUDE ORIENTE 2",
+"pontos": [
+[
+-5.5548,
+-40.7857,
+49
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ROGERIO SOUSA PEREIRA - ACUDE ORIENTE 2",
+"pontos": [
+[
+-5.5548,
+-40.7857,
+49
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Rogerio Sousa Pereira; zona rural",
+"pontos": [
+[
+-5.5548,
+-40.7857,
+49
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ROGERIO SOSA PEREIRA, acude oriente 2",
+"pontos": [
+[
+-5.5549,
+-40.7859,
+109
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "ACUDE ORIENTE 2",
+"pontos": [
+[
+-5.5549,
+-40.7859,
+109
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA ROGERIO SOUSA PEREIRA km 29, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5548,
+-40.7857,
+49
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 69, ACUDE ORIENTE 2 (rogerio sousa pereira)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "ESTRADA PARA O CAMPESTRE, S/N, ACAMPAMENTO",
+"pontos": [
+[
+-5.6221,
+-40.7212,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA PARA O CAMPESTRE - ACAMPAMENTO",
+"pontos": [
+[
+-5.6221,
+-40.7212,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Estrada Para Ó Campestre; zona rural",
+"pontos": [
+[
+-5.6216,
+-40.7291,
+21
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "ESTRADA PARA O CMPESTRE, acampamento",
+"pontos": [
+[
+-5.6217,
+-40.719,
+54
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ACAMPAMENTO",
+"pontos": [
+[
+-5.6217,
+-40.719,
+54
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA PARA O CAMPESTRE km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.6216,
+-40.7291,
+21
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 73, ACAMPAMENTO (para o campestre)",
+"pontos": [
+[
+-5.6221,
+-40.7212,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AVENIDA FRANCISCO, S/N, SEDE",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AVENIDA FRANCISCO - SEDE",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Avenida Francisco; zona rural",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AVENIDA FRANISCO, sede",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "AVENIDA FRANCISCO km 17, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 3, SEDE (francisco)",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "ESTRADA DO CAVACO, S/N, CAVACO",
+"pontos": [
+[
+-5.535,
+-40.8565,
+21
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA DO CAVACO - CAVACO",
+"pontos": [
+[
+-5.535,
+-40.8565,
+21
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Estrada Do Cavaco; zona rural",
+"pontos": [
+[
+-5.535,
+-40.8565,
+21
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA DO CVACO, cavaco",
+"pontos": [
+[
+-5.535,
+-40.857,
+104
+],
+[
+-5.5343,
+-40.7921,
+54
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "CAVACO",
+"pontos": [
+[
+-5.535,
+-40.857,
+104
+],
+[
+-5.5343,
+-40.7921,
+54
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "ESTRADA DO CAVACO km 14, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.535,
+-40.8565,
+21
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Rua 49, CAVACO (do cavaco)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "ENTRADA LAGOA DOS NERES A CRUZEIRO, S/N, SAO RAIMUNDO",
+"pontos": [
+[
+-5.6864,
+-40.8211,
+8
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ENTRADA LAGOA DOS NERES A CRUZEIRO - SAO RAIMUNDO",
+"pontos": [
+[
+-5.6864,
+-40.8211,
+8
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Entrada Lagoa Dos Neres A Cruzeiro; zona rural",
+"pontos": [
+[
+-5.6815,
+-40.8232,
+28
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "ENTRADA LAGOA DOS NERS A CRUZEIRO, sao raimundo",
+"pontos": [
+[
+-5.696,
+-40.7447,
+875
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ENTRADA LAGOA DOS NERES A CRUZEIRO km 28, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.6815,
+-40.8232,
+28
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 57, SAO RAIMUNDO (lagoa dos neres a cruzeiro)",
+"pontos": [
+[
+-5.696,
+-40.7447,
+875
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO CHAPADINHA, S/N, PALESTINA",
+"pontos": [
+[
+-5.6232,
+-40.7505,
+23
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO CHAPADINHA - PALESTINA",
+"pontos": [
+[
+-5.6232,
+-40.7505,
+23
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Aglomerado Chapadinha; zona rural",
+"pontos": [
+[
+-5.6232,
+-40.7505,
+24
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO CHAPAINHA, palestina",
+"pontos": [
+[
+-5.6564,
+-40.7677,
+706
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "PALESTINA",
+"pontos": [
+[
+-5.6564,
+-40.7677,
+706
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO CHAPADINHA km 22, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.6232,
+-40.7505,
+24
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 3, PALESTINA (chapadinha)",
+"pontos": [
+[
+-5.6564,
+-40.7677,
+706
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO BAIXIO DO MAIA, S/N, BAIXIO DO MAIA",
+"pontos": [
+[
+-5.6406,
+-40.8208,
+76
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO BAIXIO DO MAIA - BAIXIO DO MAIA",
+"pontos": [
+[
+-5.6406,
+-40.8208,
+76
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Aglomerado Baixio Do Maia; zona rural",
+"pontos": [
+[
+-5.6396,
+-40.8208,
+77
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO BAIXIO O MAIA, baixio do maia",
+"pontos": [
+[
+-5.6424,
+-40.8209,
+107
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "BAIXIO DO MAIA",
+"pontos": [
+[
+-5.6424,
+-40.8209,
+107
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO BAIXIO DO MAIA km 28, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.6396,
+-40.8208,
+77
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 72, BAIXIO DO MAIA (baixio do maia)",
+"pontos": [
+[
+-5.6424,
+-40.8209,
+107
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA CE 187 A BARRIGUDA, S/N, BARRIGUDA",
+"pontos": [
+[
+-5.6096,
+-40.7918,
+76
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA CE 187 A BARRIGUDA - BARRIGUDA",
+"pontos": [
+[
+-5.6096,
+-40.7918,
+76
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Estrada Ce 187 A Barriguda; zona rural",
+"pontos": [
+[
+-5.6095,
+-40.7916,
+68
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "ESTRADA CE 187 A ARRIGUDA, barriguda",
+"pontos": [
+[
+-5.6096,
+-40.7918,
+76
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "BARRIGUDA",
+"pontos": [
+[
+-5.6096,
+-40.7918,
+76
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA CE 187 A BARRIGUDA km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.6095,
+-40.7916,
+68
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "Rua 43, BARRIGUDA (ce 187 a barriguda)",
+"pontos": [
+[
+-5.6096,
+-40.7918,
+76
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA GENTIL ARAGAO, S/N, SEDE",
+"pontos": [
+[
+-5.5407,
+-40.7744,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA GENTIL ARAGAO - SEDE",
+"pontos": [
+[
+-5.5407,
+-40.7744,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Gentil Aragao; zona rural",
+"pontos": [
+[
+-5.5407,
+-40.7744,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA GENTILARAGAO, sede",
+"pontos": [
+[
+-5.5407,
+-40.7744,
+16
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA GENTIL ARAGAO km 23, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5407,
+-40.7744,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 10, SEDE (gentil aragao)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MAE DE DEUS, S/N, EMAUS",
+"pontos": [
+[
+-5.557,
+-40.8056,
+40
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MAE DE DEUS - EMAUS",
+"pontos": [
+[
+-5.557,
+-40.8056,
+40
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Aglomerado Mae De Deus; zona rural",
+"pontos": [
+[
+-5.557,
+-40.8056,
+40
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MAE D DEUS, emaus",
+"pontos": [
+[
+-5.5562,
+-40.8402,
+327
+],
+[
+-5.5048,
+-40.8669,
+50
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "EMAUS",
+"pontos": [
+[
+-5.5562,
+-40.8402,
+327
+],
+[
+-5.5048,
+-40.8669,
+50
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MAE DE DEUS km 19, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.557,
+-40.8056,
+40
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 91, EMAUS (mae de deus)",
+"pontos": [
+[
+-5.5638,
+-40.8079,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ENTRADA DO CAVACO, S/N, CAVACO",
+"pontos": [
+[
+-5.5382,
+-40.8535,
+8
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ENTRADA DO CAVACO - CAVACO",
+"pontos": [
+[
+-5.5382,
+-40.8535,
+8
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Entrada Do Cavaco; zona rural",
+"pontos": [
+[
+-5.5382,
+-40.8535,
+8
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "ENTRADA DO CVACO, cavaco",
+"pontos": [
+[
+-5.535,
+-40.857,
+104
+],
+[
+-5.5343,
+-40.7921,
+54
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2309409,
+"e": "ENTRADA DO CAVACO km 7, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5382,
+-40.8535,
+8
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 40, CAVACO (do cavaco)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 65, SEDE (francisco)",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA RODRIGO, S/N, SEDE",
+"pontos": [
+[
+-5.5347,
+-40.7741,
+51
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA RODRIGO - SEDE",
+"pontos": [
+[
+-5.5347,
+-40.7741,
+51
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Rodrigo; zona rural",
+"pontos": [
+[
+-5.5347,
+-40.7741,
+51
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA RODIGO, sede",
+"pontos": [
+[
+-5.5347,
+-40.7741,
+51
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA RODRIGO km 3, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5347,
+-40.7741,
+51
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 43, SEDE (rodrigo)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "POVOADO VARZEA DO MORRO, S/N, VARZEA DO MORRO",
+"pontos": [
+[
+-5.5369,
+-40.7424,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Pov. VARZEA DO MORRO - VARZEA DO MORRO",
+"pontos": [
+[
+-5.5377,
+-40.7336,
+64
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Povoado Varzea Do Morro; zona rural",
+"pontos": [
+[
+-5.5369,
+-40.7424,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "POVOADO VARZEA O MORRO, varzea do morro",
+"pontos": [
+[
+-5.5377,
+-40.7336,
+64
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "VARZEA DO MORRO",
+"pontos": [
+[
+-5.5377,
+-40.7336,
+64
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "POVOADO VARZEA DO MORRO km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5369,
+-40.7424,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Rua 27, VARZEA DO MORRO (varzea do morro)",
+"pontos": [
+[
+-5.5377,
+-40.7336,
+64
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA COELHO MASCARENHAS, S/N, SEDE",
+"pontos": [
+[
+-5.5356,
+-40.7729,
+56
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA COELHO MASCARENHAS - SEDE",
+"pontos": [
+[
+-5.5356,
+-40.7729,
+56
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Coelho Mascarenhas; zona rural",
+"pontos": [
+[
+-5.5356,
+-40.7729,
+56
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA COELHO MACARENHAS, sede",
+"pontos": [
+[
+-5.5356,
+-40.7729,
+56
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA COELHO MASCARENHAS km 6, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5356,
+-40.7729,
+56
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 65, SEDE (coelho mascarenhas)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ANTONIO ALEXANDRE DA COSTA, S/N, SEDE",
+"pontos": [
+[
+-5.5407,
+-40.7847,
+96
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ANTONIO ALEXANDRE DA COSTA - SEDE",
+"pontos": [
+[
+-5.5407,
+-40.7847,
+96
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Antonio Alexandre Da Costa; zona rural",
+"pontos": [
+[
+-5.5407,
+-40.7847,
+96
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ANTONIO ALEXADRE DA COSTA, sede",
+"pontos": [
+[
+-5.5407,
+-40.7847,
+96
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA ANTONIO ALEXANDRE DA COSTA km 10, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5407,
+-40.7847,
+96
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 87, SEDE (antonio alexandre da costa)",
+"pontos": [
+[
+-5.5407,
+-40.7847,
+96
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Estrada Flor Do Campo; zona rural",
+"pontos": [
+[
+-5.5902,
+-40.641,
+54
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA FLOR DO CAMPO km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5902,
+-40.641,
+54
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Rua 46, SANTA MARIA (flor do campo)",
+"pontos": [
+[
+-5.5621,
+-40.6666,
+2
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA MILAGRES A MATA LIMPA, S/N, MATA LIMPA",
+"pontos": [
+[
+-5.5752,
+-40.9012,
+17
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA MILAGRES A MATA LIMPA - MATA LIMPA",
+"pontos": [
+[
+-5.5752,
+-40.9012,
+17
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Estrada Milagres A Mata Limpa; zona rural",
+"pontos": [
+[
+-5.5752,
+-40.9012,
+17
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "ESTRADA MILAGRES AMATA LIMPA, mata limpa",
+"pontos": [
+[
+-5.5752,
+-40.9012,
+17
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "MATA LIMPA",
+"pontos": [
+[
+-5.5752,
+-40.9012,
+17
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "ESTRADA MILAGRES A MATA LIMPA km 12, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5752,
+-40.9012,
+17
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 7, MATA LIMPA (milagres a mata limpa)",
+"pontos": [
+[
+-5.5752,
+-40.9012,
+17
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO PEDRA PRETA, S/N, PEDRA PRETA",
+"pontos": [
+[
+-5.7345,
+-40.7824,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO PEDRA PRETA - PEDRA PRETA",
+"pontos": [
+[
+-5.7345,
+-40.7824,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Áglomerado Pedra Preta; zona rural",
+"pontos": [
+[
+-5.7345,
+-40.7824,
+10
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO PEDRAPRETA, pedra preta",
+"pontos": [
+[
+-5.7339,
+-40.781,
+16
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "PEDRA PRETA",
+"pontos": [
+[
+-5.7339,
+-40.781,
+16
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO PEDRA PRETA km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.7345,
+-40.7824,
+10
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 28, PEDRA PRETA (pedra preta)",
+"pontos": [
+[
+-5.7339,
+-40.781,
+16
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA SETE DE SETEMBRO, S/N, SEDE",
+"pontos": [
+[
+-5.5361,
+-40.7743,
+53
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA SETE DE SETEMBRO - SEDE",
+"pontos": [
+[
+-5.5361,
+-40.7743,
+53
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Sete De Setembro; zona rural",
+"pontos": [
+[
+-5.5361,
+-40.7743,
+53
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA SETE DE ETEMBRO, sede",
+"pontos": [
+[
+-5.5361,
+-40.7743,
+53
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA SETE DE SETEMBRO km 2, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5361,
+-40.7743,
+53
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 9, SEDE (sete de setembro)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ALVARO COELHO, S/N, SEDE",
+"pontos": [
+[
+-5.5384,
+-40.7768,
+163
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ALVARO COELHO - SEDE",
+"pontos": [
+[
+-5.5384,
+-40.7768,
+163
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Alvaro Coelho; zona rural",
+"pontos": [
+[
+-5.5384,
+-40.7768,
+163
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA ALVAROCOELHO, sede",
+"pontos": [
+[
+-5.5384,
+-40.7768,
+163
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA ALVARO COELHO km 18, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5384,
+-40.7768,
+163
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 89, SEDE (alvaro coelho)",
+"pontos": [
+[
+-5.5384,
+-40.7768,
+163
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AVENIDA FRANCISCO km 8, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 23, SEDE (francisco)",
+"pontos": [
+[
+-5.5375,
+-40.7738,
+152
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA BRAZ CANDIDO MOREIRA, S/N, LAGOA DO TIGRE SUL",
+"pontos": [
+[
+-5.5384,
+-40.7857,
+41
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "RUA BRAZ CANDIDO MOREIRA - LAGOA DO TIGRE SUL",
+"pontos": [
+[
+-5.5384,
+-40.7857,
+41
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Rua Braz Candido Moreira; zona rural",
+"pontos": [
+[
+-5.5384,
+-40.7857,
+41
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA BRAZ CANDIO MOREIRA, lagoa do tigre sul",
+"pontos": [
+[
+-5.5383,
+-40.7876,
+340
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "LAGOA DO TIGRE SUL",
+"pontos": [
+[
+-5.5383,
+-40.7876,
+340
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "RUA BRAZ CANDIDO MOREIRA km 4, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5384,
+-40.7857,
+41
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 32, LAGOA DO TIGRE SUL (braz candido moreira)",
+"pontos": [
+[
+-5.5384,
+-40.7857,
+41
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "RUA MOISES PINHEIRO SAMPAIO, S/N, SEDE",
+"pontos": [
+[
+-5.5401,
+-40.7839,
+28
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA MOISES PINHEIRO SAMPAIO - SEDE",
+"pontos": [
+[
+-5.5401,
+-40.7839,
+28
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua Moises Pinheiro Sampaio; zona rural",
+"pontos": [
+[
+-5.5401,
+-40.7839,
+28
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "RUA MOISES PINHIRO SAMPAIO, sede",
+"pontos": [
+[
+-5.5401,
+-40.7839,
+28
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2309409,
+"e": "RUA MOISES PINHEIRO SAMPAIO km 5, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5401,
+-40.7839,
+28
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 61, SEDE (moises pinheiro sampaio)",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MORRO, S/N, MORRO",
+"pontos": [
+[
+-5.5354,
+-40.7069,
+41
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MORRO - MORRO",
+"pontos": [
+[
+-5.5354,
+-40.7069,
+41
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Aglomerado Morro; zona rural",
+"pontos": [
+[
+-5.5354,
+-40.7069,
+41
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MORRO, morro",
+"pontos": [
+[
+-5.5354,
+-40.7069,
+41
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "MORRO",
+"pontos": [
+[
+-5.5337,
+-40.7038,
+62
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MORRO km 16, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.5354,
+-40.7069,
+41
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 54, MORRO (morro)",
+"pontos": [
+[
+-5.5337,
+-40.7038,
+62
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "POVOADO LAGOA DAS PEDRAS, S/N, SAO RAIMUNDO",
+"pontos": [
+[
+-5.6775,
+-40.7494,
+64
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Pov. LAGOA DAS PEDRAS - SAO RAIMUNDO",
+"pontos": [
+[
+-5.6775,
+-40.7494,
+65
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Povoado Lagoa Das Pedras; zona rural",
+"pontos": [
+[
+-5.6776,
+-40.7489,
+75
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "POVOADO LAGOA DA PEDRAS, sao raimundo",
+"pontos": [
+[
+-5.6775,
+-40.7494,
+64
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "POVOADO LAGOA DAS PEDRAS km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.6776,
+-40.7489,
+75
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "Rua 46, SAO RAIMUNDO (lagoa das pedras)",
+"pontos": [
+[
+-5.6775,
+-40.7494,
+65
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MONTE ALEGRE, S/N, SAO RAIMUNDO",
+"pontos": [
+[
+-5.6582,
+-40.7327,
+192
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MONTE ALEGRE - SAO RAIMUNDO",
+"pontos": [
+[
+-5.6582,
+-40.7327,
+192
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Aglomerado Monte Alegre; zona rural",
+"pontos": [
+[
+-5.6582,
+-40.7327,
+192
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MONTE LEGRE, sao raimundo",
+"pontos": [
+[
+-5.696,
+-40.7447,
+875
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO MONTE ALEGRE km 12, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.6582,
+-40.7327,
+192
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 35, SAO RAIMUNDO (monte alegre)",
+"pontos": [
+[
+-5.696,
+-40.7447,
+875
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO LAGOA DA AREIA, S/N, LAGOA DA AREIA",
+"pontos": [
+[
+-5.4843,
+-40.761,
+128
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO LAGOA DA AREIA - LAGOA DA AREIA",
+"pontos": [
+[
+-5.4843,
+-40.761,
+128
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2309409,
+"e": "Aglomerado Lagoa Da Areia; zona rural",
+"pontos": [
+[
+-5.4843,
+-40.761,
+129
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO LAGOA D AREIA, lagoa da areia",
+"pontos": [
+[
+-5.4843,
+-40.7613,
+151
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "LAGOA DA AREIA",
+"pontos": [
+[
+-5.4843,
+-40.7613,
+151
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "AGLOMERADO LAGOA DA AREIA km 12, 29380-000 Cidade - UF",
+"pontos": [
+[
+-5.4843,
+-40.761,
+129
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Rua 9, LAGOA DA AREIA (lagoa da areia)",
+"pontos": [
+[
+-5.4843,
+-40.7613,
+151
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2309409,
+"e": "",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "Zona Rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "S/N",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "Rua 12, 120",
+"pontos": [
+[
+-5.5279,
+-40.7781,
+64
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2309409,
+"e": "Novo Oriente",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "zzzz qqqq",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2309409,
+"e": "Córrego do Nada Que Existe, s/n",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "AV. JARBAS PASSARINHO, 38 EM FRENTE A DELEGACI. CAFEZAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.8132,
+-49.8044,
+171
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, SN CURUPUU. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7557,
+-49.7463,
+27
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, SN STA MARIA. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, SN FILADELFIA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, BELA PATRIA. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "VILA SAO MIGUEL, SN RIO CANATICU. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.6883,
+-49.7791,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO JATIBUCA, CANATICU. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.6425,
+-49.7476,
+1096
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MARUARU, 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.8,
+-49.818,
+27
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "VILA JERUSALEM, SN RIO CANATICU. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, PIMENTAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "AVENIDA DOM ORIONE, SN PRAINHA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.8101,
+-49.7934,
+139
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "TRAPICHINHO, RIO PARA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7874,
+-49.6906,
+4
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "FURO SAMANAJOS, 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7578,
+-49.8719,
+120
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "FURO SANTA MARIA, ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7642,
+-49.71,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO TIMBOTUBA, ALTO CANATICU. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.4458,
+-49.7548,
+36
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "TIMBOTUBA, ALTO RIO CANATICU. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.4458,
+-49.7548,
+36
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO GUAJARA, 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.4198,
+-50.289,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, PARIACA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "SITIO ANTONIM, ZONA RAURAL. 68815-000 Curralinho - PA.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "RIO PIRIA, ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.6416,
+-50.0148,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO ACU, RIO PARA. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7352,
+-49.9645,
+58
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO ARAMAQUIRI, SN ALTO CANATICU. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.512,
+-49.7892,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MUTUACA, 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MUTUACA, TRES BOCAS. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.6075,
+-50.2078,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MUCUTA, SN PIRIA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.5675,
+-50.0344,
+72
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "VILA PONTA ALEGRE, SN RIO CANATICU. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.692,
+-49.7395,
+39
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "VILA SAO JOSE DA POVOACCAO, RIO MUTUACA. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "TURE, ALTO RIO PIRIA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.469,
+-49.965,
+195
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO GUAJARA, MARACATI. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.4198,
+-50.289,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "AVENIDA FLORIANO PEIXOTO, S/N BEIRA- MAR. CAFEZAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.8132,
+-49.8044,
+171
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA PANTOJA, SN MARAMBAIA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.8125,
+-49.7955,
+480
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RUA MARAMBAIA, SN CAMPO DO MACONH. CAFEZAL. 68815-970 Curralinho - PA.",
+"pontos": [
+[
+-1.8125,
+-49.8049,
+32
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "VILA JERUSALEM, S/N RIO CANATICU. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "AVENIDA DOM ORIONE, S/N MARAMBAIA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.8125,
+-49.7955,
+480
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "FURO GRANDE, 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7199,
+-49.5949,
+11
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "ILHA DAS ARARAS, RIO PARA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.8005,
+-50.1155,
+90
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO ACARA, PIRIA. ZONARUAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.7188,
+-50.0124,
+41
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "AVENIDA JARBAS PASSARINHO, SN CENTRO. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.809,
+-49.7977,
+127
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "VILA RECREIO, SN RIO PIRIA. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.6416,
+-50.0148,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "FURO ITABOCA, ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "RIO PIRIAMIRI, RIO PIRIA. ZONA RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.6416,
+-50.0148,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO GUAJARA, SN ZONZ RURAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.4198,
+-50.289,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA VILA VITORIA, SN CAFEZAL. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.8132,
+-49.8044,
+171
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "VILA RECREIO DO PIRIA, RIO PIRIA. 68815-000 Curralinho - PA.",
+"pontos": [
+[
+-1.6416,
+-50.0148,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, S/N, PROXIMO A VILA SALMO 23",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU - PROXIMO A VILA SALMO 23",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rio Canaticu; zona rural",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANAICU, proximo a vila salmo 23",
+"pontos": [
+[
+-1.771,
+-49.7398,
+2
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "PROXIMO A VILA SALMO 23",
+"pontos": [
+[
+-1.771,
+-49.7398,
+2
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU km 3, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 16, PROXIMO A VILA SALMO 23 (canaticu)",
+"pontos": [
+[
+-1.6425,
+-49.7476,
+1096
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CARUACA, S/N, PIRIA",
+"pontos": [
+[
+-1.5993,
+-50.4104,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CARUACA - PIRIA",
+"pontos": [
+[
+-1.5993,
+-50.4104,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rio Caruaca; zona rural",
+"pontos": [
+[
+-1.5993,
+-50.4104,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CARACA, piria",
+"pontos": [
+[
+-1.5795,
+-50.0052,
+517
+],
+[
+-1.6287,
+-50.3019,
+111
+],
+[
+-1.8078,
+-49.8006,
+100
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "PIRIA",
+"pontos": [
+[
+-1.5795,
+-50.0052,
+517
+],
+[
+-1.6287,
+-50.3019,
+111
+],
+[
+-1.8078,
+-49.8006,
+100
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "RIO CARUACA km 16, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.5993,
+-50.4104,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 3, PIRIA (caruaca)",
+"pontos": [
+[
+-1.5795,
+-50.0052,
+517
+],
+[
+-1.6287,
+-50.3019,
+111
+],
+[
+-1.8078,
+-49.8006,
+100
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "RUA MIRACI GAMA, S/N, CENTRO",
+"pontos": [
+[
+-1.8094,
+-49.7992,
+110
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA MIRACI GAMA - CENTRO",
+"pontos": [
+[
+-1.8094,
+-49.7992,
+110
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua Miraci Gama; zona rural",
+"pontos": [
+[
+-1.8094,
+-49.7992,
+110
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA MIRAC GAMA, centro",
+"pontos": [
+[
+-1.8094,
+-49.7992,
+110
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "RUA MIRACI GAMA km 3, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8094,
+-49.7992,
+110
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 45, CENTRO (miraci gama)",
+"pontos": [
+[
+-1.8094,
+-49.7992,
+110
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA DA MATA, S/N, CURRALINHO",
+"pontos": [
+[
+-1.808,
+-49.8041,
+44
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA DA MATA - CURRALINHO",
+"pontos": [
+[
+-1.808,
+-49.8041,
+44
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua Da Mata; zona rural",
+"pontos": [
+[
+-1.808,
+-49.8041,
+44
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA DA ATA, curralinho",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "CURRALINHO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "RUA DA MATA km 1, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.808,
+-49.8041,
+44
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 59, CURRALINHO (da mata)",
+"pontos": [
+[
+-1.808,
+-49.8041,
+44
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RIO PACUJUTA, S/N, PACUJUTA DO MEIO",
+"pontos": [
+[
+-1.6852,
+-49.6079,
+12
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO PACUJUTA - PACUJUTA DO MEIO",
+"pontos": [
+[
+-1.6852,
+-49.6079,
+12
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rio Pacujuta; zona rural",
+"pontos": [
+[
+-1.6807,
+-49.591,
+2
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO PACUUTA, pacujuta do meio",
+"pontos": [
+[
+-1.6852,
+-49.6079,
+12
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "PACUJUTA DO MEIO",
+"pontos": [
+[
+-1.6852,
+-49.6079,
+12
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO PACUJUTA km 30, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.6807,
+-49.591,
+2
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 3, PACUJUTA DO MEIO (pacujuta)",
+"pontos": [
+[
+-1.6852,
+-49.6079,
+12
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO ARAMAQUIRI, S/N, LADO ESQUERDO",
+"pontos": [
+[
+-1.5105,
+-49.8098,
+48
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO ARAMAQUIRI - LADO ESQUERDO",
+"pontos": [
+[
+-1.5105,
+-49.8098,
+48
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rio Aramaquiri; zona rural",
+"pontos": [
+[
+-1.512,
+-49.7892,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO ARAMAUIRI, lado esquerdo",
+"pontos": [
+[
+-1.5105,
+-49.8098,
+48
+],
+[
+-1.5556,
+-49.7825,
+38
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "LADO ESQUERDO",
+"pontos": [
+[
+-1.5105,
+-49.8098,
+48
+],
+[
+-1.5556,
+-49.7825,
+38
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "RIO ARAMAQUIRI km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.512,
+-49.7892,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 70, LADO ESQUERDO (aramaquiri)",
+"pontos": [
+[
+-1.5105,
+-49.8098,
+48
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, S/N, CANATICU",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU - CANATICU",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rio Çanaticu; zona rural",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANAICU, canaticu",
+"pontos": [
+[
+-1.6425,
+-49.7476,
+1096
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "CANATICU",
+"pontos": [
+[
+-1.6425,
+-49.7476,
+1096
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU km 28, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 40, CANATICU (canaticu)",
+"pontos": [
+[
+-1.6425,
+-49.7476,
+1096
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "AVENIDA FLORIANO PEIXOTO, S/N, CURRALINHO",
+"pontos": [
+[
+-1.815,
+-49.8045,
+260
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "AVENIDA FLORIANO PEIXOTO - CURRALINHO",
+"pontos": [
+[
+-1.815,
+-49.8045,
+260
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Avenida Floriano Peixoto; zona rural",
+"pontos": [
+[
+-1.815,
+-49.8045,
+260
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "AVENIDA FLORIANOPEIXOTO, curralinho",
+"pontos": [
+[
+-1.815,
+-49.8045,
+256
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "AVENIDA FLORIANO PEIXOTO km 4, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.815,
+-49.8045,
+260
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 74, CURRALINHO (floriano peixoto)",
+"pontos": [
+[
+-1.815,
+-49.8045,
+260
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA ROSA, S/N, CENTRO",
+"pontos": [
+[
+-1.8118,
+-49.7986,
+233
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA ROSA - CENTRO",
+"pontos": [
+[
+-1.8118,
+-49.7986,
+233
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua Rosa; zona rural",
+"pontos": [
+[
+-1.8118,
+-49.7986,
+233
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA ROSA, centro",
+"pontos": [
+[
+-1.8118,
+-49.7986,
+233
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA ROSA km 15, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8118,
+-49.7986,
+233
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 23, CENTRO (rosa)",
+"pontos": [
+[
+-1.8118,
+-49.7986,
+233
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RIO GUAJARA, S/N, CURRALINHO",
+"pontos": [
+[
+-1.4198,
+-50.289,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO GUAJARA - CURRALINHO",
+"pontos": [
+[
+-1.4198,
+-50.289,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rio Guajara; zona rural",
+"pontos": [
+[
+-1.4198,
+-50.289,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO GUAARA, curralinho",
+"pontos": [
+[
+-1.6294,
+-50.27,
+228
+]
+],
+"nivel": "lugar (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "RIO GUAJARA km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.4198,
+-50.289,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 39, CURRALINHO (guajara)",
+"pontos": [
+[
+-1.6294,
+-50.27,
+228
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MUTUACA, S/N, RIO MUTUACA",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MUTUACA - RIO MUTUACA",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rio Mutuaca; zona rural",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MUTACA, rio mutuaca",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MUTUACA",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MUTUACA km 14, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 46, RIO MUTUACA (mutuaca)",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO ARAMAQUIRI km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.512,
+-49.7892,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 85, LADO ESQUERDO (aramaquiri)",
+"pontos": [
+[
+-1.5105,
+-49.8098,
+48
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO BOA ESPERANCA, S/N, BOA ESPERANCA",
+"pontos": [
+[
+-1.7111,
+-49.7551,
+38
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO BOA ESPERANCA - BOA ESPERANCA",
+"pontos": [
+[
+-1.7111,
+-49.7551,
+38
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rio Boa Esperanca; zona rural",
+"pontos": [
+[
+-1.7111,
+-49.7551,
+38
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO BOA ESERANCA, boa esperanca",
+"pontos": [
+[
+-1.7115,
+-49.756,
+113
+],
+[
+-1.7952,
+-49.7613,
+13
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "BOA ESPERANCA",
+"pontos": [
+[
+-1.7115,
+-49.756,
+113
+],
+[
+-1.7952,
+-49.7613,
+13
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "RIO BOA ESPERANCA km 18, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7111,
+-49.7551,
+38
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 50, BOA ESPERANCA (boa esperanca)",
+"pontos": [
+[
+-1.7115,
+-49.756,
+113
+],
+[
+-1.7952,
+-49.7613,
+13
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "RIO CARUACA, S/N, CARUACA",
+"pontos": [
+[
+-1.5993,
+-50.4104,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CARUACA - CARUACA",
+"pontos": [
+[
+-1.5993,
+-50.4104,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CARACA, caruaca",
+"pontos": [
+[
+-1.6907,
+-50.2983,
+61
+],
+[
+-1.5994,
+-50.41,
+45
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "CARUACA",
+"pontos": [
+[
+-1.6907,
+-50.2983,
+61
+],
+[
+-1.5994,
+-50.41,
+45
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "RIO CARUACA km 23, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.5993,
+-50.4104,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 58, CARUACA (caruaca)",
+"pontos": [
+[
+-1.6907,
+-50.2983,
+61
+],
+[
+-1.5994,
+-50.41,
+45
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU km 15, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA ALCIDES MOURA, S/N, CURRALINHO",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA ALCIDES MOURA - CURRALINHO",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Travessa Alcides Moura; zona rural",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA ALCIDE MOURA, curralinho",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA ALCIDES MOURA km 30, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 82, CURRALINHO (alcides moura)",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RIO BOA ESPERANCA km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7111,
+-49.7551,
+38
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 10, BOA ESPERANCA (boa esperanca)",
+"pontos": [
+[
+-1.7115,
+-49.756,
+113
+],
+[
+-1.7952,
+-49.7613,
+13
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA DA MATRIZ, S/N, CENTRO",
+"pontos": [
+[
+-1.8112,
+-49.7965,
+241
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA DA MATRIZ - CENTRO",
+"pontos": [
+[
+-1.8112,
+-49.7965,
+241
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Travessa Da Matriz; zona rural",
+"pontos": [
+[
+-1.8112,
+-49.7965,
+241
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA DA MTRIZ, centro",
+"pontos": [
+[
+-1.8112,
+-49.7965,
+241
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA DA MATRIZ km 15, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8112,
+-49.7965,
+241
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 75, CENTRO (da matriz)",
+"pontos": [
+[
+-1.8112,
+-49.7965,
+241
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA MIRACI GAMA, S/N, PERPETO SOCORRO",
+"pontos": [
+[
+-1.8093,
+-49.7956,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RUA MIRACI GAMA - PERPETO SOCORRO",
+"pontos": [
+[
+-1.8093,
+-49.7956,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RUA MIRAC GAMA, perpeto socorro",
+"pontos": [
+[
+-1.8093,
+-49.7956,
+14
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "PERPETO SOCORRO",
+"pontos": [
+[
+-1.8093,
+-49.7956,
+14
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RUA MIRACI GAMA km 19, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8094,
+-49.7992,
+110
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 22, PERPETO SOCORRO (miraci gama)",
+"pontos": [
+[
+-1.8093,
+-49.7956,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "ILHA ARARAS, S/N, CURRALINHO",
+"pontos": [
+[
+-1.8005,
+-50.1155,
+90
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "ILHA ARARAS - CURRALINHO",
+"pontos": [
+[
+-1.8005,
+-50.1155,
+90
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Ilha Araras; zona rural",
+"pontos": [
+[
+-1.8005,
+-50.1155,
+90
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "ILHA ARARAS, curralinho",
+"pontos": [
+[
+-1.8005,
+-50.1155,
+90
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "ILHA ARARAS km 3, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8005,
+-50.1155,
+90
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 88, CURRALINHO (araras)",
+"pontos": [
+[
+-1.8005,
+-50.1155,
+90
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "AVENIDA CAJUAL, S/N, VILA RECREIO DO PIRIA",
+"pontos": [
+[
+-1.6815,
+-50.0477,
+340
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "AVENIDA CAJUAL - VILA RECREIO DO PIRIA",
+"pontos": [
+[
+-1.6815,
+-50.0477,
+340
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Avenida Cajual; zona rural",
+"pontos": [
+[
+-1.6815,
+-50.0477,
+340
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "AVENIDA CAJUAL, vila recreio do piria",
+"pontos": [
+[
+-1.6815,
+-50.0477,
+340
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "VILA RECREIO DO PIRIA",
+"pontos": [
+[
+-1.678,
+-50.0474,
+450
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "AVENIDA CAJUAL km 8, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.6815,
+-50.0477,
+340
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 85, VILA RECREIO DO PIRIA (cajual)",
+"pontos": [
+[
+-1.6815,
+-50.0477,
+340
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RUA DA MARAMBAIA, S/N, CENTRO",
+"pontos": [
+[
+-1.8125,
+-49.7955,
+480
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RUA DA MARAMBAIA - CENTRO",
+"pontos": [
+[
+-1.8125,
+-49.7955,
+480
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Rua Da Marambaia; zona rural",
+"pontos": [
+[
+-1.8125,
+-49.7955,
+480
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RUA DA MARMBAIA, centro",
+"pontos": [
+[
+-1.813,
+-49.7987,
+345
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "RUA DA MARAMBAIA km 7, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8125,
+-49.7955,
+480
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 65, CENTRO (da marambaia)",
+"pontos": [
+[
+-1.8125,
+-49.7955,
+480
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE ACARA, S/N, CURRALINHO",
+"pontos": [
+[
+-1.7188,
+-50.0124,
+41
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE ACARA - CURRALINHO",
+"pontos": [
+[
+-1.7188,
+-50.0124,
+41
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Igarape Acara; zona rural",
+"pontos": [
+[
+-1.7188,
+-50.0124,
+41
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE ACARA, curralinho",
+"pontos": [
+[
+-1.7188,
+-50.0124,
+41
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE ACARA km 28, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7188,
+-50.0124,
+41
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 80, CURRALINHO (acara)",
+"pontos": [
+[
+-1.7188,
+-50.0124,
+41
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA CAFEZAL, S/N, CURRALINHO",
+"pontos": [
+[
+-1.8132,
+-49.8044,
+171
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA CAFEZAL - CURRALINHO",
+"pontos": [
+[
+-1.8132,
+-49.8044,
+171
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Travessa Cafezal; zona rural",
+"pontos": [
+[
+-1.8132,
+-49.8044,
+171
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA CAFZAL, curralinho",
+"pontos": [
+[
+-1.8134,
+-49.8006,
+55
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA CAFEZAL km 30, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8132,
+-49.8044,
+171
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 78, CURRALINHO (cafezal)",
+"pontos": [
+[
+-1.8132,
+-49.8044,
+171
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE CUERA, S/N, MENINO JESUS",
+"pontos": [
+[
+-1.5829,
+-49.9388,
+152
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE CUERA - MENINO JESUS",
+"pontos": [
+[
+-1.5829,
+-49.9388,
+152
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Igarape Cuera; zona rural",
+"pontos": [
+[
+-1.5522,
+-49.9641,
+15
+],
+[
+-1.5801,
+-49.9674,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "IGARAPE CUERA, menino jesus",
+"pontos": [
+[
+-1.5829,
+-49.9388,
+152
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "MENINO JESUS",
+"pontos": [
+[
+-1.5829,
+-49.9388,
+152
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE CUERA km 24, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.5522,
+-49.9641,
+15
+],
+[
+-1.5801,
+-49.9674,
+5
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 1502806,
+"e": "Rua 20, MENINO JESUS (cuera)",
+"pontos": [
+[
+-1.5829,
+-49.9388,
+152
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RUA RAIMUNDO, S/N, AEROPORTO",
+"pontos": [
+[
+-1.8042,
+-49.7959,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RUA RAIMUNDO - AEROPORTO",
+"pontos": [
+[
+-1.8042,
+-49.7959,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua Raimundo; zona rural",
+"pontos": [
+[
+-1.8042,
+-49.7959,
+14
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA RAIMNDO, aeroporto",
+"pontos": [
+[
+-1.803,
+-49.7981,
+136
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "AEROPORTO",
+"pontos": [
+[
+-1.803,
+-49.7981,
+136
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RUA RAIMUNDO km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8042,
+-49.7959,
+14
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 58, AEROPORTO (raimundo)",
+"pontos": [
+[
+-1.8042,
+-49.7959,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MARUARU, S/N, COMUNIDADE NOVA ESPERANCA",
+"pontos": [
+[
+-1.7965,
+-49.8187,
+32
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MARUARU - COMUNIDADE NOVA ESPERANCA",
+"pontos": [
+[
+-1.7965,
+-49.8187,
+32
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rio Maruaru; zona rural",
+"pontos": [
+[
+-1.8,
+-49.818,
+27
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MARARU, comunidade nova esperanca",
+"pontos": [
+[
+-1.7965,
+-49.8187,
+32
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "COMUNIDADE NOVA ESPERANCA",
+"pontos": [
+[
+-1.7965,
+-49.8187,
+32
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MARUARU km 4, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8,
+-49.818,
+27
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 83, COMUNIDADE NOVA ESPERANCA (maruaru)",
+"pontos": [
+[
+-1.7965,
+-49.8187,
+32
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "AVENIDA CAJUAL km 14, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.6815,
+-50.0477,
+340
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 34, VILA RECREIO DO PIRIA (cajual)",
+"pontos": [
+[
+-1.6815,
+-50.0477,
+340
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO MUTUACA km 18, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 6, RIO MUTUACA (mutuaca)",
+"pontos": [
+[
+-1.5147,
+-50.2086,
+161
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, S/N, RESERVA TERRA GRANDE PRACUUBA",
+"pontos": [
+[
+-1.3802,
+-49.7877,
+48
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU - RESERVA TERRA GRANDE PRACUUBA",
+"pontos": [
+[
+-1.3802,
+-49.7877,
+48
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANAICU, reserva terra grande pracuuba",
+"pontos": [
+[
+-1.3802,
+-49.7877,
+48
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RESERVA TERRA GRANDE PRACUUBA",
+"pontos": [
+[
+-1.3802,
+-49.7877,
+48
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 47, RESERVA TERRA GRANDE PRACUUBA (canaticu)",
+"pontos": [
+[
+-1.3802,
+-49.7877,
+48
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU km 22, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 64, CANATICU (canaticu)",
+"pontos": [
+[
+-1.6425,
+-49.7476,
+1096
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RUA SANDOVAL TEIXEIRA, S/N, CENTRO",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA SANDOVAL TEIXEIRA - CENTRO",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua Sandoval Teixeira; zona rural",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA SANDOVALTEIXEIRA, centro",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "RUA SANDOVAL TEIXEIRA km 26, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 92, CENTRO (sandoval teixeira)",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "IGARAPE JAMBU ACU, S/N, LD ESQ JAMBU ACU",
+"pontos": [
+[
+-1.7201,
+-49.6141,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE JAMBU ACU - LD ESQ JAMBU ACU",
+"pontos": [
+[
+-1.7201,
+-49.6141,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Igarape Jambu Acu; zona rural",
+"pontos": [
+[
+-1.719,
+-49.6142,
+27
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE JAMB ACU, ld esq jambu acu",
+"pontos": [
+[
+-1.7201,
+-49.6141,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "LD ESQ JAMBU ACU",
+"pontos": [
+[
+-1.7201,
+-49.6141,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE JAMBU ACU km 15, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.719,
+-49.6142,
+27
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 81, LD ESQ JAMBU ACU (jambu acu)",
+"pontos": [
+[
+-1.7201,
+-49.6141,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU km 18, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 10, RESERVA TERRA GRANDE PRACUUBA (canaticu)",
+"pontos": [
+[
+-1.3802,
+-49.7877,
+48
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RUA SANDOVAL TEIXEIRA, S/N, CURRALINHO",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA SANDOVAL TEIXEIRA - CURRALINHO",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA SANDOVALTEIXEIRA, curralinho",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "RUA SANDOVAL TEIXEIRA km 25, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 47, CURRALINHO (sandoval teixeira)",
+"pontos": [
+[
+-1.8078,
+-49.8,
+109
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "IGARAPE JAMBU ACU, S/N, IGARAPE TUCUNARE",
+"pontos": [
+[
+-1.7185,
+-49.6192,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE JAMBU ACU - IGARAPE TUCUNARE",
+"pontos": [
+[
+-1.7185,
+-49.6192,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE JAMB ACU, igarape tucunare",
+"pontos": [
+[
+-1.7185,
+-49.6192,
+4
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE TUCUNARE",
+"pontos": [
+[
+-1.7185,
+-49.6192,
+4
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "IGARAPE JAMBU ACU km 26, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.719,
+-49.6142,
+27
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 29, IGARAPE TUCUNARE (jambu acu)",
+"pontos": [
+[
+-1.7185,
+-49.6192,
+4
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU, S/N, DO OLEIRO AO PANEMA",
+"pontos": [
+[
+-1.7291,
+-49.7211,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU - DO OLEIRO AO PANEMA",
+"pontos": [
+[
+-1.7291,
+-49.7211,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANAICU, do oleiro ao panema",
+"pontos": [
+[
+-1.7291,
+-49.7211,
+10
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "DO OLEIRO AO PANEMA",
+"pontos": [
+[
+-1.7291,
+-49.7211,
+10
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "RIO CANATICU km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7786,
+-49.7279,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Rua 87, DO OLEIRO AO PANEMA (canaticu)",
+"pontos": [
+[
+-1.7291,
+-49.7211,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Travessa Álcides Moura; zona rural",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "TRAVESSA ALCIDES MOURA km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 85, CURRALINHO (alcides moura)",
+"pontos": [
+[
+-1.8103,
+-49.8032,
+219
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA ESMERALDA FONSECA, S/N, CENTRO",
+"pontos": [
+[
+-1.8138,
+-49.802,
+318
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA ESMERALDA FONSECA - CENTRO",
+"pontos": [
+[
+-1.8138,
+-49.802,
+318
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua Esmeralda Fonseca; zona rural",
+"pontos": [
+[
+-1.8138,
+-49.802,
+318
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "RUA ESMERALD FONSECA, centro",
+"pontos": [
+[
+-1.8138,
+-49.802,
+318
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 1502806,
+"e": "RUA ESMERALDA FONSECA km 8, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.8138,
+-49.802,
+318
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 23, CENTRO (esmeralda fonseca)",
+"pontos": [
+[
+-1.8138,
+-49.802,
+318
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "FURO GRANDE PACUJUTA DE CIMA, S/N, FURO GRANDE DE CIMA",
+"pontos": [
+[
+-1.7199,
+-49.5949,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "FURO GRANDE PACUJUTA DE CIMA - FURO GRANDE DE CIMA",
+"pontos": [
+[
+-1.7199,
+-49.5949,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 1502806,
+"e": "Furo Grande Pacujuta De Cima; zona rural",
+"pontos": [
+[
+-1.7187,
+-49.5904,
+13
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "FURO GRANDE PACUUTA DE CIMA, furo grande de cima",
+"pontos": [
+[
+-1.7199,
+-49.5949,
+11
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "FURO GRANDE DE CIMA",
+"pontos": [
+[
+-1.7199,
+-49.5949,
+11
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "FURO GRANDE PACUJUTA DE CIMA km 23, 29380-000 Cidade - UF",
+"pontos": [
+[
+-1.7187,
+-49.5904,
+13
+]
+],
+"nivel": "rua"
+},
+{
+"m": 1502806,
+"e": "Rua 75, FURO GRANDE DE CIMA (grande pacujuta de cima)",
+"pontos": [
+[
+-1.7199,
+-49.5949,
+11
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 1502806,
+"e": "",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "Zona Rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "S/N",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "Rua 12, 120",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "Curralinho",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "zzzz qqqq",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 1502806,
+"e": "Córrego do Nada Que Existe, s/n",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "SITIO CALDEIRAO, 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.8832,
+-42.3603,
+21
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO CAMPO GRANDE, 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.9772,
+-42.4105,
+150
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "POVOADO DE JUREMA, S/N SALA. ZONA RURAL. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.7167,
+-42.279,
+281
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGOA NOVA, 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.9038,
+-42.2751,
+63
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGRIMAS, 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+87
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "AV ANA AMELIA DE OLIVEIRA, 251 SALINAS. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.8809,
+-42.4474,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "POVOADO DE SACO DO FOGO, S/N PREDIO ESCOLAR. ZONA RURAL. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-13.0285,
+-42.3554,
+101
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "POVOADO DE PITUCY, S/N PREDIO. ZONA RURAL. 46540-000 Ibipitanga - BA.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "POVOADO DE CASTANHAO, S/N PREDIO. ZONA RURAL. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.9279,
+-42.3499,
+83
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO ARARAS, 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.7747,
+-42.3213,
+71
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO OFICIAL, S/N PREDIO. SALINAS. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.8809,
+-42.4474,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RUA JOSE HERMINIO DE ARAUJO, 190 PREDIO. CENTRO. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.8842,
+-42.4855,
+32
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "RUA DOS PREDIOS, 185 ESCOLA. CENTRO. 46540-000 Ibipitanga - BA.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA NOVA, 230 ESCOLA. CENTRO. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.9441,
+-42.2808,
+24
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RUA DOS PREDIOS, 181 ESCOLA. CENTRO. 46540-000 Ibipitanga - BA.",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGOA DE DENTRO, S/N ZONA RURAL. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.968,
+-42.2939,
+57
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "POVOADO DE ALVINOPOLIS, SN RURAL. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.8239,
+-42.3168,
+178
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RUA MANOEL VITORINO, 000 CENTRO. 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.8798,
+-42.4903,
+41
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA MARTINIANO R DA MATA, 46540-000 Ibipitanga - BA.",
+"pontos": [
+[
+-12.8792,
+-42.49,
+16
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "ESTRADA SITIO NOVO, S/N, SITIO NOVO",
+"pontos": [
+[
+-12.9049,
+-42.3791,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA Sit. NOVO - SITIO NOVO",
+"pontos": [
+[
+-12.9021,
+-42.3818,
+21
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Estrada Sitio Novo; zona rural",
+"pontos": [
+[
+-12.9049,
+-42.3791,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA SITIONOVO, sitio novo",
+"pontos": [
+[
+-12.8913,
+-42.384,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO NOVO",
+"pontos": [
+[
+-12.8913,
+-42.384,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA SITIO NOVO km 22, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9049,
+-42.3791,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 16, SITIO NOVO (sitio novo)",
+"pontos": [
+[
+-12.8913,
+-42.384,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA DO CAMPO GRANDE, S/N, SUTIL",
+"pontos": [
+[
+-12.9486,
+-42.4353,
+18
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA DO CAMPO GRANDE - SUTIL",
+"pontos": [
+[
+-12.9486,
+-42.4353,
+18
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Estrada Do Campo Grande; zona rural",
+"pontos": [
+[
+-12.9772,
+-42.4105,
+150
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA DO CAMP GRANDE, sutil",
+"pontos": [
+[
+-12.943,
+-42.4441,
+56
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SUTIL",
+"pontos": [
+[
+-12.943,
+-42.4441,
+56
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA DO CAMPO GRANDE km 30, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9772,
+-42.4105,
+150
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 46, SUTIL (do campo grande)",
+"pontos": [
+[
+-12.9486,
+-42.4353,
+18
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "RUA LIOBINO COIMBRA, S/N, CENTRO",
+"pontos": [
+[
+-12.8825,
+-42.4838,
+75
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA LIOBINO COIMBRA - CENTRO",
+"pontos": [
+[
+-12.8825,
+-42.4838,
+75
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua Liobino Coimbra; zona rural",
+"pontos": [
+[
+-12.8825,
+-42.4838,
+75
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA LIOBINOCOIMBRA, centro",
+"pontos": [
+[
+-12.8825,
+-42.4838,
+75
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA LIOBINO COIMBRA km 7, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8825,
+-42.4838,
+75
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 37, CENTRO (liobino coimbra)",
+"pontos": [
+[
+-12.8825,
+-42.4838,
+75
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA 5, S/N, CENTRO",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA 5 - CENTRO",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 5; zona rural",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA 5, centro",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA 5 km 16, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 40, CENTRO (5)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "POVOADO RODEADOR, S/N, RODEADOR",
+"pontos": [
+[
+-12.9661,
+-42.4161,
+9
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Pov. RODEADOR - RODEADOR",
+"pontos": [
+[
+-12.9649,
+-42.4178,
+35
+],
+[
+-12.8549,
+-42.2872,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Povoado Rodeador; zona rural",
+"pontos": [
+[
+-12.9661,
+-42.4161,
+9
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "POVOADO RODEDOR, rodeador",
+"pontos": [
+[
+-12.9649,
+-42.4178,
+35
+],
+[
+-12.8549,
+-42.2872,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "RODEADOR",
+"pontos": [
+[
+-12.9649,
+-42.4178,
+35
+],
+[
+-12.8549,
+-42.2872,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "POVOADO RODEADOR km 16, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9661,
+-42.4161,
+9
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 79, RODEADOR (rodeador)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "AVENIDA CLERISTON ANDRADE, S/N, CENTRO",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "AVENIDA CLERISTON ANDRADE - CENTRO",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Avenida Cleriston Andrade; zona rural",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "AVENIDA CLERISTO ANDRADE, centro",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "AVENIDA CLERISTON ANDRADE km 4, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 84, CENTRO (cleriston andrade)",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "ESTRADA PARA MANITO, S/N, ALVINOPOLIS",
+"pontos": [
+[
+-12.825,
+-42.3167,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA PARA MANITO - ALVINOPOLIS",
+"pontos": [
+[
+-12.825,
+-42.3167,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Estrada Para Manito; zona rural",
+"pontos": [
+[
+-12.825,
+-42.3167,
+6
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "ESTRADA PARA ANITO, alvinopolis",
+"pontos": [
+[
+-12.8239,
+-42.3168,
+178
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "ALVINOPOLIS",
+"pontos": [
+[
+-12.8239,
+-42.3168,
+178
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA PARA MANITO km 25, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.825,
+-42.3167,
+6
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 73, ALVINOPOLIS (para manito)",
+"pontos": [
+[
+-12.825,
+-42.3167,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO VARGEM QUEIMADA, S/N, VARGEM QUEIMADA",
+"pontos": [
+[
+-12.861,
+-42.4219,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. VARGEM QUEIMADA - VARGEM QUEIMADA",
+"pontos": [
+[
+-12.861,
+-42.4219,
+23
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Vargem Queimada; zona rural",
+"pontos": [
+[
+-12.861,
+-42.4219,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO VARGEM UEIMADA, vargem queimada",
+"pontos": [
+[
+-12.861,
+-42.4219,
+23
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "VARGEM QUEIMADA",
+"pontos": [
+[
+-12.861,
+-42.4219,
+23
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO VARGEM QUEIMADA km 15, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.861,
+-42.4219,
+11
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 71, VARGEM QUEIMADA (vargem queimada)",
+"pontos": [
+[
+-12.861,
+-42.4219,
+23
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RUA JOAQUIM ANTONIO PEREIRA, S/N, CENTRO",
+"pontos": [
+[
+-12.8773,
+-42.4839,
+35
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA JOAQUIM ANTONIO PEREIRA - CENTRO",
+"pontos": [
+[
+-12.8773,
+-42.4839,
+35
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua Joaquim Antonio Pereira; zona rural",
+"pontos": [
+[
+-12.8773,
+-42.4839,
+35
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA JOAQUIM ANTNIO PEREIRA, centro",
+"pontos": [
+[
+-12.8773,
+-42.4839,
+35
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "RUA JOAQUIM ANTONIO PEREIRA km 14, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8773,
+-42.4839,
+35
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 90, CENTRO (joaquim antonio pereira)",
+"pontos": [
+[
+-12.8773,
+-42.4839,
+35
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGOA GRANDE, S/N, LAGOA GRANDE",
+"pontos": [
+[
+-12.804,
+-42.3331,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. LAGOA GRANDE - LAGOA GRANDE",
+"pontos": [
+[
+-12.804,
+-42.3331,
+26
+],
+[
+-12.9395,
+-42.3843,
+4
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Sitio Lagoa Grande; zona rural",
+"pontos": [
+[
+-12.804,
+-42.3331,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGOA RANDE, lagoa grande",
+"pontos": [
+[
+-12.804,
+-42.3331,
+26
+],
+[
+-12.9395,
+-42.3843,
+4
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "LAGOA GRANDE",
+"pontos": [
+[
+-12.804,
+-42.3331,
+26
+],
+[
+-12.9395,
+-42.3843,
+4
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGOA GRANDE km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.804,
+-42.3331,
+13
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 83, LAGOA GRANDE (lagoa grande)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "3A RUA DO LOTEAMENTO JOSE DIAS, S/N, CENTRO",
+"pontos": [
+[
+-12.8776,
+-42.4863,
+22
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "3A RUA DO LOTEAMENTO JOSE DIAS - CENTRO",
+"pontos": [
+[
+-12.8776,
+-42.4863,
+22
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "3A Rua Do Loteamento Jose Dias; zona rural",
+"pontos": [
+[
+-12.8776,
+-42.4863,
+22
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "3A RUA DO LOTEAMENO JOSE DIAS, centro",
+"pontos": [
+[
+-12.8776,
+-42.4863,
+22
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "3A RUA DO LOTEAMENTO JOSE DIAS km 2, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8776,
+-42.4863,
+22
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 24, CENTRO (do loteamento jose dias)",
+"pontos": [
+[
+-12.8775,
+-42.4872,
+39
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "SITIO SACO DO FOGO, S/N, SACO DO FOGO",
+"pontos": [
+[
+-13.0308,
+-42.3616,
+84
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. SACO DO FOGO - SACO DO FOGO",
+"pontos": [
+[
+-13.0286,
+-42.3555,
+370
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Saco Do Fogo; zona rural",
+"pontos": [
+[
+-13.0308,
+-42.3616,
+84
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO SACO D FOGO, saco do fogo",
+"pontos": [
+[
+-13.0286,
+-42.3555,
+370
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SACO DO FOGO",
+"pontos": [
+[
+-13.0286,
+-42.3555,
+370
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO SACO DO FOGO km 20, 29380-000 Cidade - UF",
+"pontos": [
+[
+-13.0308,
+-42.3616,
+84
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 80, SACO DO FOGO (saco do fogo)",
+"pontos": [
+[
+-13.0286,
+-42.3555,
+370
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGOA QUEIMADA, S/N, LAGOA QUEIMADA",
+"pontos": [
+[
+-12.9565,
+-42.3205,
+78
+],
+[
+-12.7112,
+-42.4093,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Sit. LAGOA QUEIMADA - LAGOA QUEIMADA",
+"pontos": [
+[
+-12.9565,
+-42.3205,
+78
+],
+[
+-12.7112,
+-42.4093,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Sitio Lagoa Queimada; zona rural",
+"pontos": [
+[
+-12.9565,
+-42.3205,
+78
+],
+[
+-12.7112,
+-42.4093,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGOA QEIMADA, lagoa queimada",
+"pontos": [
+[
+-12.9565,
+-42.3205,
+78
+],
+[
+-12.7112,
+-42.4093,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "LAGOA QUEIMADA",
+"pontos": [
+[
+-12.9565,
+-42.3205,
+78
+],
+[
+-12.7112,
+-42.4093,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGOA QUEIMADA km 17, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9565,
+-42.3205,
+78
+],
+[
+-12.7112,
+-42.4093,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Rua 15, LAGOA QUEIMADA (lagoa queimada)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "VARZEA JOAO, S/N, VARZEA DO SAO JOAO",
+"pontos": [
+[
+-12.9883,
+-42.3185,
+18
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "VARZEA JOAO - VARZEA DO SAO JOAO",
+"pontos": [
+[
+-12.9883,
+-42.3185,
+18
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Varzea Joao; zona rural",
+"pontos": [
+[
+-12.9883,
+-42.3185,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "VARZEA JOAO, varzea do sao joao",
+"pontos": [
+[
+-12.9883,
+-42.3185,
+18
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "VARZEA DO SAO JOAO",
+"pontos": [
+[
+-12.9813,
+-42.3205,
+38
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "VARZEA JOAO km 29, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9883,
+-42.3185,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 25, VARZEA DO SAO JOAO (joao)",
+"pontos": [
+[
+-12.9813,
+-42.3205,
+38
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 53, S/N, CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 53 - CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua Sem Denominacao 53; zona rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMNACAO 53, centro",
+"pontos": [
+[
+-12.8791,
+-42.4836,
+1
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 53 km 8, 29380-000 Cidade - UF",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua 11, CENTRO (sem denominacao 53)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "ESTRADA QUE DA ACESSO AOS LOTES, S/N, CAMPO GRANDE",
+"pontos": [
+[
+-12.9773,
+-42.4083,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA QUE DA ACESSO AOS LOTES - CAMPO GRANDE",
+"pontos": [
+[
+-12.9773,
+-42.4083,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Estrada Que Da Ácesso Aos Lotes; zona rural",
+"pontos": [
+[
+-12.9721,
+-42.4118,
+30
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "ESTRADA QUE DA ACESO AOS LOTES, campo grande",
+"pontos": [
+[
+-12.9772,
+-42.4105,
+150
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "CAMPO GRANDE",
+"pontos": [
+[
+-12.9772,
+-42.4105,
+150
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA QUE DA ACESSO AOS LOTES km 16, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9721,
+-42.4118,
+30
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 89, CAMPO GRANDE (que da acesso aos lotes)",
+"pontos": [
+[
+-12.9773,
+-42.4083,
+14
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "POVOADO CASTANHAO, S/N, COMUNIDADE QUILOMBOLA CASTANHAO",
+"pontos": [
+[
+-12.9279,
+-42.3506,
+42
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Pov. CASTANHAO - COMUNIDADE QUILOMBOLA CASTANHAO",
+"pontos": [
+[
+-12.9279,
+-42.3506,
+42
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Povoado Castanhao; zona rural",
+"pontos": [
+[
+-12.9279,
+-42.3499,
+83
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "POVOADO CASTNHAO, comunidade quilombola castanhao",
+"pontos": [
+[
+-12.9279,
+-42.3506,
+42
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "COMUNIDADE QUILOMBOLA CASTANHAO",
+"pontos": [
+[
+-12.9279,
+-42.3506,
+42
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "POVOADO CASTANHAO km 10, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9279,
+-42.3499,
+83
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 52, COMUNIDADE QUILOMBOLA CASTANHAO (castanhao)",
+"pontos": [
+[
+-12.9279,
+-42.3506,
+42
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA DO CIPO, S/N, CIPO",
+"pontos": [
+[
+-12.9235,
+-42.4186,
+17
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA DO CIPO - CIPO",
+"pontos": [
+[
+-12.9235,
+-42.4186,
+17
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Estrada Do Cipo; zona rural",
+"pontos": [
+[
+-12.9235,
+-42.4186,
+17
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA DO IPO, cipo",
+"pontos": [
+[
+-12.9234,
+-42.4187,
+62
+],
+[
+-12.7504,
+-42.4427,
+33
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "CIPO",
+"pontos": [
+[
+-12.9234,
+-42.4187,
+62
+],
+[
+-12.7504,
+-42.4427,
+33
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "ESTRADA DO CIPO km 1, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9235,
+-42.4186,
+17
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 19, CIPO (do cipo)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "BECO SEM DENOMINACAO, S/N, CENTRO",
+"pontos": [
+[
+-12.8829,
+-42.4863,
+3
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "BECO SEM DENOMINACAO - CENTRO",
+"pontos": [
+[
+-12.8829,
+-42.4863,
+3
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Beco Sem Denominacao; zona rural",
+"pontos": [
+[
+-12.8829,
+-42.4863,
+3
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "BECO SEM DENMINACAO, centro",
+"pontos": [
+[
+-12.8829,
+-42.4863,
+3
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "BECO SEM DENOMINACAO km 21, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8829,
+-42.4863,
+3
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 19, CENTRO (sem denominacao)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Avenida Çleriston Andrade; zona rural",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "AVENIDA CLERISTON ANDRADE km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 83, CENTRO (cleriston andrade)",
+"pontos": [
+[
+-12.8803,
+-42.4871,
+134
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 180, S/N, CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 180 - CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua Sem Denominacao 180; zona rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMNACAO 180, centro",
+"pontos": [
+[
+-12.8791,
+-42.4836,
+1
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 180 km 7, 29380-000 Cidade - UF",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua 11, CENTRO (sem denominacao 180)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 10, S/N, CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 10 - CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua Sem Denominacao 10; zona rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMNACAO 10, centro",
+"pontos": [
+[
+-12.8791,
+-42.4836,
+1
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 10 km 24, 29380-000 Cidade - UF",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua 68, CENTRO (sem denominacao 10)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGRIMAS, S/N, LAGRIMAS",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+87
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. LAGRIMAS - LAGRIMAS",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+175
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Lagrimas; zona rural",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+87
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGRMAS, lagrimas",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+175
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "LAGRIMAS",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+175
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO LAGRIMAS km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+87
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 76, LAGRIMAS (lagrimas)",
+"pontos": [
+[
+-12.7848,
+-42.3392,
+175
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RUA DO PIRES, S/N, CENTRO",
+"pontos": [
+[
+-12.882,
+-42.484,
+61
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA DO PIRES - CENTRO",
+"pontos": [
+[
+-12.882,
+-42.484,
+61
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua Do Pires; zona rural",
+"pontos": [
+[
+-12.882,
+-42.484,
+61
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA DO PRES, centro",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA DO PIRES km 7, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.882,
+-42.484,
+61
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 91, CENTRO (do pires)",
+"pontos": [
+[
+-12.882,
+-42.484,
+61
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "SITIO REMANSO, S/N, REMANSO",
+"pontos": [
+[
+-12.9705,
+-42.3346,
+15
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. REMANSO - REMANSO",
+"pontos": [
+[
+-12.9705,
+-42.3346,
+30
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Remanso; zona rural",
+"pontos": [
+[
+-12.9705,
+-42.3346,
+15
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO REMNSO, remanso",
+"pontos": [
+[
+-12.9705,
+-42.3346,
+30
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "REMANSO",
+"pontos": [
+[
+-12.9705,
+-42.3346,
+30
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO REMANSO km 5, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9705,
+-42.3346,
+15
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 29, REMANSO (remanso)",
+"pontos": [
+[
+-12.9705,
+-42.3346,
+30
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 19, S/N, CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 19 - CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua Sem Denominacao 19; zona rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMNACAO 19, centro",
+"pontos": [
+[
+-12.8791,
+-42.4836,
+1
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 19 km 25, 29380-000 Cidade - UF",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua 17, CENTRO (sem denominacao 19)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RIO PARAMIRIM, S/N, FAVELA",
+"pontos": [
+[
+-12.8564,
+-42.4938,
+12
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "RIO PARAMIRIM - FAVELA",
+"pontos": [
+[
+-12.8564,
+-42.4938,
+12
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rio Paramirim; zona rural",
+"pontos": [
+[
+-12.8562,
+-42.4941,
+13
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RIO PARAIRIM, favela",
+"pontos": [
+[
+-12.8585,
+-42.4919,
+99
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "FAVELA",
+"pontos": [
+[
+-12.8585,
+-42.4919,
+99
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RIO PARAMIRIM km 29, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8562,
+-42.4941,
+13
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 30, FAVELA (paramirim)",
+"pontos": [
+[
+-12.8564,
+-42.4938,
+12
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO CALDEIRAO, S/N, CALDEIRAO",
+"pontos": [
+[
+-12.8832,
+-42.3603,
+21
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. CALDEIRAO - CALDEIRAO",
+"pontos": [
+[
+-12.8855,
+-42.3612,
+61
+],
+[
+-12.7902,
+-42.3957,
+9
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "Sitio Caldeirao; zona rural",
+"pontos": [
+[
+-12.8832,
+-42.3603,
+21
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO CALDIRAO, caldeirao",
+"pontos": [
+[
+-12.8855,
+-42.3612,
+61
+],
+[
+-12.7902,
+-42.3957,
+9
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "CALDEIRAO",
+"pontos": [
+[
+-12.8855,
+-42.3612,
+61
+],
+[
+-12.7902,
+-42.3957,
+9
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "SITIO CALDEIRAO km 27, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8832,
+-42.3603,
+21
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 47, CALDEIRAO (caldeirao)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "SITIO VARZEA DA PEDRA, S/N, VARGEM DA PEDRA",
+"pontos": [
+[
+-12.7126,
+-42.4624,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. VARZEA DA PEDRA - VARGEM DA PEDRA",
+"pontos": [
+[
+-12.7126,
+-42.4624,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Varzea Da Pedra; zona rural",
+"pontos": [
+[
+-12.7126,
+-42.4624,
+3
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO VARZEA A PEDRA, vargem da pedra",
+"pontos": [
+[
+-12.7117,
+-42.4617,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "VARGEM DA PEDRA",
+"pontos": [
+[
+-12.7117,
+-42.4617,
+5
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO VARZEA DA PEDRA km 7, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.7126,
+-42.4624,
+3
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 99, VARGEM DA PEDRA (varzea da pedra)",
+"pontos": [
+[
+-12.7126,
+-42.4624,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "RIO PARAMIRIM 2, S/N, QUEM QUEM",
+"pontos": [
+[
+-12.8742,
+-42.4805,
+29
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RIO PARAMIRIM 2 - QUEM QUEM",
+"pontos": [
+[
+-12.8742,
+-42.4805,
+29
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Rio Paramirim 2; zona rural",
+"pontos": [
+[
+-12.8562,
+-42.4941,
+13
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RIO PARAMRIM 2, quem quem",
+"pontos": [
+[
+-12.8742,
+-42.4805,
+29
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "QUEM QUEM",
+"pontos": [
+[
+-12.8742,
+-42.4805,
+29
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RIO PARAMIRIM 2 km 9, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8562,
+-42.4941,
+13
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 55, QUEM QUEM (paramirim 2)",
+"pontos": [
+[
+-12.8742,
+-42.4805,
+29
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO ROCA VELHA, S/N, JUNCO",
+"pontos": [
+[
+-12.9108,
+-42.4626,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. ROCA VELHA - JUNCO",
+"pontos": [
+[
+-12.9108,
+-42.4626,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Roca Velha; zona rural",
+"pontos": [
+[
+-12.9175,
+-42.4503,
+47
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO ROCA ELHA, junco",
+"pontos": [
+[
+-12.9079,
+-42.4674,
+15
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "JUNCO",
+"pontos": [
+[
+-12.9079,
+-42.4674,
+15
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO ROCA VELHA km 3, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.9175,
+-42.4503,
+47
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 47, JUNCO (roca velha)",
+"pontos": [
+[
+-12.9108,
+-42.4626,
+1
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ENTRADA BAIXIOS, S/N, BAIXIOS",
+"pontos": [
+[
+-12.8289,
+-42.4222,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ENTRADA BAIXIOS - BAIXIOS",
+"pontos": [
+[
+-12.8289,
+-42.4222,
+3
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Entrada Baixios; zona rural",
+"pontos": [
+[
+-12.8292,
+-42.4222,
+4
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "ENTRADA BAIIOS, baixios",
+"pontos": [
+[
+-12.8295,
+-42.4225,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "BAIXIOS",
+"pontos": [
+[
+-12.8295,
+-42.4225,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "ENTRADA BAIXIOS km 3, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8292,
+-42.4222,
+4
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 51, BAIXIOS (baixios)",
+"pontos": [
+[
+-12.8295,
+-42.4225,
+8
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RUA CECILIO SILVA, S/N, CENTRO",
+"pontos": [
+[
+-12.8816,
+-42.4894,
+89
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA CECILIO SILVA - CENTRO",
+"pontos": [
+[
+-12.8816,
+-42.4894,
+89
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua Cecilio Silva; zona rural",
+"pontos": [
+[
+-12.8816,
+-42.4894,
+89
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA CECILI SILVA, centro",
+"pontos": [
+[
+-12.8816,
+-42.4894,
+89
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "RUA CECILIO SILVA km 29, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8816,
+-42.4894,
+89
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 97, CENTRO (cecilio silva)",
+"pontos": [
+[
+-12.8816,
+-42.4894,
+89
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "RUA CECILIO SILVA km 12, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8816,
+-42.4894,
+89
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Rua 76, CENTRO (cecilio silva)",
+"pontos": [
+[
+-12.8816,
+-42.4894,
+89
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "SITIO CASINHA VELHA, S/N, CASINHA VELHA",
+"pontos": [
+[
+-12.7464,
+-42.3235,
+60
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. CASINHA VELHA - CASINHA VELHA",
+"pontos": [
+[
+-12.7464,
+-42.3235,
+120
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Casinha Velha; zona rural",
+"pontos": [
+[
+-12.7464,
+-42.3235,
+60
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO CASINH VELHA, casinha velha",
+"pontos": [
+[
+-12.7464,
+-42.3235,
+120
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "CASINHA VELHA",
+"pontos": [
+[
+-12.7464,
+-42.3235,
+120
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO CASINHA VELHA km 23, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.7464,
+-42.3235,
+60
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 47, CASINHA VELHA (casinha velha)",
+"pontos": [
+[
+-12.7464,
+-42.3235,
+120
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 15, S/N, CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 15 - CENTRO",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua Sem Denominacao 15; zona rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMNACAO 15, centro",
+"pontos": [
+[
+-12.8791,
+-42.4836,
+1
+]
+],
+"nivel": "rua (nome parecido)"
+},
+{
+"m": 2912509,
+"e": "RUA SEM DENOMINACAO 15 km 16, 29380-000 Cidade - UF",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua 6, CENTRO (sem denominacao 15)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "SITIO BASTIAO, S/N, RODEADOR",
+"pontos": [
+[
+-12.8611,
+-42.2978,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. BASTIAO - RODEADOR",
+"pontos": [
+[
+-12.8611,
+-42.2978,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Bastiao; zona rural",
+"pontos": [
+[
+-12.8665,
+-42.293,
+19
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO BASIAO, rodeador",
+"pontos": [
+[
+-12.9649,
+-42.4178,
+35
+],
+[
+-12.8549,
+-42.2872,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "SITIO BASTIAO km 19, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8665,
+-42.293,
+19
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 45, RODEADOR (bastiao)",
+"pontos": [
+[
+-12.8611,
+-42.2978,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO CARAMBOLA, S/N, CARAMBOLA",
+"pontos": [
+[
+-13.0133,
+-42.282,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. CARAMBOLA - CARAMBOLA",
+"pontos": [
+[
+-13.0133,
+-42.282,
+20
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Carambola; zona rural",
+"pontos": [
+[
+-13.0133,
+-42.282,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO CARABOLA, carambola",
+"pontos": [
+[
+-13.0133,
+-42.282,
+20
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "CARAMBOLA",
+"pontos": [
+[
+-13.0133,
+-42.282,
+20
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO CARAMBOLA km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-13.0133,
+-42.282,
+10
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 68, CARAMBOLA (carambola)",
+"pontos": [
+[
+-13.0133,
+-42.282,
+20
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA RODEADOR, S/N, RODEADOR",
+"pontos": [
+[
+-12.8542,
+-42.2858,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA RODEADOR - RODEADOR",
+"pontos": [
+[
+-12.8542,
+-42.2858,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Estrada Rodeador; zona rural",
+"pontos": [
+[
+-12.8542,
+-42.2858,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "ESTRADA RODEDOR, rodeador",
+"pontos": [
+[
+-12.9649,
+-42.4178,
+35
+],
+[
+-12.8549,
+-42.2872,
+26
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 2912509,
+"e": "ESTRADA RODEADOR km 16, 29380-000 Cidade - UF",
+"pontos": [
+[
+-12.8542,
+-42.2858,
+5
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 72, RODEADOR (rodeador)",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "SITIO TANQUE DO BALDUINO, S/N, TANQUE DO BALDUINO",
+"pontos": [
+[
+-13.0039,
+-42.3201,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Sit. TANQUE DO BALDUINO - TANQUE DO BALDUINO",
+"pontos": [
+[
+-13.0039,
+-42.3201,
+12
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "Sitio Tanque Do Balduino; zona rural",
+"pontos": [
+[
+-13.0039,
+-42.3201,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO TANQUE DOBALDUINO, tanque do balduino",
+"pontos": [
+[
+-13.0039,
+-42.3201,
+12
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "TANQUE DO BALDUINO",
+"pontos": [
+[
+-13.0039,
+-42.3201,
+12
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "SITIO TANQUE DO BALDUINO km 11, 29380-000 Cidade - UF",
+"pontos": [
+[
+-13.0039,
+-42.3201,
+6
+]
+],
+"nivel": "rua + lugar"
+},
+{
+"m": 2912509,
+"e": "Rua 63, TANQUE DO BALDUINO (tanque do balduino)",
+"pontos": [
+[
+-13.0039,
+-42.3201,
+12
+]
+],
+"nivel": "lugar"
+},
+{
+"m": 2912509,
+"e": "",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Zona Rural",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "S/N",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Rua 12, 120",
+"pontos": [
+[
+-12.8791,
+-42.4894,
+18
+]
+],
+"nivel": "rua"
+},
+{
+"m": 2912509,
+"e": "Ibipitanga",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "zzzz qqqq",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 2912509,
+"e": "Córrego do Nada Que Existe, s/n",
+"pontos": [],
+"nivel": "não achado"
+},
+{
+"m": 9999999,
+"e": "Córrego Fundo, Boa Vista",
+"pontos": [
+[
+-10.2996,
+-40.0,
+8
+]
+],
+"nivel": "desambiguado"
+},
+{
+"m": 9999999,
+"e": "Boa Vista - Cor. Fundo",
+"pontos": [
+[
+-10.3097,
+-40.01,
+8
+]
+],
+"nivel": "desambiguado"
+},
+{
+"m": 9999999,
+"e": "Córrego Fundo",
+"pontos": [
+[
+-9.9996,
+-40.0,
+8
+],
+[
+-10.2996,
+-40.0,
+8
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 9999999,
+"e": "Boa Vista",
+"pontos": [
+[
+-10.3097,
+-40.01,
+8
+],
+[
+-10.5996,
+-40.2,
+8
+]
+],
+"nivel": "ambíguo"
+},
+{
+"m": 9999999,
+"e": "Rua Principal, Boa Vista",
+"pontos": [
+[
+-10.3097,
+-40.01,
+8
+]
+],
+"nivel": "desambiguado"
+}
+]
+}
