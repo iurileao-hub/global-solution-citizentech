@@ -665,3 +665,83 @@ main { display: block; max-width: 72rem; margin: 0 auto; padding: 0 var(--gutter
   .sim-destinos.com-mapa { grid-template-columns: 1fr 1fr; align-items: start; }
   .sim-mapa { break-inside: avoid; }
 }
+
+/* ---------- MODO SECRETARIA (telas/secretaria.ts): ferramenta de trabalho, quieta; o mapa é apoio da lista ---------- */
+.secretaria { max-width: 72rem; }
+.sec-cabeca h1 { max-width: 40rem; }
+.sec-sobretitulo { font-size: var(--t-1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mata-forte); font-weight: 700; margin: 1rem 0 0; }
+.sec-lead { max-width: 40rem; font-size: var(--t1); line-height: 1.45; }
+.sec-privado { max-width: 40rem; border-left: 4px solid var(--rio); background: var(--rio-claro); padding: 0.7rem 1rem; margin: 1rem 0 1.4rem; }
+.sec-privado p { margin: 0.3rem 0; }
+.sec-passo { border-top: 1px solid var(--fio); padding: 0.6rem 0 1.2rem; }
+.sec-passo h2 { display: flex; align-items: center; gap: 0.6rem; }
+.sec-num { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--mata-forte);
+  color: var(--papel); font-family: var(--sans); font-size: var(--t0); font-weight: 700; flex: none; }
+.sec-espera { color: var(--tinta-2); }
+.sec-espera .sec-num { background: var(--fio); color: var(--tinta); }
+.sec-espera .sec-mapa { display: none; }
+.sec-status { color: var(--tinta-2); }
+.sec-campo { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--tinta-2); border-radius: 2px 0 0 2px; min-width: 0; flex: 1; background: var(--papel); color: var(--tinta); }
+.sec-escolhas { padding-left: 1.2rem; max-width: 44rem; }
+.sec-escolhas li { margin: 0.4rem 0; }
+.sec-zona { display: flex; flex-direction: column; gap: 0.25rem; max-width: 40rem; padding: 1.1rem 1.2rem; border: 2px dashed var(--mata);
+  border-radius: 4px; background: var(--papel-2); cursor: pointer; }
+.sec-zona b { color: var(--mata-forte); font-size: var(--t1); }
+.sec-zona span { color: var(--tinta-2); }
+.sec-zona:hover, .sec-zona.sobre { background: var(--varzea); }
+input.sr:focus-visible + .sec-zona { outline: 3px solid var(--rio); outline-offset: 2px; }
+.sec-erro { color: var(--alerta); font-weight: 700; max-width: 40rem; }
+.sec-erro:empty { display: none; }
+.sec-arquivo { margin-top: 1rem; }
+.sec-colunas td:nth-child(3) { color: var(--tinta-2); max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sec-ignoradas { color: var(--tinta-2); font-size: 0.92rem; max-width: 44rem; }
+.sec-escolas-plan { border: 1px solid var(--fio); max-width: 44rem; padding: 0.4rem 1rem 0.6rem; }
+.sec-escolas-plan legend { font-weight: 700; padding: 0 0.3rem; }
+.sec-escolas-plan p { margin: 0.3rem 0; }
+.sec-contas { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 1rem; }
+.sec-contas li { background: var(--papel-2); border-top: 3px solid var(--rio); padding: 0.35rem 0.7rem; }
+.sec-contas li.sec-falta { border-top-color: var(--ocre); }
+.sec-contas b { font-family: var(--serifa); font-size: var(--t1); margin-right: 0.2rem; }
+.sec-casas-area { display: grid; gap: 1rem; }
+@media screen and (min-width: 60rem) { .sec-casas-area { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.sec-mapa { position: relative; border: 1px solid var(--fio); background: var(--papel); }
+.sec-mapa-tela { display: block; width: 100%; height: 26rem; touch-action: none; cursor: grab; }
+@media (max-width: 40rem) { .sec-mapa-tela { height: 20rem; } }
+.sec-mapa.marcando .sec-mapa-tela { cursor: crosshair; }
+.sec-mapa-tela:focus-visible { outline: 3px solid var(--rio); outline-offset: -3px; }
+.sec-mapa-zoom { position: absolute; top: 0.5rem; right: 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.sec-mapa-botao { font: inherit; font-size: 1.2rem; width: 2.4rem; height: 2.4rem; border: 1px solid var(--tinta-2); background: var(--papel); color: var(--tinta); cursor: pointer; }
+.sec-mapa-mira { display: none; position: absolute; left: 50%; top: 13rem; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none;
+  border: 2px solid var(--alerta); border-radius: 50%; }
+@media (max-width: 40rem) { .sec-mapa-mira { top: 10rem; } }
+.sec-mapa.marcando .sec-mapa-mira { display: block; }
+.sec-mapa-aviso { margin: 0; padding: 0.5rem 0.7rem; background: var(--ocre-claro); border-top: 1px solid var(--ocre); }
+.sec-mapa-aviso:empty { display: none; }
+.sec-mapa-credito { margin: 0; padding: 0.15rem 0.5rem; font-size: 0.75rem; color: var(--tinta-2); text-align: right; }
+.sec-abas { display: flex; gap: 0.3rem; margin-bottom: 0.5rem; }
+.sec-aba { font: inherit; padding: 0.4rem 0.8rem; border: 1px solid var(--fio); background: var(--papel); color: var(--tinta); cursor: pointer; min-height: 2.5rem; }
+.sec-aba[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.sec-casas { list-style: none; padding: 0; margin: 0; max-height: 34rem; overflow-y: auto; border-top: 1px solid var(--fio); }
+.sec-casa { padding: 0.5rem 0.2rem 0.6rem; border-bottom: 1px solid var(--fio); }
+.sec-casa.selecionada { background: var(--ocre-claro); box-shadow: inset 4px 0 0 var(--alerta); padding-left: 0.6rem; }
+.sec-casa p { margin: 0.15rem 0; }
+.sec-casa-end { color: var(--tinta-2); }
+.sec-nota { color: var(--alerta); font-size: 0.92rem; }
+.sec-casa-acoes { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem !important; }
+.botao.sec-mini { padding: 0.25rem 0.6rem; min-height: 2.3rem; font-size: 0.92rem; }
+.sec-destinos { list-style: none; padding: 0; max-width: 48rem; }
+.sec-destinos li { margin: 0.45rem 0; }
+.sec-destinos input { margin-right: 0.4rem; }
+.sec-rec-num { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--mata-forte); color: var(--papel); font-size: 0.8rem; font-weight: 700; }
+.sec-rec-info { color: var(--tinta-2); }
+.sec-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.sec-papel { max-width: 46rem; border: 1px solid var(--fio); background: var(--papel); padding: 0.4rem 1.2rem 0.8rem; margin: 1rem 0; }
+.sec-papel h3 { font-family: var(--serifa); font-size: var(--t2); margin: 0.6rem 0 0.2rem; }
+.sec-papel-sub { color: var(--tinta-2); margin-top: 0; }
+.sec-papel-metodo { font-size: 0.88rem; color: var(--tinta-2); }
+.sec-criancas summary { cursor: pointer; font-weight: 700; padding: 0.4rem 0; }
+.sec-criancas .quadro td.sec-sem { color: var(--tinta-2); }
+@media print {
+  .secretaria > *:not(#sec-passo-5), #sec-passo-5 > *:not(.sec-resultado), .sec-resultado > *:not(.sec-papel) { display: none !important; }
+  .sec-papel { border: 0; padding: 0; margin: 0; max-width: none; }
+}

@@ -7,6 +7,8 @@ import { defineConfig } from "vitest/config";
 // que o navegador baixa sob demanda. No desenvolvimento, este plugin serve a pasta em /dados; no build, o
 // scripts/montar_site.mjs junta o app compilado e os dados em site/.
 const DADOS = join(import.meta.dirname, "..", "site", "dados");
+// a malha em blocos e as coordenadas das escolas (modo Secretaria), de scripts/exportar_blocos.py e exportar_escolas_web.py
+const MALHA = join(import.meta.dirname, "..", "dados", "processados", "blocos_web");
 
 function dadosLocais(): Plugin {
   return {
@@ -16,6 +18,16 @@ function dadosLocais(): Plugin {
         const caminho = normalize(join(DADOS, decodeURIComponent((req.url ?? "/").split("?")[0])));
         if (!caminho.startsWith(DADOS) || !existsSync(caminho) || !statSync(caminho).isFile()) return next();
         res.setHeader("Content-Type", "application/json; charset=utf-8");
+        createReadStream(caminho).pipe(res);
+      });
+      // como no GitHub Pages: .epb.gz vai como arquivo gzip, sem Content-Encoding (quem descomprime é a página)
+      server.middlewares.use("/malha", (req, res) => {
+        const caminho = normalize(join(MALHA, decodeURIComponent((req.url ?? "/").split("?")[0])));
+        if (!caminho.startsWith(MALHA) || !existsSync(caminho) || !statSync(caminho).isFile()) {
+          res.statusCode = 404;
+          return res.end();
+        }
+        res.setHeader("Content-Type", caminho.endsWith(".gz") ? "application/gzip" : "application/json; charset=utf-8");
         createReadStream(caminho).pipe(res);
       });
     },

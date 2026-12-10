@@ -98,6 +98,9 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
     h("p", null, "Esta página não pede, não guarda e não envia nenhum dado pessoal. Não há cadastro, cookie de rastreamento ou " +
       "contador de visitas. O que você digita fica no seu aparelho: a busca acontece no próprio navegador. Depois da primeira " +
       "visita, a página e as fichas já abertas funcionam sem sinal."),
+    h("p", null, "No modo Secretaria, a planilha dos alunos é lida no próprio navegador e não é enviada a lugar nenhum. A página " +
+      "fica só com o endereço e a escola de cada criança e ignora nome, CPF e as outras colunas. O mapa é desenhado com as " +
+      "estradas baixadas junto com a página, sem servidor de mapa. Nada fica guardado: ao fechar a página, a lista some."),
 
     h("h2", null, "Quem fez"),
     h("p", null, "Projeto acadêmico do Grupo 9 de Ciência da Computação da FIAP, na Global Solution 2026 (tema CitizenTech): " +

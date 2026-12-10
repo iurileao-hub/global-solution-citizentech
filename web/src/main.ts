@@ -12,6 +12,7 @@
  *   #/simular                  o simulador "e se estas escolas fecharem?": escolher o município
  *   #/simular/<lugar>?f=&i=    o plano de um município (escolas que fecham e indicações da prefeitura, no link)
  *   #/simular?f=<código>       vindo da ficha: abre o plano do município da escola, com ela marcada
+ *   #/secretaria[/<código>]    modo Secretaria: a distância de cada criança, com a lista de alunos da Secretaria
  *   #/sobre                    como funciona, limites, privacidade e fontes
  *   #/sobre/palavras           o glossário (LDB, INEP, PL, piso...), aberto direto nele
  */
@@ -89,6 +90,11 @@ async function rota(antes?: string): Promise<void> {
       case "simular": {
         const { telaSimulador } = await import("./telas/simulador");
         await telaSimulador(main, g, partes[1] ?? null, params);
+        break;
+      }
+      case "secretaria": {
+        const { telaSecretaria } = await import("./telas/secretaria");
+        await telaSecretaria(main, g, partes[1] ? Number(partes[1]) : null);
         break;
       }
       case "sobre": {

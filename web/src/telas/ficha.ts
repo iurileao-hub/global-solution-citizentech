@@ -173,7 +173,10 @@ function receptoras(e: Escola, p: Receptora | null): HTMLElement | null {
       "conforme onde mora: quem mora entre as duas escolas anda menos, quem mora do outro lado anda mais. " + margem(e)),
     h("p", { class: "legenda" }, "Vagas em cada escola: a calcular (o número de vagas não é publicado)."),
     h("p", { class: "sim-chamada nao-imprime" }, h("a", { href: `#/simular?f=${e.c}` }, "E se outras escolas do município também fecharem?"),
-      " Fechamento costuma vir em plano, e a escola indicada aqui pode fechar também: simule o plano."));
+      " Fechamento costuma vir em plano, e a escola indicada aqui pode fechar também: simule o plano."),
+    h("p", { class: "sim-chamada nao-imprime" }, h("a", { href: `#/secretaria/${e.c}` }, "É da Secretaria e tem a lista dos alunos?"),
+      " Com o endereço de cada criança, a página mede a estrada de cada casa até esta escola e até a que receberia. " +
+      "A lista não sai do seu computador."));
 }
 
 function quemEstuda(e: Escola): HTMLElement {
