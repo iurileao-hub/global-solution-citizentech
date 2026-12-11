@@ -67,7 +67,7 @@ def chegam(e: dict, r: dict) -> tuple[int, list[str]]:
 
 def quadro(e: dict, receptoras: list[dict], cap: dict[str, list]) -> list[dict]:
     """A própria escola e cada receptora: os números de hoje (ou None, sem dado) e quanto ela mudaria.
-    `cap`: código (texto) -> [matrículas, turmas, salas, docentes]."""
+    `cap`: código (texto) -> [matrículas, turmas, salas, docentes, específico]; o específico não entra no texto."""
     linhas = [{"c": e["c"], "n": e["n"], "cap": cap.get(str(e["c"])), "chegam": 0, "etapas": []}]
     for r in receptoras:
         n, etapas = chegam(e, r)
@@ -76,7 +76,7 @@ def quadro(e: dict, receptoras: list[dict], cap: dict[str, list]) -> list[dict]:
 
 
 def hoje(c: list) -> str:
-    m, t, s, d = c
+    m, t, s, d = c[:4]
     return (f"{mil(m)} {'aluno' if m == 1 else 'alunos'} em {t} {'turma' if t == 1 else 'turmas'} (média de "
             f"{media(m, t)} por turma), {s} {'sala' if s == 1 else 'salas'} de aula em uso, {d} "
             f"{'docente' if d == 1 else 'docentes'}")

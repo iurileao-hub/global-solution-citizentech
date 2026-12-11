@@ -1,3 +1,7 @@
+/* a folha impressa: margem declarada, para o navegador não pôr a dele (~1 cm) e o teste de impressão medir a mesma
+   folha que sai da impressora; 7 mm cabe na área imprimível de impressora comum (3 a 5 mm) */
+@page { size: A4; margin: 7mm; }
+
 /* Escola em Pauta, camada 1: "atlas escolar".
    Ousadia num lugar só: a PRANCHA (o mapa com moldura de atlas). O resto é quieto. */
 
@@ -490,6 +494,8 @@ svg[data-fundo="relevo"] .p-norte, svg[data-fundo="satelite"] .p-norte { stroke:
 .verso-tela > summary h2 { display: inline; margin: 0; }
 .verso-tela > summary .legenda { display: block; margin-top: 0.2rem; }
 .verso-lista li { margin: 0.35rem 0; font-weight: 700; }
+.verso-grupo { font-family: var(--serifa); font-size: 1.02rem; margin: 1rem 0 0.1rem; }
+.verso-material { margin: 0.1rem 0 0.3rem; }
 /* ---------- simulador "e se estas escolas fecharem?" ---------- */
 .simulador { max-width: 64rem; }
 .simulador h1 { margin-bottom: 0.2rem; }
@@ -637,22 +643,21 @@ svg[data-fundo="relevo"] .p-norte, svg[data-fundo="satelite"] .p-norte { stroke:
   .s-quem { grid-column: 1; grid-row: 3; }
   .s-serie { grid-column: 2; grid-row: 3; }
   .verso { grid-column: 1 / -1; grid-row: 4; break-before: page; }
-  /* o verso (página 2) fica como era: a comunidade escreve e a lista da lei vem embaixo; o percurso abre a página 3 */
-  /* a página 3: o tamanho das escolas que receberiam e o percurso; a que vier primeiro abre a página */
-  .s-capacidade { grid-column: 1 / -1; grid-row: 6; break-before: page; }
-  .s-percurso { grid-column: 1 / -1; grid-row: 7; break-before: page; }
-  .s-capacidade ~ .s-percurso { break-before: auto; }
+  /* duas folhas frente e verso (Iúri, 11/12/2026): a página 2 é toda da comunidade; a lista da lei abre a página 3
+     e o anexo técnico (o tamanho das receptoras e o percurso) vem depois dela */
+  .s-capacidade { grid-column: 1 / -1; grid-row: 6; }
+  .s-percurso { grid-column: 1 / -1; grid-row: 7; }
   :is(.s-percurso, .s-capacidade) .quadro { font-size: 0.9rem; margin: 0.2rem 0 0.5rem; }
   :is(.s-percurso, .s-capacidade) .quadro th, :is(.s-percurso, .s-capacidade) .quadro td { padding: 0.15rem 0.5rem 0.15rem 0; }
   :is(.s-percurso, .s-capacidade) .tabela-rolagem .quadro { min-width: 0; }
   :is(.s-percurso, .s-capacidade) .tabela-rolagem { overflow: visible; }
   :is(.s-percurso, .s-capacidade) .quadro tr { break-inside: avoid; }
-  .s-lei { grid-column: 1 / -1; grid-row: 5; }
+  .s-lei { grid-column: 1 / -1; grid-row: 5; break-before: page; }
   .s-fonte { grid-column: 1 / -1; grid-row: 8; }
   .ficha section { max-width: none; }
-  .receptoras li { padding: 0.35rem 0; break-inside: avoid; }
+  .receptoras li { padding: 0.22rem 0; break-inside: avoid; }
   .rec-km { font-size: 1.1rem; }
-  .s-receptoras .legenda { font-size: 0.8rem; }
+  .s-receptoras .legenda { font-size: 0.74rem; margin: 0.15rem 0; }
   .so-impressao { display: block; }
   .so-impressao-inline { display: inline; }
   .verso-perguntas { grid-template-columns: 1fr 1fr; }
@@ -664,9 +669,18 @@ svg[data-fundo="relevo"] .p-norte, svg[data-fundo="satelite"] .p-norte { stroke:
   /* no papel, link para fora do site mostra o endereço */
   .ficha a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; overflow-wrap: anywhere; }
   .verso h2 { margin-top: 0; }
+  .verso-grupo { margin: 0.3cm 0 0; font-size: 1.05rem; break-after: avoid; }
+  .verso .so-impressao-bloco { margin: 0.05cm 0 0; }
+  .verso-material { font-size: 0.86rem; max-width: none; font-style: normal; margin: 0.1cm 0 0.15cm; color: var(--tinta); }
   .s-serie figcaption { display: none; }
+  /* com o aviso de mudança grande, a coluna da série passava da folha: o gráfico encolhe no papel */
+  .s-serie .serie { height: 2.8rem; }
+  .s-serie > p { font-size: 0.8rem; }
+  .s-serie > p.aviso { padding: 0.2rem 0.45rem; margin: 0.25rem 0; line-height: 1.3; }
   .s-lei .convencoes-lei, .s-lei > p:last-child { display: none; }
-  .lei li { padding: 0.15rem 0; break-inside: avoid; }
+  .lei { font-size: 0.84rem; margin-bottom: 0; }
+  .lei li { padding: 0.06rem 0; break-inside: avoid; line-height: 1.3; }
+  .lei .norma { font-size: 0.78rem; }
   .lei .norma { display: inline; margin-left: 0.4em; }
   .lei .norma::before { content: "("; } .lei .norma::after { content: ")"; }
   .s-fonte { margin-top: 0.4rem; padding-top: 0.3rem; font-size: 0.8rem; }

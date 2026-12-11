@@ -7,8 +7,9 @@
  * veredito, porque vaga, turno e o limite de alunos por turma não são públicos. Só contas inteiras.
  */
 
-/** [matrículas regulares, turmas regulares, salas de aula em uso, docentes] */
-export type LinhaCap = [number, number, number, number];
+/** [matrículas regulares, turmas regulares, salas de aula em uso, docentes, específico declarado] (o específico em
+ * letras, ver scripts/preparar_capacidade.py: "c" campo, "i" indígena, "q" quilombola, "e" + língua: escola indígena) */
+export type LinhaCap = [number, number, number, number, string?];
 
 export interface DocCapacidade {
   ano: number;

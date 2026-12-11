@@ -175,7 +175,7 @@ function receptoras(e: Escola, p: Receptora | null): HTMLElement | null {
     h("p", { class: "legenda" }, `Conta feita pela malha do OpenStreetMap${quando}, com velocidade de ônibus escolar. ` +
       "Buscar as crianças em casa, as paradas e a estrada na chuva deixam o caminho do ônibus maior. Cada criança anda " +
       "conforme onde mora: quem mora entre as duas escolas anda menos, quem mora do outro lado anda mais. " + margem(e)),
-    h("p", { class: "legenda" }, "O número de vagas de cada escola não é publicado. O tamanho de cada uma (alunos, turmas, " +
+    h("p", { class: "legenda nao-imprime" }, "O número de vagas de cada escola não é publicado. O tamanho de cada uma (alunos, turmas, " +
       "salas e docentes) está mais abaixo, em \"Quanto cada escola mudaria\"."),
     h("p", { class: "sim-chamada nao-imprime" }, h("a", { href: `#/simular?f=${e.c}` }, "E se outras escolas do município também fecharem?"),
       " Fechamento costuma vir em plano, e a escola indicada aqui pode fechar também: simule o plano."),
@@ -312,6 +312,7 @@ function lei(e: Escola, rd: Rend, cd: Cap): HTMLElement {
     ["Manifestação do Conselho de Educação", LDB, "preencher", "pelo Conselho"],
     ["Distância a ser percorrida pelos alunos realocados", PL, comRota ? "pronto" : "calcular",
       comRota ? "nesta ficha, como piso" : "sem rota calculada pela malha viária pública"],
+    ["Aprendizagem e identidade cultural e territorial", PL, "preencher", "na assembleia (verso da ficha impressa)"],
     ["Função social da escola", PL, "preencher", "na assembleia"],
     ...itensCapacidade(e, cd),
     ...itensPercurso(e, rd),
@@ -353,7 +354,7 @@ function itensCapacidade(e: Escola, cd: Cap): [string, string, Situacao, string]
   if (cd === "falhou") return [[item, PL, "calcular", "não foi possível baixar os números agora"]];
   const com = e.rota.receptoras.some((r) => cd.escolas[String(r.c)]);
   return [[item, PL, com ? "pronto" : "calcular", com
-    ? `nesta ficha: turmas, salas de aula em uso e docentes de cada uma (Censo ${cd.ano}); a vaga não é publicada`
+    ? `nesta ficha: turmas, salas de aula em uso e docentes de cada uma (Censo ${cd.ano})`
     : `as escolas da lista não têm turmas no Censo ${cd.ano}`]];
 }
 
@@ -375,30 +376,76 @@ function itensPercurso(e: Escola, rd: Rend): [string, string, Situacao, string][
   ];
 }
 
-const PERGUNTAS_VERSO = [
-  "O que acontece nesta escola além da aula?",
-  "Quem usa a escola além dos alunos?",
-  "Como fica a estrada quando chove?",
-  "Quem mora mais longe, e quanto tempo já leva hoje?",
-  "O que a comunidade perderia?",
-  "O que poderia melhorar com a mudança?",
-  "O que mais o Conselho precisa saber antes de decidir?",
-];
+/** As perguntas do verso, em grupos (Iúri, 11/12/2026): seguem o que o PL 3.091/2024 (art. 4º) pede que o
+ * diagnóstico considere, sem citar o inciso em cada uma. A primeira muda com a escola: a língua e os saberes do
+ * povo, a história do quilombo, a vida da comunidade. Nenhum modelo de linguagem escreve as respostas. */
+function gruposVerso(e: Escola): { titulo: string; perguntas: string[] }[] {
+  const com = e.d === "indígena" ? "com a língua e os saberes do povo" : e.d === "quilombola"
+    ? "com a história e os saberes do quilombo" : "com a vida da comunidade";
+  return [
+    { titulo: "Aprender aqui", perguntas: [
+      `O que as crianças aprendem aqui, ${com}, que não aprenderiam na outra escola?`,
+      "Quem ensina aqui conhece as famílias e o jeito de viver daqui? E na escola que receberia?"] },
+    { titulo: "O que a escola é para o lugar", perguntas: [
+      "O que acontece nesta escola além da aula, e quem usa a escola além dos alunos?",
+      "O que a escola movimenta aqui: trabalho, comida comprada de quem planta, festas, reuniões?",
+      "O que a comunidade perderia?"] },
+    { titulo: "O caminho", perguntas: [
+      "Como fica a estrada quando chove?",
+      "Quem mora mais longe, e quanto tempo já leva hoje?"] },
+    { titulo: "Para o Conselho", perguntas: [
+      "O que poderia melhorar com a mudança?",
+      "O que mais o Conselho precisa saber antes de decidir?"] },
+  ];
+}
 
-function verso(e: Escola): HTMLElement {
-  const intro = h("p", null, "Os números não dizem o que esta escola é para a comunidade. A lei pede a manifestação da comunidade, e ",
-    h("b", null, "esta parte vale tanto quanto os números"), ". Na ficha impressa, estas perguntas ficam com espaço para " +
-    "escrever na assembleia; a folha vai ao Conselho com a ata.");
+const LINGUA: Record<string, string> = {
+  "1": "ensino só em língua indígena", "2": "ensino só em português", "3": "ensino em língua indígena e em português",
+};
+
+/** O material pedagógico específico que a escola e a receptora da abertura DECLARAM ao Censo (PL 3.091/2024, art. 4º,
+ * I: "recursos [...] pedagógicos específicos"), ao lado das perguntas sobre aprender. Sem veredito: é declaração. */
+function linhaMaterial(e: Escola, p: Receptora | null, cd: Cap): string | null {
+  if (!cd || cd === "falhou") return null;
+  const minha = cd.escolas[String(e.c)];
+  if (!minha) return null;
+  const [rotulo, letra] = e.d === "indígena" ? ["material pedagógico indígena", "i"]
+    : e.d === "quilombola" ? ["material pedagógico para a educação escolar quilombola", "q"]
+      : ["material pedagógico para a educação do campo", "c"];
+  // na escola indígena, a língua do ensino vem junto; numa receptora que não é indígena, isso também se diz
+  const fatos = (cod: string) => {
+    const tem = `${rotulo}, ${cod.includes(letra) ? "sim" : "não"}`;
+    if (e.d !== "indígena") return tem;
+    const m = /e(\d?)/.exec(cod);
+    return tem + (!m ? "; não é escola indígena" : LINGUA[m[1]] ? `; ${LINGUA[m[1]]}` : "");
+  };
+  const dela = p ? cd.escolas[String(p.c)] : undefined;
+  return `Declarado ao Censo Escolar ${cd.ano}. Esta escola: ${fatos(minha[4] ?? "")}.` +
+    (p && dela ? ` ${nomeLegivel(p.n)}, que receberia as crianças: ${fatos(dela[4] ?? "")}.` : "") +
+    " É o que cada escola informa ao Censo; o que se ensina de fato, a comunidade sabe melhor.";
+}
+
+function verso(e: Escola, p: Receptora | null, cd: Cap): HTMLElement {
+  // na tela, a última frase explica o papel; no papel, ela pede a escrita
+  const intro = (fim: string) => h("p", null, "Os números não dizem o que esta escola é para a comunidade. A lei pede a " +
+    "manifestação da comunidade, e ", h("b", null, "esta parte vale tanto quanto os números"), ". As perguntas seguem o " +
+    "que o PL 3.091/2024 (art. 4º) pede que o diagnóstico considere: a aprendizagem e a identidade cultural e " +
+    "territorial, a função social da escola no território e o caminho até a escola. " + fim);
+  const grupos = gruposVerso(e);
+  const material = linhaMaterial(e, p, cd);
+  const nota = (i: number) => (i === 0 && material ? h("p", { class: "legenda verso-material" }, material) : null);
   return h("section", { class: "verso" },
     h("p", { class: "so-impressao" }, h("b", null, nomeLegivel(e.n)), `, ${lugarDe(e)}. Verso da ficha: a parte que a comunidade escreve.`),
     // na tela, recolhido (a ficha já é longa no celular); no papel, aberto e com linhas para escrever
     h("details", { class: "nao-imprime verso-tela" },
       h("summary", null, h("h2", null, "O que esta ficha não mede"), h("span", { class: "legenda" }, "Perguntas para a assembleia: saem no verso da ficha impressa")),
-      intro.cloneNode(true) as HTMLElement,
-      h("ul", { class: "verso-lista" }, PERGUNTAS_VERSO.map((p) => h("li", null, p)))),
+      intro("Na ficha impressa, elas ficam com espaço para escrever na assembleia; a folha vai ao Conselho com a ata."),
+      grupos.map((g, i) => [h("h3", { class: "verso-grupo" }, g.titulo), nota(i),
+        h("ul", { class: "verso-lista" }, g.perguntas.map((x) => h("li", null, x)))])),
     h("h2", { class: "so-impressao" }, "O que esta ficha não mede"),
-    h("div", { class: "so-impressao" }, intro),
-    h("ul", { class: "verso-perguntas so-impressao-bloco" }, PERGUNTAS_VERSO.map((p) => h("li", null, p))),
+    h("div", { class: "so-impressao" }, intro("Escreva na assembleia; a folha vai ao Conselho com a ata.")),
+    grupos.map((g, i) => h("div", { class: "so-impressao" }, h("h3", { class: "verso-grupo" }, g.titulo), nota(i),
+      h("ul", { class: "verso-perguntas so-impressao-bloco" }, g.perguntas.map((x) => h("li", null, x))))),
     h("p", { class: "so-impressao" }, "Assembleia realizada em ____/____/________. Quem escreveu: ______________________. " +
       "Pessoas presentes, por grupo (pais, professores, alunos, funcionários): ______________________________."));
 }
@@ -453,7 +500,7 @@ export async function telaFicha(main: HTMLElement, g: number, codigo: number, ma
     tamanho(e, rs, cd),
     percurso(e, rs, rd),
     lei(e, rd, cd),
-    verso(e),
+    verso(e, p, cd),
     h("section", { class: "nao-imprime" },
       caminhos(b, "Para continuar", ligacoesDaEscola(b, e)),
       caminhos(b, "Talvez também interesse", extras),

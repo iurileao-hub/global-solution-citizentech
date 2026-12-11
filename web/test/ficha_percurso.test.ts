@@ -123,3 +123,33 @@ describe("ficha: o tamanho das escolas que receberiam (PL 3.091/2024, art. 4º, 
     expect(lei()).not.toContain("Capacidade de infraestrutura");
   });
 });
+
+describe("verso: as perguntas da assembleia (PL 3.091/2024, art. 4º, II e IV)", () => {
+  const verso = () => main.querySelector(".verso")!;
+  it("a Durval Máximo: 4 grupos, 9 perguntas, e o material que cada escola declara ao Censo", async () => {
+    modo = "ok";
+    await telaFicha(main, 1, DURVAL, []);
+    const titulos = verso().querySelectorAll(".verso-perguntas").length;
+    expect(titulos).toBe(4);
+    expect(verso().querySelectorAll(".verso-perguntas").flatMap((u) => u.querySelectorAll("li")).length).toBe(9);
+    expect(verso().textContent).toContain("O que as crianças aprendem aqui, com a vida da comunidade,");
+    expect(verso().textContent).toContain("pede que o diagnóstico considere: a aprendizagem e a identidade cultural");
+    expect(verso().textContent).toContain("Esta escola: material pedagógico para a educação do campo, não. " +
+      "EMEF Professor Paulo Fabio Sartore, que receberia as crianças: material pedagógico para a educação do campo, não.");
+    expect(lei()).toContain("Aprendizagem e identidade cultural e territorial: na assembleia");
+  });
+
+  it("escola indígena: a pergunta fala da língua e dos saberes do povo, e a linha diz a língua do ensino", async () => {
+    modo = "ok";
+    await telaFicha(main, 1, 11033274, []);
+    expect(verso().textContent).toContain("com a língua e os saberes do povo");
+    expect(verso().textContent).toContain("Esta escola: material pedagógico indígena, não; ensino em língua indígena e em português.");
+  });
+
+  it("sem o arquivo de capacidade: as perguntas ficam, a linha do Censo some", async () => {
+    modo = "sem";
+    await telaFicha(main, 1, DURVAL, []);
+    expect(verso().querySelectorAll(".verso-perguntas").flatMap((u) => u.querySelectorAll("li")).length).toBe(9);
+    expect(verso().textContent).not.toContain("Declarado ao Censo");
+  });
+});
