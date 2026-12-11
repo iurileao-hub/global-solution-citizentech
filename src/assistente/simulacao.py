@@ -1,7 +1,8 @@
 """Simulador "e se estas escolas fecharem?": para onde iriam as crianças quando um PLANO fecha várias escolas.
 
 Por que existe: a ficha mede uma escola fechando com todas as outras abertas. Fechamento real vem em plano
-(93% das extinções de 2019 a 2025 caíram em município e ano com duas ou mais), e num plano a escola indicada
+(das 8.116 escolas rurais que funcionavam e pararam de 2020 a 2025, 66% pararam em município e ano com duas ou mais;
+as extinções formais são quase todas baixa de escola já paralisada e não servem para essa conta), e num plano a escola indicada
 na ficha pode fechar também. O impacto do plano não é a soma das fichas.
 
 Regra de destino (decisão de Iúri, 06/11/2026, depois do parecer do Fable):

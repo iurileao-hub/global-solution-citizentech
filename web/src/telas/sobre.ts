@@ -79,8 +79,8 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
         "compara só a mesma etapa, na escola e nas que receberiam os alunos.")),
 
     h("h2", null, "Quando várias escolas fecham juntas"),
-    h("p", null, "Fechamento costuma vir em lote: 93% das extinções de escolas rurais de 2019 a 2025 aconteceram em município e " +
-      "ano com duas ou mais. Num plano assim, a escola que a ficha aponta pode fechar também. O ",
+    h("p", null, "Fechamento costuma vir em grupo: das 8.116 escolas rurais que funcionavam e pararam de 2020 a 2025, duas em cada " +
+      "três pararam no mesmo município e no mesmo ano que pelo menos outra. Num plano assim, a escola que a ficha aponta pode fechar também. O ",
       h("a", { href: "#/simular" }, "simulador de plano"), " manda cada etapa para a escola mais próxima por estrada que a " +
       "oferece e não fecha no plano, entre as 10 calculadas para cada escola. A prefeitura pode indicar outro destino, e a " +
       "conta passa a usá-lo. Como a ficha responde outra pergunta (a escola que recebe todas as etapas de uma vez), o " +
