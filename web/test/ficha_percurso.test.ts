@@ -11,6 +11,7 @@ import { documento, El } from "./dom_falso";
 const dados = (nome: string) => new URL(`../../data/${nome}`, import.meta.url);
 const INDICE = JSON.parse(gunzipSync(readFileSync(dados("escolas_campo.json.gz"))).toString("utf-8"));
 const REND = JSON.parse(gunzipSync(readFileSync(dados("rendimento.json.gz"))).toString("utf-8"));
+const CAP = JSON.parse(gunzipSync(readFileSync(dados("capacidade.json.gz"))).toString("utf-8"));
 const DURVAL = 32049501;
 let modo: "ok" | "erro" | "sem" = "ok";
 
@@ -27,6 +28,12 @@ vi.mock("../src/dados", async () => {
       if (modo === "sem") return null;
       return { anos: REND.anos, ano_ideb: REND.ano_ideb, fonte: REND.fonte,
         escolas: Object.fromEntries(cs.filter((c) => REND.escolas[c]).map((c) => [String(c), REND.escolas[c]])) };
+    },
+    capacidade: async (cs: number[]) => {
+      if (modo === "erro") throw new Error("sem sinal");
+      if (modo === "sem") return null;
+      return { ano: CAP.ano, fonte: CAP.fonte,
+        escolas: Object.fromEntries(cs.filter((c) => CAP.escolas[c]).map((c) => [String(c), CAP.escolas[c]])) };
     },
   };
 });
@@ -82,5 +89,37 @@ describe("ficha: reprovação, abandono e IDEB", () => {
     await telaFicha(main, 1, DURVAL, []);
     expect(secao()).toBeNull();
     expect(lei()).not.toContain("Percurso do aluno: reprovação");
+  });
+});
+
+describe("ficha: o tamanho das escolas que receberiam (PL 3.091/2024, art. 4º, I)", () => {
+  const cap = () => main.querySelector(".s-capacidade");
+  it("a Durval Máximo: ela e as 4 receptoras, cada uma com as crianças das etapas que oferece", async () => {
+    modo = "ok";
+    await telaFicha(main, 1, DURVAL, []);
+    const s = cap()!;
+    expect(s.textContent).toContain("Quanto cada escola mudaria com as crianças daqui");
+    const linhas = s.querySelector("table")!.querySelectorAll("tr").slice(1).map((tr) => tr.filhos.map((x) => (x as El).textContent));
+    expect(linhas[0]).toEqual(["Esta escola", "56 em 6", "6", "7", "—", "9,3", "—"]);
+    // A. Alto Monforte recebe pré-escola e anos iniciais: 18 + 18 crianças, 42 alunos em 4 turmas
+    expect(linhas[1][0].slice(0, 2)).toBe("A.");
+    expect(linhas[1].slice(1)).toEqual(["42 em 4", "4", "8", "36", "10,5 → 19,5", "4"]);
+    // C. Arquimimo Mattos: anos iniciais e finais (18 + 20), 644 alunos em 26 turmas
+    expect(linhas[3].slice(1)).toEqual(["644 em 26", "13", "40", "38", "24,8 → 26,2", "2"]);
+    expect(s.textContent).toContain("Vaga, turno e o limite de alunos por turma");
+    expect(lei()).toContain("Capacidade de infraestrutura e de pessoal das escolas que receberiam: nesta ficha");
+  });
+
+  it("sem internet: a ficha abre e diz o que faltou", async () => {
+    modo = "erro";
+    await telaFicha(main, 1, DURVAL, []);
+    expect(cap()!.textContent).toContain("Não foi possível baixar agora o número de turmas");
+  });
+
+  it("dados sem o arquivo: nada de seção nem de item na lista da lei", async () => {
+    modo = "sem";
+    await telaFicha(main, 1, DURVAL, []);
+    expect(cap()).toBeNull();
+    expect(lei()).not.toContain("Capacidade de infraestrutura");
   });
 });

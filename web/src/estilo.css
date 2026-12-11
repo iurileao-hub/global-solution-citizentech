@@ -638,13 +638,17 @@ svg[data-fundo="relevo"] .p-norte, svg[data-fundo="satelite"] .p-norte { stroke:
   .s-serie { grid-column: 2; grid-row: 3; }
   .verso { grid-column: 1 / -1; grid-row: 4; break-before: page; }
   /* o verso (página 2) fica como era: a comunidade escreve e a lista da lei vem embaixo; o percurso abre a página 3 */
-  .s-percurso { grid-column: 1 / -1; grid-row: 6; break-before: page; }
-  .s-percurso .quadro { font-size: 0.9rem; margin: 0.2rem 0 0.5rem; }
-  .s-percurso .quadro th, .s-percurso .quadro td { padding: 0.15rem 0.5rem 0.15rem 0; }
-  .s-percurso .tabela-rolagem .quadro { min-width: 0; }
-  .s-percurso .quadro tr { break-inside: avoid; }
+  /* a página 3: o tamanho das escolas que receberiam e o percurso; a que vier primeiro abre a página */
+  .s-capacidade { grid-column: 1 / -1; grid-row: 6; break-before: page; }
+  .s-percurso { grid-column: 1 / -1; grid-row: 7; break-before: page; }
+  .s-capacidade ~ .s-percurso { break-before: auto; }
+  :is(.s-percurso, .s-capacidade) .quadro { font-size: 0.9rem; margin: 0.2rem 0 0.5rem; }
+  :is(.s-percurso, .s-capacidade) .quadro th, :is(.s-percurso, .s-capacidade) .quadro td { padding: 0.15rem 0.5rem 0.15rem 0; }
+  :is(.s-percurso, .s-capacidade) .tabela-rolagem .quadro { min-width: 0; }
+  :is(.s-percurso, .s-capacidade) .tabela-rolagem { overflow: visible; }
+  :is(.s-percurso, .s-capacidade) .quadro tr { break-inside: avoid; }
   .s-lei { grid-column: 1 / -1; grid-row: 5; }
-  .s-fonte { grid-column: 1 / -1; grid-row: 7; }
+  .s-fonte { grid-column: 1 / -1; grid-row: 8; }
   .ficha section { max-width: none; }
   .receptoras li { padding: 0.35rem 0; break-inside: avoid; }
   .rec-km { font-size: 1.1rem; }
@@ -780,6 +784,8 @@ input.sr:focus-visible + .sec-zona { outline: 3px solid var(--rio); outline-offs
 .sec-opcao.escolhida { background: var(--ocre); color: var(--papel); border-width: 2px; font-weight: 700; }
 .sec-guardar { margin-top: 1.2rem; border-top: 1px solid var(--fio); padding-top: 0.6rem; }
 .sec-papel .sec-total th, .sec-papel .sec-total td { border-top: 2px solid var(--tinta); font-weight: 700; }
-.sec-percurso h4 { font-family: var(--serifa); font-size: 1.05rem; margin: 1rem 0 0.2rem; }
+:is(.sec-percurso, .sec-capacidade) h4 { font-family: var(--serifa); font-size: 1.05rem; margin: 1rem 0 0.2rem; }
 .quadro.percurso caption { font-size: 1rem; }
+/* cabeçalhos longos ("Turmas a mais para manter a média"): quebram a linha em vez de alargar a tabela */
+.quadro.capacidade thead th.num { white-space: normal; }
 .sec-min { color: var(--tinta-2); white-space: nowrap; }

@@ -2,6 +2,8 @@
 
 import { contexto, nomesProntos } from "../dados";
 import { h } from "../dom";
+import { mil } from "../formato";
+import { type LinhaQuadro, media, turmasAMais } from "../nucleo/capacidade";
 import { anosTexto, celulas, type Comparada, type DocRendimento, ROTULO_REND } from "../nucleo/rendimento";
 
 export const EXEMPLOS = [
@@ -146,5 +148,28 @@ export function tabelaPercurso<R extends { c: number; n: string }>(c: Comparada<
         h("th", { scope: "row" }, x.escola ? rotulo(x.escola) : propria),
         h("td", { class: "num" }, k.matriculas), h("td", { class: "num" }, k.rep), h("td", { class: "num" }, k.ab),
         h("td", { class: "num" }, k.ideb));
+    }))));
+}
+
+/** O tamanho da escola e das que receberiam (PL 3.091/2024, art. 4º, I), para a ficha e o impresso da Secretaria:
+ * alunos e turmas hoje, salas em uso, docentes, quantas crianças chegariam e o que muda na média por turma. */
+export function tabelaCapacidade<R>(linhas: LinhaQuadro<R>[], ano: number, rotulo: (r: R) => string,
+  propria = "Esta escola", chegamRotulo = "Chegariam desta escola"): HTMLElement {
+  return h("div", { class: "tabela-rolagem" }, h("table", { class: "quadro capacidade" },
+    h("thead", null, h("tr", null, h("th", { scope: "col" }, "Escola"),
+      h("th", { scope: "col", class: "num" }, `Alunos em turmas, ${ano}`), h("th", { scope: "col", class: "num" }, "Salas em uso"),
+      h("th", { scope: "col", class: "num" }, "Docentes"), h("th", { scope: "col", class: "num" }, chegamRotulo),
+      h("th", { scope: "col", class: "num" }, "Alunos por turma: hoje → com elas"),
+      h("th", { scope: "col", class: "num" }, "Turmas a mais para manter a média"))),
+    h("tbody", null, linhas.map((x) => {
+      const nome = h("th", { scope: "row" }, x.escola === null ? propria : rotulo(x.escola));
+      const tr = (...tds: HTMLElement[]) => h("tr", { class: x.escola === null ? "destaque" : null }, nome, ...tds);
+      const td = (t: string) => h("td", { class: "num" }, t);
+      if (!x.cap) return tr(h("td", { colspan: "6" }, `sem turmas no Censo ${ano}`));
+      const [m, t, s, d] = x.cap;
+      const recebe = x.escola !== null && x.chegam > 0;
+      return tr(td(`${mil(m)} em ${t}`), td(String(s)), td(String(d)), td(x.escola === null ? "—" : String(x.chegam)),
+        td(recebe ? `${media(m, t)} → ${media(m + x.chegam, t)}` : media(m, t)),
+        td(recebe ? String(turmasAMais(x.chegam, m, t)) : "—"));
     }))));
 }

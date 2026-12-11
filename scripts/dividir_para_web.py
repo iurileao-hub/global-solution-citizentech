@@ -35,6 +35,8 @@ Se data/rendimento.json.gz existe (scripts/preparar_rendimento.py), mais um conj
 
   rendimento/NNN.json  reprovação, abandono e IDEB de TODAS as escolas públicas com taxa ou IDEB (as receptoras
                        também, e qualquer destino que a Secretaria escolha), pedaço = código INEP % PEDACOS_RENDIMENTO.
+E se data/capacidade.json.gz existe (scripts/preparar_capacidade.py), mais um, com a mesma regra de pedaço:
+  capacidade/NNN.json  alunos, turmas, salas de aula em uso e docentes de todas as escolas públicas (Censo 2025).
 
 Os pedaços escolas/ trazem a rota do ÍNDICE, a mesma que o assistente de terminal lê e o contrato
 data/regressao_web.json prende: as 4 receptoras mais próximas e, depois de `precalcular_rotas.py fundir --v2`,
@@ -67,6 +69,7 @@ PEDACOS_SIMULACAO = 512  # maior pedaço 41 KB comprimido (256 daria 60 KB, no l
 PEDACOS_TRACADO = 2048  # ~18 escolas com rota por pedaço; ~1,4 KB comprimido por escola (amostra de 05/11)
 PEDACOS_RENDIMENTO = 256  # ~410 escolas por pedaço, ~5 KB comprimido: a ficha baixa o da escola e os das receptoras
 RENDIMENTO = DADOS / "rendimento.json.gz"  # scripts/preparar_rendimento.py; sem ele, o site sai sem o percurso
+CAPACIDADE = DADOS / "capacidade.json.gz"  # scripts/preparar_capacidade.py; sem ele, sem o tamanho das receptoras
 SEM_UF = ""  # 1 escola do índice vem sem UF/município no Censo: entra na tabela como ("", "")
 
 # Orçamento de transferência (bytes comprimidos com gzip, que é como o GitHub Pages serve JSON).
@@ -81,6 +84,7 @@ ORCAMENTO = {
     "simulacao": 60_000,       # abrir o simulador de um município
     "tracado": 60_000,         # abrir o mapa de uma escola
     "rendimento": 20_000,      # abrir uma ficha baixa até 6 destes (a escola e as receptoras)
+    "capacidade": 20_000,      # idem
 }
 # Colunas de cada receptora em simulacao/: as mesmas chaves da segunda passada, sem o traçado (p, pc).
 # m e uf só quando a receptora é de outro município ou UF (null quando é do mesmo), como na segunda passada.
@@ -107,14 +111,22 @@ def nome_simulacao(pedaco: int) -> str:
     return f"simulacao/{pedaco:03d}.json"
 
 
-def dividir_rendimento(doc: dict) -> dict[str, bytes]:
-    """rendimento/NNN.json: as escolas de código % PEDACOS_RENDIMENTO == NNN, com os anos e a fonte em cada pedaço
-    (a ficha lê um pedaço e já sabe o que escrever, sem outro arquivo)."""
+def dividir_por_codigo(doc: dict, pasta: str, meta: tuple[str, ...]) -> dict[str, bytes]:
+    """<pasta>/NNN.json: as escolas de código % PEDACOS_RENDIMENTO == NNN, com os metadados em cada pedaço
+    (a ficha lê um pedaço e já sabe o que escrever, sem outro arquivo). Serve ao rendimento e à capacidade."""
     pedacos: list[dict] = [{} for _ in range(PEDACOS_RENDIMENTO)]
     for c, v in doc["escolas"].items():
         pedacos[int(c) % PEDACOS_RENDIMENTO][c] = v
-    meta = {k: doc[k] for k in ("anos", "ano_ideb", "fonte")}
-    return {f"rendimento/{i:03d}.json": compacto({"pedaco": i, **meta, "escolas": es}) for i, es in enumerate(pedacos)}
+    m = {k: doc[k] for k in meta}
+    return {f"{pasta}/{i:03d}.json": compacto({"pedaco": i, **m, "escolas": es}) for i, es in enumerate(pedacos)}
+
+
+def dividir_rendimento(doc: dict) -> dict[str, bytes]:
+    return dividir_por_codigo(doc, "rendimento", ("anos", "ano_ideb", "fonte"))
+
+
+def dividir_capacidade(doc: dict) -> dict[str, bytes]:
+    return dividir_por_codigo(doc, "capacidade", ("ano", "fonte"))
 
 
 def lugares_de(doc: dict) -> list[tuple[str, str]]:
@@ -216,7 +228,7 @@ def estouros(man: dict) -> list[str]:
     saida = []
     for k, info in man["arquivos"].items():
         limite = ORCAMENTO.get({"escolas": "pedaco", "simulacao": "simulacao", "tracados": "tracado",
-                                "rendimento": "rendimento"}.get(
+                                "rendimento": "rendimento", "capacidade": "capacidade"}.get(
             k.split("/")[0], k))
         if limite is not None and info["gzip"] > limite:
             saida.append(f"{k}: {info['gzip'] / 1e3:.0f} KB comprimido > orçamento de {limite / 1e3:.0f} KB")
@@ -232,6 +244,8 @@ def versao(man: dict) -> dict:
     saida["versao"] = hashlib.sha256(tudo.encode()).hexdigest()[:12]
     if "rendimento" in man:
         saida["pedacos_rendimento"] = man["rendimento"]["pedacos"]
+    if "capacidade" in man:
+        saida["pedacos_capacidade"] = man["capacidade"]["pedacos"]
     if "rotas_v2" in man:
         saida["pedacos_tracado"] = man["rotas_v2"]["pedacos_tracado"]
         saida["pedacos_simulacao"] = man["rotas_v2"]["pedacos_simulacao"]
@@ -261,6 +275,13 @@ def main(argv: list[str] | None = None) -> int:
         arquivos.update(dividir_rendimento(rend))
     else:
         print(f"  aviso: {RENDIMENTO.relative_to(RAIZ)} não existe; o site sai sem o percurso (rode preparar_rendimento.py)")
+    cap = None
+    if CAPACIDADE.exists():
+        cap = json.loads(gzip.decompress(CAPACIDADE.read_bytes()))
+        arquivos.update(dividir_capacidade(cap))
+    else:
+        print(f"  aviso: {CAPACIDADE.relative_to(RAIZ)} não existe; o site sai sem o tamanho das receptoras "
+              "(rode preparar_capacidade.py)")
     for nome in COPIAS:
         if (DADOS / nome).exists():
             arquivos[nome] = (DADOS / nome).read_bytes()
@@ -271,6 +292,10 @@ def main(argv: list[str] | None = None) -> int:
         man["rendimento"] = {"pedacos": PEDACOS_RENDIMENTO, "fonte": rend["fonte"], "anos": rend["anos"],
                              "ano_ideb": rend["ano_ideb"], "escolas": len(rend["escolas"]),
                              "regra": "codigo_inep % pedacos, arquivo rendimento/NNN.json com 3 dígitos"}
+    if cap:
+        man["capacidade"] = {"pedacos": PEDACOS_RENDIMENTO, "fonte": cap["fonte"], "ano": cap["ano"],
+                             "colunas": cap["colunas"], "escolas": len(cap["escolas"]),
+                             "regra": "codigo_inep % pedacos, arquivo capacidade/NNN.json com 3 dígitos"}
     if v2:
         man["rotas_v2"] = {"k": v2["k"], "tolerancia_m": v2["tolerancia_m"], "precisao": v2["precisao"],
                            "campos": v2["campos"], "colunas_receptora": COLUNAS_RECEPTORA,
@@ -286,7 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     gz = [v["gzip"] for k, v in man["arquivos"].items() if k.startswith("escolas/")]
     print(f"{a.saida}: {len(man['arquivos'])} arquivos | pedaço de escolas: maior {max(gz) / 1e3:.0f} KB, "
           f"média {sum(gz) / len(gz) / 1e3:.0f} KB comprimido | nomes {man['arquivos']['nomes.json']['gzip'] / 1e3:.0f} KB")
-    for pasta in (("simulacao/", "tracados/") if v2 else ()) + (("rendimento/",) if rend else ()):
+    for pasta in (("simulacao/", "tracados/") if v2 else ()) + (("rendimento/",) if rend else ()) + (("capacidade/",) if cap else ()):
         gz = [v["gzip"] for k, v in man["arquivos"].items() if k.startswith(pasta)]
         print(f"  {pasta} {len(gz)} arquivos, maior {max(gz) / 1e3:.0f} KB, média {sum(gz) / len(gz) / 1e3:.1f} KB, "
               f"total {sum(gz) / 1e6:.1f} MB comprimido")

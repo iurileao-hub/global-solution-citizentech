@@ -32,6 +32,7 @@ const PALAVRAS: [string, string][] = [
   ["Reprovação, abandono", "Reprovado é o aluno que terminou o ano sem passar de série. Abandono é o aluno que deixou de frequentar a escola durante o ano. O INEP publica a porcentagem de cada escola."],
   ["Resolução CNE/CEB", "Regra nacional do Conselho Nacional de Educação, na parte da educação básica."],
   ["SAEB", "Prova nacional de português e matemática que o INEP aplica a cada dois anos. No IDEB entram o 5º e o 9º ano do fundamental e a última série do ensino médio."],
+  ["Turma multisseriada", "Turma que junta alunos de séries diferentes, com o mesmo professor. É comum na escola pequena do campo."],
 ];
 
 export async function telaSobre(main: HTMLElement, g: number, secao: string | null = null): Promise<HTMLElement | void> {
@@ -70,6 +71,9 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
         "escola é calculado pelo algoritmo de Dijkstra, com velocidades de ônibus escolar."),
       h("li", null, h("b", null, "Para onde as crianças iriam: "), "as escolas públicas mais próximas por estrada que oferecem " +
         "alguma das mesmas etapas. A abertura da ficha usa a mais próxima que recebe todas as etapas."),
+      h("li", null, h("b", null, "Turmas, salas e docentes: "), "Censo Escolar 2025, por escola. A ficha mostra o tamanho " +
+        "de cada escola que receberia os alunos e quantas turmas a mais manteriam a média de alunos por turma. Vaga e " +
+        "turno não são publicados."),
       h("li", null, h("b", null, "Reprovação, abandono e IDEB: "), "Taxas de Rendimento por escola do INEP, de 2023 a 2025, " +
         "e IDEB por escola, de 2023. A ficha conta crianças (a taxa vezes a matrícula do Censo, uma conta aproximada) e " +
         "compara só a mesma etapa, na escola e nas que receberiam os alunos.")),

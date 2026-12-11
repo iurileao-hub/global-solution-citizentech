@@ -20,6 +20,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from . import capacidade as cap_mod
 from . import fechamentos as fech_mod
 from . import rendimento as rend_mod
 from . import respostas
@@ -38,6 +39,7 @@ class Contexto:
     escolas: IndiceEscolas | None = None          # None = índice de escolas indisponível (degrada)
     fechamentos: dict | None = None               # números de fechamento por lugar (F5); None = indisponível
     rendimento: dict | None = None                # reprovação, abandono e IDEB por escola; None = sem o bloco
+    capacidade: dict | None = None                # alunos, turmas, salas e docentes por escola; None = sem o bloco
 
 
 @dataclass
@@ -50,9 +52,9 @@ class Resposta:
 
 
 def montar(base: Base, doc_escolas: dict | None, doc_fechamentos: dict | None = None,
-           doc_rendimento: dict | None = None) -> Contexto:
+           doc_rendimento: dict | None = None, doc_capacidade: dict | None = None) -> Contexto:
     return Contexto(base, IndiceOrientacoes(base), IndiceEscolas(doc_escolas) if doc_escolas else None,
-                    doc_fechamentos, doc_rendimento)
+                    doc_fechamentos, doc_rendimento, doc_capacidade)
 
 
 def percurso(ctx: Contexto, e: dict) -> list[str] | None:
@@ -63,6 +65,15 @@ def percurso(ctx: Contexto, e: dict) -> list[str] | None:
     rs = (e.get("rota") or {}).get("receptoras") or []
     rd = {str(c): doc["escolas"][str(c)] for c in [e["c"], *(r["c"] for r in rs)] if str(c) in doc["escolas"]}
     return rend_mod.texto(e, rs, rd, doc["anos"], doc["ano_ideb"]) or None
+
+
+def capacidade(ctx: Contexto, e: dict) -> list[str] | None:
+    """O tamanho das receptoras da ficha (e da própria escola), se o arquivo foi carregado."""
+    doc = ctx.capacidade
+    if not doc:
+        return None
+    rs = (e.get("rota") or {}).get("receptoras") or []
+    return cap_mod.texto(e, rs, doc["escolas"], doc["ano"]) or None
 
 
 def _lugar_desempata(ctx: Contexto, r, texto: str):
@@ -172,7 +183,7 @@ def escola(ctx: Contexto, e: dict, modelo: str = "B", extras: list[str] | None =
     lig = set(ctx.base.ligacoes_escola.get("sempre", [])) | set(ctx.base.ligacoes_escola.get(e["d"] or "", []))
     extras = [x for x in (extras or []) if x not in lig]          # não repetir o que "Para continuar" já mostra
     return Resposta("escola", respostas.escola(ctx.base, e, doc["fonte"], doc["data_verificacao"], modelo, extras,
-                                               percurso(ctx, e)), escolas=[e["c"]])
+                                               percurso(ctx, e), capacidade(ctx, e)), escolas=[e["c"]])
 
 
 def _amostra(es: list[dict], n: int) -> list[dict]:

@@ -8,7 +8,8 @@
  * fechar; sem número quando não há base.
  */
 
-import { base, escola as baixarEscola, rendimento, tracados, versao } from "../dados";
+import { base, escola as baixarEscola, capacidade, rendimento, tracados, versao } from "../dados";
+import { AVISO_CAP, type DocCapacidade, quadro, textoCapacidade } from "../nucleo/capacidade";
 import { h, trocar } from "../dom";
 import { vivo } from "../estado";
 import {
@@ -21,7 +22,7 @@ import {
 import {
   avisoRota, data, type Escola, NAO_CALCULADA, ONDE, type Receptora, recebeTodas, RODAPE, SEM_COORDENADA, textoEscola,
 } from "../nucleo/respostas";
-import { botaoCompartilhar, botaoCopiar, caixaBusca, carregando, tabelaPercurso } from "./componentes";
+import { botaoCompartilhar, botaoCopiar, caixaBusca, carregando, tabelaCapacidade, tabelaPercurso } from "./componentes";
 import { caminhos } from "./resposta";
 import { LETRAS, prancha } from "./prancha";
 
@@ -174,7 +175,8 @@ function receptoras(e: Escola, p: Receptora | null): HTMLElement | null {
     h("p", { class: "legenda" }, `Conta feita pela malha do OpenStreetMap${quando}, com velocidade de ônibus escolar. ` +
       "Buscar as crianças em casa, as paradas e a estrada na chuva deixam o caminho do ônibus maior. Cada criança anda " +
       "conforme onde mora: quem mora entre as duas escolas anda menos, quem mora do outro lado anda mais. " + margem(e)),
-    h("p", { class: "legenda" }, "Vagas em cada escola: a calcular (o número de vagas não é publicado)."),
+    h("p", { class: "legenda" }, "O número de vagas de cada escola não é publicado. O tamanho de cada uma (alunos, turmas, " +
+      "salas e docentes) está mais abaixo, em \"Quanto cada escola mudaria\"."),
     h("p", { class: "sim-chamada nao-imprime" }, h("a", { href: `#/simular?f=${e.c}` }, "E se outras escolas do município também fecharem?"),
       " Fechamento costuma vir em plano, e a escola indicada aqui pode fechar também: simule o plano."),
     h("p", { class: "sim-chamada nao-imprime" }, h("a", { href: `#/secretaria/${e.c}` }, "É da Secretaria e tem a lista dos alunos?"),
@@ -259,6 +261,27 @@ function percurso(e: Escola, rs: Receptora[], rd: Rend): HTMLElement | null {
       AVISO_REND));
 }
 
+/** A capacidade da ficha: o documento, null quando esta geração dos dados não o tem, ou "falhou" (sem rede agora). */
+type Cap = DocCapacidade | null | "falhou";
+
+/** Capacidade das receptoras (PL 3.091/2024, art. 4º, I): o tamanho de cada uma e quanto mudaria com as crianças
+ * desta escola. Sem veredito (Iúri, 11/12/2026): vaga, turno e limite por turma não são públicos. */
+function tamanho(e: Escola, rs: Receptora[], cd: Cap): HTMLElement | null {
+  if (!rs.length || cd === null) return null;
+  const titulo = h("h2", null, "Quanto cada escola mudaria com as crianças daqui");
+  if (cd === "falhou") {
+    return h("section", { class: "s-capacidade" }, titulo, h("p", null, "Não foi possível baixar agora o número de " +
+      "turmas, salas e docentes das escolas. Com internet, abra a ficha de novo."));
+  }
+  return h("section", { class: "s-capacidade" }, titulo,
+    h("p", null, `Alunos e turmas da creche ao ensino médio, salas de aula em uso e docentes, pelo Censo Escolar ${cd.ano}. ` +
+      "Cada escola da lista receberia as crianças desta nas etapas que oferece. A última coluna diz quantas turmas a " +
+      "mais seriam precisas para a média de alunos por turma ficar como é hoje."),
+    tabelaCapacidade(quadro(e, rs, cd.escolas), cd.ano, (r) => `${LETRAS[rs.indexOf(r)]}. ${nomeLegivel(r.n)}`),
+    h("p", { class: "legenda" }, "Turma multisseriada junta crianças de séries diferentes, e por isso a conta é da escola " +
+      "inteira, não de cada etapa. " + AVISO_CAP));
+}
+
 type Situacao = "pronto" | "preencher" | "calcular";
 const SIMBOLO: Record<Situacao, string> = { pronto: "■", preencher: "□", calcular: "◇" };
 const NOME_SITUACAO: Record<Situacao, string> = { pronto: "Pronto", preencher: "A preencher", calcular: "A calcular" };
@@ -267,7 +290,7 @@ const PL = "PL 3.091/2024, em tramitação";
 const CME = "CME Santa Cruz do Sul (RS), Res. 03/2016, modelo local";
 
 /** O que a lei pede e o que a ficha já cobre (src/escola_em_pauta/checklist.py, com os dados do índice). */
-function lei(e: Escola, rd: Rend): HTMLElement {
+function lei(e: Escola, rd: Rend, cd: Cap): HTMLElement {
   const comRota = Boolean(e.rota?.receptoras?.length);
   const rural = e.z === "rural";
   const dif = e.d === "indígena" || e.d === "quilombola";
@@ -290,6 +313,7 @@ function lei(e: Escola, rd: Rend): HTMLElement {
     ["Distância a ser percorrida pelos alunos realocados", PL, comRota ? "pronto" : "calcular",
       comRota ? "nesta ficha, como piso" : "sem rota calculada pela malha viária pública"],
     ["Função social da escola", PL, "preencher", "na assembleia"],
+    ...itensCapacidade(e, cd),
     ...itensPercurso(e, rd),
     ["Percurso educativo: onde cada aluno continua, em que etapa, com vaga", PL, "calcular",
       "as etapas de cada escola estão na lista; a vaga real não é publicada"],
@@ -320,6 +344,17 @@ function lei(e: Escola, rd: Rend): HTMLElement {
       dif ? [" · ", h("a", { href: `#/orientacao/${e.d === "indígena" ? "D8" : "D5"}` },
         `As regras próprias das escolas ${e.d === "indígena" ? "indígenas" : "quilombolas"}`)] : null,
       " · ", h("a", { href: "#/sobre/palavras" }, "O que querem dizer LDB, PL, INEP e as outras siglas"), "."));
+}
+
+/** Infraestrutura e pessoal das receptoras (PL 3.091/2024, art. 4º, I), quando a ficha tem receptoras. */
+function itensCapacidade(e: Escola, cd: Cap): [string, string, Situacao, string][] {
+  if (!e.rota?.receptoras?.length || cd === null) return [];
+  const item = "Capacidade de infraestrutura e de pessoal das escolas que receberiam";
+  if (cd === "falhou") return [[item, PL, "calcular", "não foi possível baixar os números agora"]];
+  const com = e.rota.receptoras.some((r) => cd.escolas[String(r.c)]);
+  return [[item, PL, com ? "pronto" : "calcular", com
+    ? `nesta ficha: turmas, salas de aula em uso e docentes de cada uma (Censo ${cd.ano}); a vaga não é publicada`
+    : `as escolas da lista não têm turmas no Censo ${cd.ano}`]];
 }
 
 /** Rendimento e aprendizagem (PL 3.091/2024, art. 4º, III), quando a escola tem anos iniciais, finais ou médio. */
@@ -391,9 +426,12 @@ export async function telaFicha(main: HTMLElement, g: number, codigo: number, ma
   const p = principal(e);
   const rs = e.rota?.receptoras ?? [];
   // a ficha espera o rendimento (pedaços de ~6 KB): impressa logo depois de abrir, ela já sai inteira
-  const rd: Rend = await rendimento([e.c, ...rs.map((r) => r.c)]).catch(() => "falhou" as const);
+  const codigos = [e.c, ...rs.map((r) => r.c)];
+  const [rd, cd]: [Rend, Cap] = await Promise.all([rendimento(codigos).catch(() => "falhou" as const),
+    capacidade(codigos).catch(() => "falhou" as const)]);
   if (!vivo(g)) return;
-  const linhasPercurso = rd && rd !== "falhou" ? textoPercurso(e, rs, rd.escolas, rd.anos, rd.ano_ideb) : [];
+  const linhasPercurso = [...(cd && cd !== "falhou" ? textoCapacidade(e, rs, cd.escolas, cd.ano) : []),
+    ...(rd && rd !== "falhou" ? textoPercurso(e, rs, rd.escolas, rd.anos, rd.ano_ideb) : [])];
   const lado = h("aside", { class: "ficha-lado", "aria-label": "Mapa" });
   const extras = mais.filter((x) => b.registros.has(x) && !ligacoesDaEscola(b, e).includes(x));
   const urlPrevia = new URL(`escola/${e.c}.html`, document.baseURI).href;
@@ -412,8 +450,9 @@ export async function telaFicha(main: HTMLElement, g: number, codigo: number, ma
     receptoras(e, p),
     quemEstuda(e),
     serie(e),
+    tamanho(e, rs, cd),
     percurso(e, rs, rd),
-    lei(e, rd),
+    lei(e, rd, cd),
     verso(e),
     h("section", { class: "nao-imprime" },
       caminhos(b, "Para continuar", ligacoesDaEscola(b, e)),

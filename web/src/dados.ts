@@ -9,6 +9,7 @@
  *   retrato_rotas.json        na página do retrato
  *   rendimento/NNN.json       ~6 KB, ao abrir uma ficha (a escola e as receptoras) ou o impresso da Secretaria:
  *                             reprovação, abandono e IDEB (NNN = código INEP % pedacos_rendimento)
+ *   capacidade/NNN.json       ~4 KB, junto com o rendimento: alunos, turmas, salas em uso e docentes (mesma regra)
  *   simulacao/NNN.json        ~16 KB (até 42 KB), ao abrir o simulador de um município (NNN = linha de lugares em nomes.json
  *                             % pedacos_simulacao; dentro, municipios[linha]: os municípios vão agrupados porque 4.479
  *                             arquivos a mais faziam o deploy do Pages estourar o limite de 10 minutos)
@@ -19,6 +20,7 @@ import { type Base, validar } from "./nucleo/base";
 import type { EscolaNome } from "./nucleo/escolas";
 import { type DocFechamentos, type Fechamentos, preparar } from "./nucleo/fechamentos";
 import { type Contexto, montar } from "./nucleo/nucleo";
+import type { DocCapacidade, LinhaCap } from "./nucleo/capacidade";
 import type { DocRendimento, RendEscola } from "./nucleo/rendimento";
 import type { Escola } from "./nucleo/respostas";
 import type { EscolaSim, Municipio } from "./nucleo/simulacao";
@@ -33,6 +35,7 @@ export interface Versao {
   pedacos_tracado?: number;
   pedacos_simulacao?: number;
   pedacos_rendimento?: number;
+  pedacos_capacidade?: number;
 }
 
 /** [código da receptora, polyline da ida, pares de índices dos trechos de chão] */
@@ -146,19 +149,28 @@ export async function tracados(codigo: number): Promise<Tracado[] | null> {
 /** Reprovação, abandono e IDEB das escolas pedidas (um pedaço por resto do código, baixados juntos), ou null
  * quando esta geração dos dados não tem o arquivo. Erro de rede sobe: quem chama decide o que dizer. */
 export async function rendimento(codigos: number[]): Promise<DocRendimento | null> {
-  const v = await versao();
-  const p = v.pedacos_rendimento;
+  return porCodigo<DocRendimento, RendEscola>("rendimento", (await versao()).pedacos_rendimento, codigos);
+}
+
+/** Alunos, turmas, salas em uso e docentes das escolas pedidas, ou null quando esta geração não tem o arquivo. */
+export async function capacidade(codigos: number[]): Promise<DocCapacidade | null> {
+  return porCodigo<DocCapacidade, LinhaCap>("capacidade", (await versao()).pedacos_capacidade, codigos);
+}
+
+/** Baixa juntos os pedaços (código % p) das escolas pedidas e junta num documento só, com os metadados do pedaço. */
+async function porCodigo<D extends { escolas: Record<string, X> }, X>(pasta: string, p: number | undefined,
+  codigos: number[]): Promise<D | null> {
   if (!p) return null;
-  const nome = (c: number) => `rendimento/${String(c % p).padStart(3, "0")}.json`;
+  const nome = (c: number) => `${pasta}/${String(c % p).padStart(3, "0")}.json`;
   const docs = new Map(await Promise.all([...new Set(codigos.map(nome))].map(async (n) =>
-    [n, await arquivo<DocRendimento & { pedaco: number }>(n)] as const)));
-  const um = docs.values().next().value!;
-  const escolas: Record<string, RendEscola> = {};
+    [n, await arquivo<D & { pedaco: number }>(n)] as const)));
+  const { pedaco: _, escolas: __, ...meta } = docs.values().next().value!;
+  const escolas: Record<string, X> = {};
   for (const c of codigos) {
     const x = docs.get(nome(c))!.escolas[String(c)];
     if (x) escolas[String(c)] = x;
   }
-  return { anos: um.anos, ano_ideb: um.ano_ideb, fonte: um.fonte, escolas };
+  return { ...meta, escolas } as unknown as D;
 }
 
 /** A tabela de municípios (UF, nome) de nomes.json: o número da linha identifica o município no simulador. */

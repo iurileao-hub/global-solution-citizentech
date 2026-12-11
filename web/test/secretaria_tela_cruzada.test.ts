@@ -11,7 +11,7 @@ import { gunzipSync } from "node:zlib";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { documento, El } from "./dom_falso";
 
-vi.mock("../src/dados", () => ({ escola: async (c: number) => ESCOLAS.get(c) ?? null, nomes: async () => [], rendimento: async () => null }));
+vi.mock("../src/dados", () => ({ escola: async (c: number) => ESCOLAS.get(c) ?? null, nomes: async () => [], rendimento: async () => null, capacidade: async () => null }));
 vi.mock("../src/estado", () => ({ vivo: () => true, novaGeracao: () => 1 }));
 vi.mock("../src/telas/mapa-secretaria", async () => {
   const { El: E } = await import("./dom_falso");

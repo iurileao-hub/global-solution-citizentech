@@ -186,8 +186,10 @@ def _receptora(r: dict, origem: dict) -> str:
 
 
 def escola(base: Base, e: dict, fonte: str, data_verif: str, modelo: str = "B",
-           extras: list[str] | None = None, percurso: list[str] | None = None) -> str:
-    """`percurso`: as linhas de rendimento.texto() (reprovação, abandono e IDEB), quando o arquivo existe."""
+           extras: list[str] | None = None, percurso: list[str] | None = None,
+           capacidade: list[str] | None = None) -> str:
+    """`percurso`: as linhas de rendimento.texto() (reprovação, abandono e IDEB); `capacidade`: as de
+    capacidade.texto() (alunos, turmas, salas e docentes das receptoras). Cada uma quando o arquivo existe."""
     local = "rural" if e["z"] == "rural" else "urbana, mas a maioria dos alunos mora na zona rural"
     etapas = "; ".join(f"{ETAPA[k]}: {v}" for k, v in e["e"].items()) or (
         "nenhum da creche ao ensino médio regular; podem ser de EJA ou de educação profissional" if e["t"]
@@ -225,10 +227,11 @@ def escola(base: Base, e: dict, fonte: str, data_verif: str, modelo: str = "B",
     else:
         linhas.append(_par("A distância até as escolas que poderiam receber os alunos ainda não foi calculada para "
                            "esta escola. Não vou estimar um número sem base."))
-    if percurso:
-        linhas.append(_par(percurso[0]))
-        linhas += [textwrap.fill(x[4:], LARGURA, initial_indent="  - ", subsequent_indent="    ") for x in percurso[1:-1]]
-        linhas.append(_par(percurso[-1]))
+    for bloco in (capacidade, percurso):
+        if bloco:  # cabeçalho, um item por escola ou etapa, aviso
+            linhas.append(_par(bloco[0]))
+            linhas += [textwrap.fill(x[4:], LARGURA, initial_indent="  - ", subsequent_indent="    ") for x in bloco[1:-1]]
+            linhas.append(_par(bloco[-1]))
     linhas.append(_par(f"Fonte: {fonte} (dados baixados em {_data(data_verif)})."))
     if modelo == "B":
         lig = base.ligacoes_escola

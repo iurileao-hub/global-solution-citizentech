@@ -10,7 +10,8 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { documento, El } from "./dom_falso";
 
 vi.mock("../src/dados", () => ({ escola: async (c: number) => ESCOLAS.get(c) ?? null, nomes: async () => [],
-  rendimento: async () => { if (REND === "erro") throw new Error("sem sinal"); return REND; } }));
+  rendimento: async () => { if (REND === "erro") throw new Error("sem sinal"); return REND; },
+  capacidade: async () => { if (CAP === "erro") throw new Error("sem sinal"); return CAP; } }));
 vi.mock("../src/estado", () => ({ vivo: () => true, novaGeracao: () => 1 }));
 vi.mock("../src/telas/mapa-secretaria", async () => {
   const { El: E } = await import("./dom_falso");
@@ -21,6 +22,8 @@ type P = [number, number];
 const ESCOLAS = new Map<number, unknown>();
 /** O que rendimento() devolve: null (dados sem o arquivo), o documento, ou "erro" (sem internet). */
 let REND: unknown = null;
+/** O mesmo para capacidade(). */
+let CAP: unknown = null;
 const COORD: Record<string, Record<string, P>> = { "35": {}, "32": {}, "29": {} };
 function escola(c: number, m: string, uf: string, p: P, receptoras: { c: number; n: string; p: P }[]) {
   COORD[String(Math.floor(c / 1e6))][String(c)] = p;
@@ -376,5 +379,40 @@ describe("R. reprovação, abandono e IDEB no impresso (PL 3.091/2024, art. 4º,
     botao("Calcular as distâncias").click();
     await soltar();
     expect(impresso()).not.toContain("Reprovação, abandono e IDEB");
+  });
+});
+
+describe("C. turmas, salas e docentes no impresso (PL 3.091/2024, art. 4º, I)", () => {
+  it("a escola e o destino, com as crianças DA LISTA chegando: média de hoje e com elas, e turmas a mais", async () => {
+    CAP = { ano: 2025, fonte: "Censo", escolas: { "35000008": [30, 2, 2, 3], "35000095": [250, 10, 8, 14] } };
+    await abrir(35000008, lista(6));
+    botao("Calcular as distâncias").click();
+    await soltar();
+    const p = impresso();
+    expect(p).toContain("Turmas, salas e docentes, pelo Censo Escolar");
+    expect(p).toContain("as 6 crianças desta lista");
+    expect(p).toContain("250 em 10");
+    expect(p).toContain("25,0 → 25,6");   // (250 + 6) / 10
+    expect(p).toContain("Vaga, turno e o limite de alunos por turma");
+    const linhas = main.querySelector(".sec-papel")!.querySelector(".capacidade")!.querySelectorAll("tr");
+    expect(linhas.at(-1)!.textContent.endsWith("1")).toBe(true); // 6 crianças em turmas de 25: 1 turma a mais
+    CAP = null;
+  });
+
+  it("sem internet na hora de baixar: diz o que faltou", async () => {
+    CAP = "erro";
+    await abrir(35000008, lista(6));
+    botao("Calcular as distâncias").click();
+    await soltar();
+    expect(impresso()).toContain("Turmas, salas e docentes");
+    expect(impresso()).toContain("Não foi possível baixar estes números no cálculo");
+    CAP = null;
+  });
+
+  it("dados sem o arquivo de capacidade: a seção não aparece", async () => {
+    await abrir(35000008, lista(6));
+    botao("Calcular as distâncias").click();
+    await soltar();
+    expect(impresso()).not.toContain("Turmas, salas e docentes");
   });
 });

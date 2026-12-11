@@ -12,7 +12,8 @@
  *   - o computador acha e ela confirma; o que está em dúvida vira uma fila, uma criança por vez.
  */
 
-import { escola as baixarEscola, nomes, rendimento } from "../dados";
+import { capacidade, escola as baixarEscola, nomes, rendimento } from "../dados";
+import { AVISO_CAP, type DocCapacidade, type LinhaQuadro } from "../nucleo/capacidade";
 import { h, trocar } from "../dom";
 import { vivo } from "../estado";
 import { ETAPA_ROTULO, horas, km, listaPt, mil, nomeLegivel, ordenarEtapas, plural, UF_NOME } from "../formato";
@@ -31,7 +32,7 @@ import {
   type Achada, aumento, buscarEscolas, caixa, type DocNomes, type EscolaDaUf, lerNomes, longeDaEscola, MIN_GRUPO, type Medidas, type Ponto, ROTULO_FAIXA, resumir,
   type Resumo,
 } from "../nucleo/secretaria";
-import { carregando, tabelaPercurso } from "./componentes";
+import { carregando, tabelaCapacidade, tabelaPercurso } from "./componentes";
 import { type Desenho, MapaSecretaria, type Marca } from "./mapa-secretaria";
 
 const MAX_RECEPTORAS = 3;
@@ -201,6 +202,8 @@ interface Estado {
   medidasDestinos: number[];
   /** Reprovação, abandono e IDEB da escola e dos destinos do último cálculo (null: dados sem o arquivo). */
   medidasRendimento: DocRendimento | null | "falhou";
+  /** Alunos, turmas, salas e docentes da escola e dos destinos do último cálculo (null: dados sem o arquivo). */
+  medidasCapacidade: DocCapacidade | null | "falhou";
   /** As medidas foram calculadas com outras casas ou outros destinos: o resultado na tela está velho. */
   velho: boolean;
   calculando: string | null;
@@ -285,7 +288,7 @@ export async function telaSecretaria(main: HTMLElement, g: number, codigo: numbe
   if (!vivo(g)) return;
   const p = principal(e);
   S = { escola: e, ponto, destinos, escolhidas: p ? [p.c] : [], buscaDestino: "", arquivo: null, marcadas: new Set(), casas: null,
-    filtro: "conferir", procurando: null, erroLugares: false, desfazer: null, selecionada: null, area: null, medidas: null, medidasDestinos: [], medidasRendimento: null, velho: false, calculando: null, erroCalculo: null, geracao: 0, limite: 300, guardadas: new Map() };
+    filtro: "conferir", procurando: null, erroLugares: false, desfazer: null, selecionada: null, area: null, medidas: null, medidasDestinos: [], medidasRendimento: null, medidasCapacidade: null, velho: false, calculando: null, erroCalculo: null, geracao: 0, limite: 300, guardadas: new Map() };
   mapa = new MapaSecretaria(marcarAqui, cancelarMarcacao);
   raiz = h("article", { class: "secretaria" });
   trocar(main, raiz);
@@ -1059,13 +1062,16 @@ async function calcular(s: Estado): Promise<void> {
     const depois: Rota[][] = [];
     for (const d of destinos) depois.push(await de(d.p!));
     // números públicos das escolas (não dependem da lista): sem internet agora, o resto do impresso sai assim mesmo
-    const rd = await rendimento([s.escola.c, ...destinos.map((d) => d.r.c)]).catch(() => "falhou" as const);
+    const codigos = [s.escola.c, ...destinos.map((d) => d.r.c)];
+    const [rd, cd] = await Promise.all([rendimento(codigos).catch(() => "falhou" as const),
+      capacidade(codigos).catch(() => "falhou" as const)]);
     if (S !== s) return;
     const porCasa = new Map<Casa, Medidas>();
     casas.forEach((k, j) => porCasa.set(k, { hoje: hoje[j], depois: depois.map((r) => r[j]) }));
     s.medidas = (s.casas ?? []).map((k) => porCasa.get(k) ?? (null as unknown as Medidas));
     s.medidasDestinos = destinos.map((d) => d.r.c);
     s.medidasRendimento = rd;
+    s.medidasCapacidade = cd;
     s.velho = s.geracao !== geracao;
     s.calculando = null;
     anunciar(s.velho ? "Você mudou a lista durante o cálculo: calcule de novo para ver o resultado."
@@ -1190,6 +1196,7 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
           h("td", null, mil(chaoHoje)), ...chaoDepois.map((c) => h("td", null, mil(c)))),
         linhaTempo("Com mais de 1 hora de ônibus por dia", 60),
         linhaTempo("Com mais de 2 horas de ônibus por dia", 120)))),
+    capacidadePapel(e, destinos, n, s.medidasCapacidade),
     percursoPapel(e, destinos, s.medidasRendimento),
     h("p", { class: "sec-papel-metodo" }, "Como foi medido: o caminho mais rápido pelo mapa de estradas do OpenStreetMap " +
       "(colaboradores do OpenStreetMap), da estrada mais perto da casa à estrada mais perto da escola, ida e volta. É a base " +
@@ -1205,6 +1212,26 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
 
 /** Percurso do aluno (PL 3.091/2024, art. 4º, III) no impresso: os números públicos da escola e dos destinos, por
  * etapa, como na ficha. Não usa a lista de alunos. */
+/** O tamanho da escola e dos destinos (PL 3.091/2024, art. 4º, I), com as crianças DESTA lista chegando a cada
+ * destino: aqui a Secretaria sabe quantas são, e a conta não precisa das etapas do Censo. */
+function capacidadePapel(e: Escola, destinos: Destino[], n: number, cd: DocCapacidade | null | "falhou"): HTMLElement | null {
+  if (cd === null || !destinos.length) return null;
+  const titulo = h("h4", null, "Turmas, salas e docentes, pelo Censo Escolar");
+  if (cd === "falhou") {
+    return h("div", { class: "sec-capacidade" }, titulo, h("p", null, "Não foi possível baixar estes números no cálculo. " +
+      "Com internet, calcule de novo."));
+  }
+  const linhas: LinhaQuadro<Destino>[] = [{ escola: null, c: e.c, n: e.n, cap: cd.escolas[String(e.c)], chegam: 0, etapas: [] },
+    ...destinos.map((d) => ({ escola: d, c: d.r.c, n: d.r.n, cap: cd.escolas[String(d.r.c)], chegam: n, etapas: [] }))];
+  return h("div", { class: "sec-capacidade" }, titulo,
+    h("p", null, `Alunos e turmas da creche ao ensino médio, salas de aula em uso e docentes de cada escola (${cd.ano}), ` +
+      `e o que muda se as ${mil(n)} crianças desta lista forem todas para a mesma escola de destino. A última coluna diz ` +
+      "quantas turmas a mais seriam precisas para a média de alunos por turma ficar como é hoje."),
+    tabelaCapacidade(linhas, cd.ano, (d) => `(${destinos.indexOf(d) + 1}) ${nomeEscola(d.r.n)}`, nomeEscola(e.n),
+      "Chegariam desta lista"),
+    h("p", { class: "sec-papel-metodo" }, AVISO_CAP));
+}
+
 function percursoPapel(e: Escola, destinos: Destino[], rd: DocRendimento | null | "falhou"): HTMLElement | null {
   if (rd === null || !(["anos_iniciais", "anos_finais", "medio"] as const).some((x) => e.e[x])) return null;
   const titulo = h("h4", null, "Reprovação, abandono e IDEB, pelo INEP");
