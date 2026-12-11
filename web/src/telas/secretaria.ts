@@ -5,7 +5,7 @@
  *   #/secretaria/<código>   os cinco passos: a escola, a lista, onde as crianças moram, para qual escola iriam, o
  *                           resultado (faixas para o processo; a lista por criança, só na tela e num arquivo dela)
  *
- * Desenho: docs/spikes/2026-12-10-secretaria/jornada.md (fora do git). Quem usa é a técnica da Secretaria
+ * Quem usa é a técnica da Secretaria
  * municipal, com a planilha que ela tem, num computador muitas vezes compartilhado. Por isso:
  *   - a planilha é lida aqui e não sai do computador; o mapa usa a malha baixada, sem servidor de mapa;
  *   - nada fica guardado no navegador: para continuar outro dia, "Salvar o trabalho" baixa um arquivo;
@@ -1108,7 +1108,7 @@ function resultado(s: Estado): HTMLElement {
     tabelaCriancas(s, idx, destinos));
 }
 
-/** O que vai para o processo: só faixas, sem pontos e sem máximo. Contagens exatas (Iúri, 10/12: o documento é da
+/** O que vai para o processo: só faixas, sem pontos e sem máximo. Contagens exatas (o documento é da
  * Secretaria, no processo dela; a supressão "menos de 5" era desfazível por subtração do total). */
 /** A frase no lugar da mediana quando há poucas crianças com rota na coluna. */
 function poucas(comRota: number, total: number): string {

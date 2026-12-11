@@ -1,7 +1,7 @@
 /**
  * O TEXTO de cada resposta, igual ao do terminal (src/assistente/respostas.py, modelo B). Serve ao contrato
  * (data/regressao_web.json confere palavra por palavra) e ao botão "Copiar texto", para colar no WhatsApp.
- * A tela não usa este texto: monta o HTML a partir dos mesmos dados (src/app/).
+ * A tela não usa este texto: monta o HTML a partir dos mesmos dados (web/src/telas/).
  */
 
 import type { Base, Registro } from "./base";
@@ -111,7 +111,7 @@ export function avisoRota(rota: Rota, e: Escola): string {
   }
   if (rota.motivo === "origem_longe" && rota.acesso_km != null && (rota.aviso ?? "").startsWith("A escola fica a")) {
     // o texto gravado dizia "da estrada mapeada mais próxima", mas a malha guarda só a maior parte ligada da rede: em
-    // ~4 de 10 fichas há estrada local mais perto (revisão de 10/12). Refeito aqui até o próximo pré-cálculo.
+    // ~4 de 10 fichas há estrada local mais perto. Refeito aqui até o próximo pré-cálculo.
     const acesso = rota.acesso_km.toFixed(1).replace(".", ",");
     return `No OpenStreetMap, a escola fica a ${acesso} km da rede de estradas que chega às outras escolas; pode ` +
       "haver estrada local mais perto, sem ligação com essa rede. Por isso não há rota por estrada calculada.";

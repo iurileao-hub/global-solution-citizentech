@@ -12,7 +12,7 @@ das casas do nome (ou o maior, se nenhum passar). Nome com um núcleo localiza; 
 
 Este módulo é a REFERÊNCIA do localizador do navegador (web/src/nucleo/lugares.ts): `achar` lê o índice no
 formato exportado (o mesmo JSON que o site publica), e o contrato (scripts/exportar_contrato_lugares.py) prende
-os dois. Desenho e medição: spike de 10/12 (geocodificacao_cnefe.py, fora do git): nas escolas do campo de 6 UFs,
+os dois. Medição: nas escolas do campo de 6 UFs,
 70-75% a até 3 km no Nordeste e no ES, ~40% no Norte, onde endereço é rio.
 """
 from __future__ import annotations
@@ -186,7 +186,7 @@ class Indice:
 
 
 # número solto (da casa, do lote, "KM 12") sai da consulta; o número da RODOVIA fica: "ES 379" e "ES 181" são
-# estradas diferentes, e sem o número as duas viravam "RODOVIA ES" (revisão de 10/12)
+# estradas diferentes, e sem o número as duas viravam "RODOVIA ES"
 _B, _E = r"(?<![A-Za-z0-9_])", r"(?![A-Za-z0-9_])"  # o \b do JavaScript (só ASCII)
 TODO_NUMERO = re.compile(r"\b(SN|S N|KM \d+|N \d+|\d+)\b")
 # nome de rodovia ("ES 181", "BR 364", "RODOVIA 262"): sem o número do endereço, o "nome parecido" não pode cair nele
@@ -204,7 +204,7 @@ def candidatos(endereco: str, municipio: str = "", rodovia: bool = False) -> lis
     número nenhum. Com rodovia=True, só os que mudam quando o número da rodovia fica ("RODOVIA ES 379"): a reserva
     de achar(), para quando nada mais foi achado."""
     # igual ao TypeScript, que é o que roda na página: lá o \b e o \d são só ASCII ("S/Nº": o "º" não é letra para o
-    # \b do JavaScript, é para o do Python) e o "." não atravessa quebra de linha nenhuma (revisão de 10/12)
+    # \b do JavaScript, é para o do Python) e o "." não atravessa quebra de linha nenhuma
     s = re.sub(r"[\r\n\u2028\u2029\u0085]", " ", endereco)
     s = re.sub(r"[0-9]{5}-?[0-9]{3}.*$", "", s)  # do CEP em diante: CEP, município, UF
     # o número da casa sai ANTES de normalizar: senão "nº 12" vira "N 12" e o N vira "NOSSA" (de "N. Sra.")
@@ -234,7 +234,7 @@ def achar(ix: Indice, endereco: str) -> tuple[list[tuple[float, float, int]], st
 
     Duas passadas: primeiro os nomes sem número nenhum; se nada, a rodovia com o número ("ES 379"). A rodovia vem
     por último porque é comprida: "BR 364 + Cidade Jardim" cai num trecho da estrada, e o centro do lugar fica mais
-    perto da casa (medido em 37.832 endereços de escola, revisão de 10/12)."""
+    perto da casa (medido em 37.832 endereços de escola)."""
     r = _achar(ix, candidatos(endereco, ix.municipio), rodovia=False)
     if r[1] == "não achado":
         extra = candidatos(endereco, ix.municipio, rodovia=True)

@@ -19,7 +19,7 @@ centenas de nós, quase todos em linha reta uns com os outros: guardar todos ser
 
 O traçado começa na coordenada da escola de origem e termina na da receptora (os trechos escola-estrada,
 de até 1 km, entram como segmento reto, sem chão), então o mapa sabe onde pôr os dois marcadores.
-Só biblioteca padrão: o navegador refaz a decodificação, e tests/test_tracado.py confere a ida e volta.
+Só biblioteca padrão: o navegador refaz a decodificação, e a suíte de testes Python confere a ida e volta.
 """
 
 from __future__ import annotations

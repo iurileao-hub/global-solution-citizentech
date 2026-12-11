@@ -11,7 +11,7 @@ O que vai para cada pergunta:
     então o contrato compara as palavras, não a diagramação.
 Mais as buscas de escola por nome e código (a caixa de busca da web), com a lista completa de códigos.
 
-"insumos" guarda o hash dos arquivos de dados: tests/test_regressao.py refaz tudo em memória e falha se o arquivo
+"insumos" guarda o hash dos arquivos de dados: a suíte de testes Python refaz tudo em memória e falha se o arquivo
 ficou velho (base, números de fechamento ou índice mudaram e ninguém regenerou). Depois do `fundir` das rotas, as
 respostas de escola mudam (a ficha passa a listar receptoras): é só rodar este script de novo.
 

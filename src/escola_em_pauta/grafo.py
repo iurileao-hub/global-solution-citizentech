@@ -271,7 +271,7 @@ def _maior_componente(adj: dict[int, list]) -> set[int]:
     return maior
 
 
-FONTE_PADRAO = "geofabrik"  # decisão de 04/11/2026: o Overpass público cai e não pode derrubar a apresentação
+FONTE_PADRAO = "geofabrik"  # o Overpass público cai e não pode derrubar o site
 
 
 def arquivo_da_malha(sul: float, oeste: float, norte: float, leste: float, cache: Path = CACHE_OSM,

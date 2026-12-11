@@ -151,7 +151,7 @@ def aviso_rota(rota: dict, e: dict) -> str:
                 "receptoras usa: não há receptoras a calcular.")
     if rota.get("motivo") == "origem_longe" and rota.get("acesso_km") is not None and (rota.get("aviso") or "").startswith("A escola fica a"):
         # o texto gravado no pré-cálculo dizia "da estrada mapeada mais próxima", mas a malha só guarda a maior parte
-        # ligada da rede: em ~4 de 10 fichas há estrada local mais perto (revisão de 10/12). Refeito aqui até o
+        # ligada da rede: em ~4 de 10 fichas há estrada local mais perto. Refeito aqui até o
         # próximo pré-cálculo gravar o texto novo.
         acesso = f"{rota['acesso_km']:.1f}".replace(".", ",")
         return (f"No OpenStreetMap, a escola fica a {acesso} km da rede de estradas que chega às outras escolas; pode "

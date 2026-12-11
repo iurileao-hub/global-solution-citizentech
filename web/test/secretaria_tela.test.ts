@@ -1,6 +1,6 @@
 /**
- * A tela do modo Secretaria de ponta a ponta, com DOM, Worker e rede de mentira: os cenários da revisão final de
- * 10/12/2026 (Fable e Codex), cada um com o que a técnica da Secretaria LÊ na tela, no impresso e no arquivo.
+ * A tela do modo Secretaria de ponta a ponta, com DOM, Worker e rede de mentira: os cenários da revisão
+ * final, cada um com o que a técnica da Secretaria LÊ na tela, no impresso e no arquivo.
  * A "estrada" de mentira: km por dia = 1000 x a diferença de latitude entre a escola e a casa (0,01 grau = 10 km);
  * minutos = 2 x km. Assim cada criança tem um número próprio e dá para ver quando ele vai parar em outra.
  */
@@ -309,7 +309,7 @@ describe("C. o trabalho da técnica não se perde nem engana", () => {
   });
 });
 
-describe("D. leitura cruzada do Codex (10/12)", () => {
+describe("D. cenários de borda", () => {
   it("outra planilha, mesma linha e mesmo endereço: não herda o 'deixar de fora' da anterior", async () => {
     await abrir(35000015, "Matrícula;Endereço;Latitude;Longitude\nM1;Estrada A;-24.53;-48.11\n");
     botao("Todas (1)").click();

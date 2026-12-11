@@ -2,7 +2,7 @@
  * Capacidade das escolas que receberiam (PL 3.091/2024, art. 4º, I): alunos, turmas, salas em uso e docentes.
  * Espelho de src/assistente/capacidade.py: as mesmas contas e o mesmo texto, presos por data/contrato_capacidade.
  *
- * Regras (as do Python; Iúri, 11/12/2026): a escola inteira, não cada etapa (a turma multisseriada junta etapas);
+ * Regras (as do Python): a escola inteira, não cada etapa (a turma multisseriada junta etapas);
  * a média por turma hoje e com as crianças desta escola, e as turmas a mais que manteriam a média de hoje; sem
  * veredito, porque vaga, turno e o limite de alunos por turma não são públicos. Só contas inteiras.
  */

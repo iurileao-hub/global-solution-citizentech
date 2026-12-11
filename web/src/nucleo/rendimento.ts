@@ -3,7 +3,7 @@
  * Espelho de src/assistente/rendimento.py: as mesmas contas e o mesmo texto, presos por data/contrato_rendimento.
  *
  * Regras de texto (as do Python): conta crianças, com a porcentagem ao lado; a conta é aproximada e diz isso; taxa
- * acima de zero nunca vira "nenhuma"; compara só a MESMA etapa; não dá veredito (Iúri, 11/12/2026).
+ * acima de zero nunca vira "nenhuma"; compara só a MESMA etapa; não dá veredito.
  */
 
 /** [matrículas somadas, reprovações, abandonos, anos somados, IDEB ou null] */

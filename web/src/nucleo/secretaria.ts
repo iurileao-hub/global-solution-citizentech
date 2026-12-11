@@ -70,7 +70,7 @@ export function resumir(valores: readonly (number | null)[]): Resumo {
 }
 
 /**
- * O impresso traz faixas com contagem exata e nunca o máximo (Iúri, 10/12: o documento é da Secretaria, no processo
+ * O impresso traz faixas com contagem exata e nunca o máximo (o documento é da Secretaria, no processo
  * dela; a antiga supressão "menos de 5" era desfazível por subtração do total). Abaixo de MIN_GRUPO crianças, não
  * traz mediana nem quartis: com tão poucas, uma criança a mais ou a menos muda a "metade".
  */

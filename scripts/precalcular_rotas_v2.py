@@ -18,7 +18,7 @@ MESMA mecânica da primeira passada (precalcular_rotas.rodar_uf): planejamento p
 uma passada no PBF por lote de células, cache das malhas em dados/processados/osm_celulas/, uma linha
 por escola gravada com fsync, retomada de onde parou. Os km/min/chão de cada receptora saem do MESMO
 Dijkstra (rota.pisos), então batem com os da primeira passada quando o grafo é o mesmo
-(tests/test_tracado.py confere). O grafo pode ser um pouco MAIOR aqui (a área inclui as 20 candidatas,
+(a suíte de testes Python confere). O grafo pode ser um pouco MAIOR aqui (a área inclui as 20 candidatas,
 não 12), e num grafo maior a rota só pode ficar igual ou mais curta.
 
 Por que não chamar diagnosticar()? Ele monta a ficha inteira (série, tendência, checklist) e, para cada

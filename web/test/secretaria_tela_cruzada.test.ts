@@ -1,8 +1,8 @@
 // @vitest-environment node
-/** Leitura cruzada do Fable (revisão de 10/12/2026): a tela do modo Secretaria, já com o comportamento certo. */
+/** Mais cenários: a tela do modo Secretaria, já com o comportamento certo. */
 /**
- * A tela do modo Secretaria de ponta a ponta, com DOM, Worker e rede de mentira: os cenários da revisão final de
- * 10/12/2026 (Fable e Codex), cada um com o que a técnica da Secretaria LÊ na tela, no impresso e no arquivo.
+ * A tela do modo Secretaria de ponta a ponta, com DOM, Worker e rede de mentira: os cenários da revisão
+ * final, cada um com o que a técnica da Secretaria LÊ na tela, no impresso e no arquivo.
  * A "estrada" de mentira: km por dia = 1000 x a diferença de latitude entre a escola e a casa (0,01 grau = 10 km);
  * minutos = 2 x km. Assim cada criança tem um número próprio e dá para ver quando ele vai parar em outra.
  */
@@ -87,7 +87,7 @@ async function rede(url: string): Promise<Response> {
 }
 
 
-// ---- escolas e rede destes cenários (revisão Fable 2) ----
+// ---- escolas e rede destes cenários ----
 for (const c of [35000021, 35000022, 35000023, 35000024, 35000025, 35000026, 35000027, 35000028, 35000029]) escola(c, "Eldorado", "SP", [-24.52, -48.11], []);
 escola(29000002, "Ibipitanga", "BA", [-12.88, -42.49], []);
 escola(32000002, "Muniz Freire", "ES", [-20.39, -41.42], []);

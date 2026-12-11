@@ -1,5 +1,5 @@
 // @vitest-environment node
-/** web/public/sw.js num ambiente de mentira (leitura cruzada do Fable, revisão de 10/12/2026). */
+/** web/public/sw.js num ambiente de mentira. */
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";

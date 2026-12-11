@@ -188,7 +188,7 @@ const valor = (l: string[], i: number | null): string | null => {
 
 /** As crianças da aba, só com o que o mapa manda ler. Toda linha com algum conteúdo depois do cabeçalho é uma
  * criança, mesmo sem endereço nem coordenada: ela aparece como "sem localização" e o impresso a conta entre as que
- * ficaram de fora, em vez de sumir na leitura (revisão de 10/12). `numeros` é o número de cada linha na planilha. */
+ * ficaram de fora, em vez de sumir na leitura. `numeros` é o número de cada linha na planilha. */
 export function extrair(linhas: string[][], mapa: Mapa, numeros?: readonly number[]): Crianca[] {
   const saida: Crianca[] = [];
   for (let i = mapa.cabecalho + 1; i < linhas.length; i++) {

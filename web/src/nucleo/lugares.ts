@@ -112,7 +112,7 @@ export class IndiceLugares {
 }
 
 /** Número solto (da casa, do lote, "KM 12") sai da consulta; o da RODOVIA fica: "ES 379" e "ES 181" são estradas
- * diferentes, e sem o número as duas viravam "RODOVIA ES" (revisão de 10/12). */
+ * diferentes, e sem o número as duas viravam "RODOVIA ES". */
 const TODO_NUMERO = /\b(SN|S N|KM \d+|N \d+|\d+)\b/g;
 /** Nome de rodovia ("ES 181", "BR 364", "RODOVIA 262"): sem o número do endereço, o "nome parecido" não cai nele. */
 const RODOVIA = /\b(?:AC|AL|AM|AP|BA|BR|CE|DF|ES|GO|MA|MG|MS|MT|PA|PB|PE|PI|PR|RJ|RN|RO|RR|RS|SC|SE|SP|TO|RODOVIA) \d+\b/;

@@ -4,7 +4,7 @@ web/test/lugares.test.ts confere que web/src/nucleo/lugares.ts acha os MESMOS po
 src/escola_em_pauta/lugares.py, sobre o mesmo índice publicado.
 
 Endereços dos casos: (1) os das escolas do município no Catálogo de Escolas do INEP (públicos); (2) montados com
-nomes de lugar dos domicílios do CNEFE (liberado por Iúri em 10/12 para teste), como uma Secretaria escreveria:
+nomes de lugar dos domicílios do CNEFE, como uma Secretaria escreveria:
 com abreviação, minúscula e acento, erro de digitação, separadores diferentes, só a localidade, lixo.
 Nenhum endereço é de criança. Uso: python scripts/exportar_contrato_lugares.py
 """

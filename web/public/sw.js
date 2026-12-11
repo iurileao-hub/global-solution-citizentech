@@ -12,7 +12,7 @@
  */
 const VERSAO = "__VERSAO__"; // trocado pelo scripts/montar_site.mjs a cada build
 // O armazenamento de cache é do DOMÍNIO (iurileao-hub.github.io), dividido com os outros sites do Pages da mesma
-// conta: todo nome leva o prefixo do projeto, e o service worker só lê e só apaga os seus (revisão de 10/12).
+// conta: todo nome leva o prefixo do projeto, e o service worker só lê e só apaga os seus.
 const PREFIXO = "escola-em-pauta-";
 const CASCA = PREFIXO + "casca-" + VERSAO;
 const DADOS = PREFIXO + "dados";

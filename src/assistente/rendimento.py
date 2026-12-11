@@ -8,7 +8,7 @@ Regras de texto:
 - a conta é aproximada (taxa do INEP × matrícula do Censo) e diz isso; taxa acima de zero nunca vira "nenhuma";
 - compara só a MESMA etapa: anos finais reprovam mais que anos iniciais, e somar as etapas de cada escola
   compararia coisas diferentes;
-- não dá veredito (decisão de Iúri, 11/12/2026): os números lado a lado, e o aviso de que aprovação não mede
+- não dá veredito: os números lado a lado, e o aviso de que aprovação não mede
   aprendizagem e de que a falta de IDEB não é resultado ruim.
 """
 

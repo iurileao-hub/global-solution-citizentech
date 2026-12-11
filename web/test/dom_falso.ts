@@ -1,4 +1,4 @@
-/** Um DOM de mentira, o mínimo para a tela do modo Secretaria rodar no vitest sem jsdom (revisão de 10/12). Não é teste. */
+/** Um DOM de mentira, o mínimo para a tela do modo Secretaria rodar no vitest sem jsdom. Não é teste. */
 type Ouvinte = (ev: Record<string, unknown>) => void;
 
 export class El {

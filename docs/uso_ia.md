@@ -23,7 +23,7 @@ O projeto foi desenvolvido com o **Claude Code** (Anthropic, modelos da família
 
 ## Validação crítica: o que a conferência pegou
 
-Toda afirmação jurídica da base foi conferida no texto oficial, com o trecho literal registrado (`docs/pesquisa/base-fontes-verificadas.md`, mantido fora do repositório público por ser material de trabalho). A conferência mudou a base em pontos que um rascunho de memória teria errado:
+Toda afirmação jurídica da base foi conferida no texto oficial, com o trecho literal registrado. A conferência mudou a base em pontos que um rascunho de memória teria errado:
 
 - **Alimentação escolar:** o mínimo de compra da agricultura familiar é 45% desde 01/01/2026 (Lei 15.226/2025). A própria página do FNDE ainda dizia 30%.
 - **Nucleação dos anos iniciais:** a Resolução CNE/CEB 2/2008 admite, em caráter excepcional, nucleação dentro do campo. O rascunho dizia que a regra era absoluta.

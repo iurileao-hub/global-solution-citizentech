@@ -1,5 +1,5 @@
 /**
- * Planilhas estranhas que uma Secretaria de verdade manda (revisão final de 10/12/2026, cenários do Codex): cada uma
+ * Planilhas estranhas que uma Secretaria de verdade manda: cada uma
  * já fez uma criança sumir, mudar de coluna ou ganhar o número de linha errado. Dados fictícios.
  */
 // @vitest-environment node

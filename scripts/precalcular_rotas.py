@@ -1,4 +1,4 @@
-"""Pré-cálculo das rotas de todas as escolas do campo (etapa 4 do plano de 05/11/2026).
+"""Pré-cálculo das rotas de todas as escolas do campo .
 
 POR QUE PRÉ-CALCULAR
 Calcular a rota de uma escola "na hora", com a malha fora do cache, custou 107 s e 4,6 GB de RAM
@@ -66,8 +66,8 @@ CELULAS_POR_LOTE = 60  # ES inteiro em 05/11: pico de 2,4 GB de RAM com 60 por l
 MAX_RECEPTORAS = 4  # no resumo; a ficha completa (site/servidor) continua mostrando até 6
 ESQUEMA_ROTA = 1
 
-# UFs em que a falta de rota por estrada é, na maior parte, sinal de transporte FLUVIAL. PROPOSTA
-# medida em 05/11/2026 (amostras sorteadas, semente 7), a confirmar por Iúri:
+# UFs em que a falta de rota por estrada é, na maior parte, sinal de transporte FLUVIAL. Medida em
+# 05/11/2026 (amostras sorteadas, semente 7):
 #   sem rota por estrada: AM 14/15, PA 8/15, AP 3/10 | AC 2/10, RO 2/10, TO 1/10, RR 0/10
 #   controles: MA 2/15, BA 1/15, ES 1/928 (o estado inteiro)
 # Critério: UF com 30% ou mais da amostra sem rota. Abaixo disso a taxa se parece com a dos controles,
@@ -76,7 +76,7 @@ ESQUEMA_ROTA = 1
 UFS_FLUVIAIS = frozenset({"AM", "PA", "AP"})
 
 AVISOS = {
-    # a malha guarda só a maior parte ligada da rede: estrada local solta, mais perto, não conta (revisão de 10/12)
+    # a malha guarda só a maior parte ligada da rede: estrada local solta, mais perto, não conta
     "origem_longe": "No OpenStreetMap, a escola fica a {acesso} km da rede de estradas que chega às outras escolas; "
                     "pode haver estrada local mais perto, sem ligação com essa rede. Por isso não há rota "
                     "por estrada calculada.",

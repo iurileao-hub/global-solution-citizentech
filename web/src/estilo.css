@@ -643,7 +643,7 @@ svg[data-fundo="relevo"] .p-norte, svg[data-fundo="satelite"] .p-norte { stroke:
   .s-quem { grid-column: 1; grid-row: 3; }
   .s-serie { grid-column: 2; grid-row: 3; }
   .verso { grid-column: 1 / -1; grid-row: 4; break-before: page; }
-  /* duas folhas frente e verso (Iúri, 11/12/2026): a página 2 é toda da comunidade; a lista da lei abre a página 3
+  /* duas folhas frente e verso: a página 2 é toda da comunidade; a lista da lei abre a página 3
      e o anexo técnico (o tamanho das receptoras e o percurso) vem depois dela */
   .s-capacidade { grid-column: 1 / -1; grid-row: 6; }
   .s-percurso { grid-column: 1 / -1; grid-row: 7; }

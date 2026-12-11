@@ -4,7 +4,7 @@ Persona: Seu Valdir, 49 anos, motorista terceirizado de ônibus escolar no sert�
 
 Data: 05/11/2026. Sessão tmux: `u3-motorista`.
 
-> **Aviso sobre a validade da sessão.** Nos primeiros minutos entraram na minha tela coisas que eu não digitei (ver a seção do avaliador). A causa foi um script auxiliar meu, com nome genérico (`s.sh`), na pasta temporária que os outros testadores também usam: os scripts se sobrescreveram e por um tempo eu mandei comandos para a sessão de outro testador, e ele para a minha. Depois troquei para um script com nome único e **refiz as tarefas 2, 3, 4, 5 e 6 na minha própria sessão**. Os números abaixo vêm da sessão limpa. A tarefa 1 tinha sido feita antes da troca; o texto bate exatamente com o D1 que apareceu depois na sessão limpa.
+> **Aviso sobre a validade da sessão.** Nos primeiros minutos entraram na minha tela coisas que eu não digitei (ver a seção do avaliador). A causa foi um script auxiliar meu, com nome genérico, na pasta temporária que os outros testadores também usam: os scripts se sobrescreveram e por um tempo eu mandei comandos para a sessão de outro testador, e ele para a minha. Depois troquei para um script com nome único e **refiz as tarefas 2, 3, 4, 5 e 6 na minha própria sessão**. Os números abaixo vêm da sessão limpa. A tarefa 1 tinha sido feita antes da troca; o texto bate exatamente com o D1 que apareceu depois na sessão limpa.
 
 ## Tarefas
 
@@ -36,7 +36,7 @@ Data: 05/11/2026. Sessão tmux: `u3-motorista`.
 
 ## Observações do avaliador (fora da persona)
 
-**Algo entrou na sessão sem eu digitar? Sim, mas a culpa foi do método do teste, não do programa.** Na primeira parte apareceram na minha tela `Sua pergunta: D1`, `Opção inexistente: 'durval maximo'`, `EMEF Durval Máximo`, `1`, `2` e uma pergunta sobre "fechamento de escola do campo por falta de consulta à comunidade", nada disso digitado por mim. Causa: meu script auxiliar `scratchpad/s.sh` ficava numa pasta temporária usada pelos outros testadores, e algum deles também gravou um `s.sh` ali (depois o arquivo sumiu). Por um tempo os scripts se cruzaram: minhas chamadas mandavam teclas para a sessão de outro testador e capturavam a tela dele, e as dele caíam na `u3-motorista`. Depois que troquei para `scratchpad/motorista_r3/envia_motorista.sh` não entrou mais nada estranho. **As sessões dos outros testadores também podem ter recebido entradas minhas** (`2`, `O QUE PRECISA PRA FECHAR ESCOLA DA ROÇA`, `3`, `DURVAL MAXIMO MUNIZ FREIRE`, `SAO JOSE CARLOS CHAGAS`, `C1`) entre ~11h50 e ~11h52. Recomendação para a próxima rodada: incluir o {{ID}} no nome do script auxiliar, já na instrução.
+**Algo entrou na sessão sem eu digitar? Sim, mas a culpa foi do método do teste, não do programa.** Na primeira parte apareceram na minha tela `Sua pergunta: D1`, `Opção inexistente: 'durval maximo'`, `EMEF Durval Máximo`, `1`, `2` e uma pergunta sobre "fechamento de escola do campo por falta de consulta à comunidade", nada disso digitado por mim. Causa: os testes rodaram em paralelo, e meu script auxiliar, de nome genérico numa pasta compartilhada, se cruzou com o de outro testador; por um tempo minhas chamadas foram para a sessão dele e as dele para a minha. Depois que troquei para um script só meu, não entrou mais nada estranho. **As sessões dos outros testadores também podem ter recebido entradas minhas** (`2`, `O QUE PRECISA PRA FECHAR ESCOLA DA ROÇA`, `3`, `DURVAL MAXIMO MUNIZ FREIRE`, `SAO JOSE CARLOS CHAGAS`, `C1`) entre ~11h50 e ~11h52.
 
 Defeitos concretos do programa:
 

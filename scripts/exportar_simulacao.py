@@ -12,7 +12,7 @@ Os planos cobrem os casos que já deram trabalho ou que o desenho exige:
   - indicação de receptora que também fecha (procurada no dado);
   - planos sorteados (semente fixa) em municípios de todas as regiões, inteiros ou "< 30 alunos".
 
-"insumos" guarda o hash de data/simulacao.json.gz: tests/test_simulacao.py falha se o contrato ficar velho.
+"insumos" guarda o hash de data/simulacao.json.gz: a suíte de testes Python falha se o contrato ficar velho.
 
 Uso:  python scripts/exportar_simulacao.py
 """

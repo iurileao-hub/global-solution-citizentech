@@ -43,7 +43,7 @@ data/regressao_web.json prende: as 4 receptoras mais próximas e, depois de `pre
 a mais próxima que recebe todas as etapas em 5º quando nenhuma das 4 recebe.
 
 Os registros de escola saem IGUAIS aos do índice (mesmas chaves, mesmos valores): a versão web lê o mesmo
-formato que o assistente de terminal, e tests/test_dados_web.py confere que juntar os pedaços devolve o índice.
+formato que o assistente de terminal, e a suíte de testes Python confere que juntar os pedaços devolve o índice.
 O ORCAMENTO abaixo é verificado a cada geração: arquivo comprimido acima do limite faz o script falhar.
 
 Uso:  python scripts/dividir_para_web.py [--saida site/dados] [--rotas-v2 dados/processados/rotas_v2]

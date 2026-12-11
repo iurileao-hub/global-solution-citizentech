@@ -243,7 +243,7 @@ function serie(e: Escola): HTMLElement | null {
 type Rend = DocRendimento | null | "falhou";
 
 /** Percurso do aluno (PL 3.091/2024, art. 4º, III): reprovação, abandono e IDEB, aqui e nas receptoras, por etapa.
- * Sem veredito (Iúri, 11/12/2026): os números lado a lado e o que eles não dizem. */
+ * Sem veredito: os números lado a lado e o que eles não dizem. */
 function percurso(e: Escola, rs: Receptora[], rd: Rend): HTMLElement | null {
   if (!ETAPAS_REND.some((x) => e.e[x]) || rd === null) return null; // só creche e pré-escola, ou dados sem o arquivo
   const titulo = h("h2", null, "Como as crianças avançam: aqui e nas escolas que receberiam");
@@ -265,7 +265,7 @@ function percurso(e: Escola, rs: Receptora[], rd: Rend): HTMLElement | null {
 type Cap = DocCapacidade | null | "falhou";
 
 /** Capacidade das receptoras (PL 3.091/2024, art. 4º, I): o tamanho de cada uma e quanto mudaria com as crianças
- * desta escola. Sem veredito (Iúri, 11/12/2026): vaga, turno e limite por turma não são públicos. */
+ * desta escola. Sem veredito: vaga, turno e limite por turma não são públicos. */
 function tamanho(e: Escola, rs: Receptora[], cd: Cap): HTMLElement | null {
   if (!rs.length || cd === null) return null;
   const titulo = h("h2", null, "Quanto cada escola mudaria com as crianças daqui");
@@ -376,7 +376,7 @@ function itensPercurso(e: Escola, rd: Rend): [string, string, Situacao, string][
   ];
 }
 
-/** As perguntas do verso, em grupos (Iúri, 11/12/2026): seguem o que o PL 3.091/2024 (art. 4º) pede que o
+/** As perguntas do verso, em grupos: seguem o que o PL 3.091/2024 (art. 4º) pede que o
  * diagnóstico considere, sem citar o inciso em cada uma. A primeira muda com a escola: a língua e os saberes do
  * povo, a história do quilombo, a vida da comunidade. Nenhum modelo de linguagem escreve as respostas. */
 function gruposVerso(e: Escola): { titulo: string; perguntas: string[] }[] {

@@ -48,7 +48,7 @@ Sim, entrou muita coisa. No histórico da `u3-advogada` apareceram estas entrada
 - um Enter avulso, `3`, `DURVAL MAXIMO MUNIZ FREIRE`
 - mais tarde, um Enter avulso, `3`, `DURVAL MAXIMO`, `SAO JOSE CARLOS CHAGAS`
 
-**Causa provável (falha minha, autodeclarada):** criei um script auxiliar com nome genérico, `scratchpad/s.sh`, que mandava teclas para `-t u3-advogada`. O scratchpad é **compartilhado** entre as sessões de teste paralelas. Outro testador (pelo estilo em CAIXA ALTA, provavelmente a persona motorista ou a avó) usou ou sobrescreveu um arquivo de mesmo nome, e o meu `s.sh` sumiu no meio do teste. Consequência possível no outro sentido: uma chamada minha (`C4`, perto do fim) pode ter rodado a versão do outro testador e ido parar na sessão DELE. Não conferi, porque a regra proíbe tocar sessão alheia. Recomendação para a próxima rodada: helper com nome único por persona (ex.: `u3_<id>_envia.sh`) ou socket próprio `tmux -L <id>`, como a radialista acabou fazendo. Depois disso troquei para `u3_advogada_envia.sh` e não houve mais contaminação.
+**Causa provável (falha minha):** os testes rodaram em paralelo, e o script auxiliar que mandava minhas teclas tinha nome genérico numa pasta compartilhada; outro testador usou um arquivo de mesmo nome. Uma chamada minha (`C4`, perto do fim) pode ter ido parar na sessão de outro testador. Troquei por um script só meu e não houve mais contaminação.
 
 Isso não afeta os números lidos: 56 (Durval Máximo), 82 (São José) e os do RS saíram de entradas minhas e conferem com as repetições.
 

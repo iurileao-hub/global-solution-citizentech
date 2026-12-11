@@ -145,7 +145,7 @@ A lição desta etapa: o "pelo menos" estava sendo arredondado para cima, e um p
 
 ## Controle de vieses
 
-- **Viés de área.** O líder da equipe é médico. Para não puxar tudo para a saúde, a busca foi cega quanto à área, com teto de cerca de um terço de queixas de saúde por família de fonte.
+- **Viés de área.** Para não puxar tudo para a área de formação de quem lidera, a busca foi cega quanto à área, com teto de cerca de um terço de queixas de saúde por família de fonte.
 - **Verificação.** Toda afirmação ficou marcada como verificada (fonte aberta e lida) ou não verificada. Os números que sustentam a escolha foram conferidos na fonte primária.
 - **Viés de registro.** Séries oficiais podem crescer porque se passou a registrar mais, e não porque o problema piorou. Isso é levado em conta em qualquer modelo.
 - **Média que esconde.** Indicadores nacionais bons podem ocultar a situação rural. Sempre que possível, olhamos o recorte territorial.

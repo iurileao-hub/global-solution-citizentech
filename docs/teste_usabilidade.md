@@ -38,4 +38,4 @@ Não registrar nome, telefone nem qualquer dado que identifique a pessoa.
 
 ## Resultados
 
-*Em andamento.*
+Não realizado com pessoas reais até a entrega. Os testes de uso descritos no README foram feitos com usuários simulados por agentes de IA, e os relatórios estão em `docs/usabilidade/`.

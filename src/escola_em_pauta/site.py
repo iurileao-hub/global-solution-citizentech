@@ -1,10 +1,9 @@
 """Gerador do site estático (v1): uma ficha por escola dos territórios + página de busca.
 
-Territórios de demonstração (decisão de 04/11):
+Territórios de demonstração:
 - DF: todas as escolas públicas rurais ativas.
 - Vale do Ribeira/SP: escolas públicas rurais ativas de 21 municípios (lista abaixo,
-  definição usual do Vale do Ribeira paulista; a contagem do fase2b, "~22 municípios,
-  177 ativas", usou uma lista que não ficou registrada; esta dá 172 em 2024).
+  definição usual do Vale do Ribeira paulista; 172 escolas ativas em 2024).
 - Muniz Freire/ES: caso de validação (estimativa do TCE-ES, Decisão 02423/2025-2).
 
 Malha viária: recortes da Geofabrik (osm_local.py), uma área por célula de grade,

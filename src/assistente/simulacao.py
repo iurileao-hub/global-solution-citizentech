@@ -5,7 +5,7 @@ Por que existe: a ficha mede uma escola fechando com todas as outras abertas. Fe
 as extinções formais são quase todas baixa de escola já paralisada e não servem para essa conta), e num plano a escola indicada
 na ficha pode fechar também. O impacto do plano não é a soma das fichas.
 
-Regra de destino (decisão de Iúri, 06/11/2026, depois do parecer do Fable):
+Regra de destino:
   - por ETAPA, a mais próxima por estrada, entre as 10 receptoras pré-calculadas da escola, que oferece a etapa
     e não fecha no plano. Não há preferência pelo próprio município: ela mandaria 15,6% das crianças para mais
     longe do que o necessário e o número deixaria de ser piso. Receptora de outro município vem marcada;

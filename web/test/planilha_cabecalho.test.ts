@@ -1,5 +1,5 @@
 // @vitest-environment node
-/** Planilhas da leitura cruzada do Fable (revisão de 10/12/2026), já com o comportamento certo. Dados fictícios. */
+/** Planilhas de cabeçalho difícil, já com o comportamento certo. Dados fictícios. */
 import { describe, expect, it } from "vitest";
 import { extrair, reconhecer } from "../src/nucleo/importar";
 import { acharSeparador, lerCsvTexto, lerPlanilha } from "../src/nucleo/planilha";

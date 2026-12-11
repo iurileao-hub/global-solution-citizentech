@@ -1,8 +1,7 @@
 """Malha viária a partir de um recorte regional do OpenStreetMap (Geofabrik), sem depender do Overpass.
 
-FONTE PADRÃO do projeto (decisão de Iúri, 04/11/2026): os servidores públicos do
-Overpass caíram os três ao mesmo tempo durante a geração do site, e a apresentação
-não pode depender deles. Baixamos uma vez o recorte da região (formato PBF, binário
+FONTE PADRÃO do projeto: os servidores públicos do Overpass caíram os três ao mesmo
+tempo durante a geração do site, e o site não pode depender deles. Baixamos uma vez o recorte da região (formato PBF, binário
 compacto do OSM, com md5 publicado: reprodutível) e extraímos localmente as vias de
 várias áreas numa passada só. O Overpass só é usado se pedido explicitamente
 (grafo.arquivo_da_malha(..., fonte="overpass")).

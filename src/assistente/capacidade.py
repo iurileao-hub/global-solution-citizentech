@@ -3,7 +3,7 @@
 Lê data/capacidade.json.gz (scripts/preparar_capacidade.py). A versão web (web/src/nucleo/capacidade.ts) faz as
 mesmas contas e escreve o mesmo texto; data/contrato_capacidade/casos.json prende as duas.
 
-Regras (Iúri, 11/12/2026: "turmas a mais"):
+Regras ("turmas a mais"):
 - a escola inteira, não cada etapa: a turma multisseriada junta etapas e a conta por etapa não fecha;
 - quanto a escola mudaria: a média de alunos por turma hoje e com as crianças desta escola, e quantas turmas a
   mais manteriam a média de hoje. Pura aritmética sobre o Censo, sem número de referência de tamanho de turma;

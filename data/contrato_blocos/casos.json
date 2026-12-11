@@ -1,7 +1,7 @@
 {
  "fontes_sha256": {
   "src/escola_em_pauta/blocos.py": "e560ec625e663b76c5a9f6f12b5163a27b6a5675a574d18b1580391849eb001d",
-  "src/escola_em_pauta/grafo.py": "85a3d2098e7f94139fae58dd08abecf70a2f43c0f9f0c15248614a2e44bf8ecf"
+  "src/escola_em_pauta/grafo.py": "88a6261028a168aab25cf202362d30d6be4cdb53a168ad3ddb30856f3bd5c4ba"
  },
  "casos": [
   {
