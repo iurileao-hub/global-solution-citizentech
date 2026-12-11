@@ -66,7 +66,7 @@ describe("leitura da planilha", () => {
   });
 
   it("separador e aspas", () => {
-    expect(acharSeparador('"a;b",c,d\n1;2;3;4;5')).toBe(",");
+    expect(acharSeparador('"a;b",c,d\n"1;2",3,4')).toBe(","); // o ; dentro de aspas não conta
     expect(acharSeparador("a\tb\tc")).toBe("\t");
     expect(lerCsvTexto('a;"b;""c"""\r\n1;2\r\n', ";").linhas).toEqual([["a", 'b;"c"'], ["1", "2"]]);
     expect(lerCsvTexto("a,b\n1", ",").linhas).toEqual([["a", "b"], ["1", ""]]);

@@ -97,7 +97,7 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
     palavras,
 
     h("h2", null, "Privacidade"),
-    h("p", null, "Esta página não pede, não guarda e não envia nenhum dado pessoal. Não há cadastro, cookie de rastreamento ou " +
+    h("p", null, "A consulta e as fichas não pedem, não guardam e não enviam nenhum dado pessoal. Não há cadastro, cookie de rastreamento ou " +
       "contador de visitas. O que você digita fica no seu aparelho: a busca acontece no próprio navegador. Depois da primeira " +
       "visita, a página e as fichas já abertas funcionam sem sinal."),
     h("p", null, "O relevo e a imagem de satélite do mapa da ficha e do simulador vêm de dois serviços abertos de mapas, o " +
@@ -105,8 +105,9 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
       "endereço de internet do aparelho, como qualquer site. Quem preferir pode escolher \"Sem fundo\" embaixo do mapa: a " +
       "escolha fica guardada neste aparelho."),
     h("p", null, "No modo Secretaria, a planilha dos alunos é lida no próprio navegador e não é enviada a lugar nenhum. A página " +
-      "fica só com o endereço, a cidade, a escola e a coluna que identifica cada criança (de preferência o código de " +
-      "matrícula), e ignora nome, CPF e as outras colunas. Para medir, ela baixa do GitHub, onde o site está publicado, as " +
+      "usa só o endereço, a cidade, a coordenada, a escola e a coluna que identifica cada criança (de preferência o código " +
+      "de matrícula). Nome, CPF e as outras colunas não entram na conta, no trabalho salvo nem nos arquivos baixados; a " +
+      "planilha inteira fica só na memória da aba, enquanto ela está aberta. Para medir, ela baixa do GitHub, onde o site está publicado, as " +
       "estradas da região das casas, em quadrados de uns 25 km de lado, e os nomes de lugar de cada cidade da lista. O " +
       "GitHub fica sabendo a região e os municípios, nunca o endereço. O mapa é desenhado com essas estradas, sem servidor " +
       "de mapa e sem relevo nem satélite, porque os pedidos de imagem diriam a esses serviços onde as crianças moram."),

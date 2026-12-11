@@ -187,6 +187,7 @@ class Indice:
 
 # número solto (da casa, do lote, "KM 12") sai da consulta; o número da RODOVIA fica: "ES 379" e "ES 181" são
 # estradas diferentes, e sem o número as duas viravam "RODOVIA ES" (revisão de 10/12)
+_B, _E = r"(?<![A-Za-z0-9_])", r"(?![A-Za-z0-9_])"  # o \b do JavaScript (só ASCII)
 TODO_NUMERO = re.compile(r"\b(SN|S N|KM \d+|N \d+|\d+)\b")
 # nome de rodovia ("ES 181", "BR 364", "RODOVIA 262"): sem o número do endereço, o "nome parecido" não pode cair nele
 RODOVIA = re.compile(r"\b(?:AC|AL|AM|AP|BA|BR|CE|DF|ES|GO|MA|MG|MS|MT|PA|PB|PE|PI|PR|RJ|RN|RO|RR|RS|SC|SE|SP|TO|RODOVIA) \d+\b")
@@ -202,9 +203,12 @@ def candidatos(endereco: str, municipio: str = "", rodovia: bool = False) -> lis
     """Os trechos do endereço que podem ser nome de lugar, na ordem em que aparecem (e cada um sem o tipo), sem
     número nenhum. Com rodovia=True, só os que mudam quando o número da rodovia fica ("RODOVIA ES 379"): a reserva
     de achar(), para quando nada mais foi achado."""
-    s = re.sub(r"\d{5}-?\d{3}.*$", "", endereco)  # do CEP em diante: CEP, município, UF
+    # igual ao TypeScript, que é o que roda na página: lá o \b e o \d são só ASCII ("S/Nº": o "º" não é letra para o
+    # \b do JavaScript, é para o do Python) e o "." não atravessa quebra de linha nenhuma (revisão de 10/12)
+    s = re.sub(r"[\r\n\u2028\u2029\u0085]", " ", endereco)
+    s = re.sub(r"[0-9]{5}-?[0-9]{3}.*$", "", s)  # do CEP em diante: CEP, município, UF
     # o número da casa sai ANTES de normalizar: senão "nº 12" vira "N 12" e o N vira "NOSSA" (de "N. Sra.")
-    s = re.sub(r"\b(?:N[º°]?|NO|NUM|NUMERO)\.?\s*\d+|\bS\s*/\s*N\b", " ", s, flags=re.IGNORECASE)  # e o "S/N"
+    s = re.sub(rf"{_B}(?:N[º°]?|NO|NUM|NUMERO)\.?\s*[0-9]+|{_B}S\s*/\s*N{_E}", " ", s, flags=re.IGNORECASE)  # e o "S/N"
     brutos = [norm(t) for t in re.split(r"[,.;/()]|\s-\s", s)]
     m = norm(municipio)
     sem = _candidatos([re.sub(r"\s+", " ", TODO_NUMERO.sub(" ", t)).strip() for t in brutos], m)

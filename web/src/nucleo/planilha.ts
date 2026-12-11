@@ -42,8 +42,8 @@ export function decodificarTexto(bytes: Uint8Array): { texto: string; codificaca
   }
 }
 
-/** O separador FORA de aspas que aparece em mais linhas entre as 20 primeiras com conteúdo (relatório de sistema
- * costuma ter um título antes do cabeçalho); no empate, o mais frequente na primeira linha que tem algum. */
+/** O separador FORA de aspas que aparece com a mesma contagem no maior número das 20 primeiras linhas com conteúdo
+ * (relatório de sistema costuma ter um título antes do cabeçalho, às vezes com vírgula). */
 export function acharSeparador(texto: string): string {
   const seps = [";", ",", "\t", "|"];
   const linhas: Record<string, number>[] = [];
@@ -64,13 +64,21 @@ export function acharSeparador(texto: string): string {
     if (ch.trim()) viu = true;
   }
   if (viu && linhas.length < 20) linhas.push(atual);
-  const emLinhas = (c: string) => linhas.filter((l) => l[c]).length;
-  const primeira = linhas.find((l) => seps.some((c) => l[c])) ?? {};
+  // o separador de verdade aparece o MESMO número de vezes em quase toda linha; a vírgula de um título ou de um
+  // número decimal varia. Nota de cada um: quantas linhas têm a contagem mais comum dele (diferente de zero)
+  const nota = (c: string): [number, number] => {
+    const freq = new Map<number, number>();
+    for (const l of linhas) if (l[c]) freq.set(l[c], (freq.get(l[c]) ?? 0) + 1);
+    let [linhasModa, moda] = [0, 0];
+    for (const [k, v] of freq) if (v > linhasModa || (v === linhasModa && k > moda)) [linhasModa, moda] = [v, k];
+    return [linhasModa, moda];
+  };
   const melhor = seps.reduce((a, b) => {
-    const d = emLinhas(b) - emLinhas(a);
-    return d > 0 || (d === 0 && (primeira[b] ?? 0) > (primeira[a] ?? 0)) ? b : a;
+    const [na, ma] = nota(a);
+    const [nb, mb] = nota(b);
+    return nb > na || (nb === na && mb > ma) ? b : a;
   });
-  return emLinhas(melhor) > 0 ? melhor : ",";
+  return nota(melhor)[0] > 0 ? melhor : ",";
 }
 
 /** CSV como na RFC 4180: aspas protegem separador e quebra de linha; "" dentro de aspas é uma aspa. */
@@ -87,7 +95,17 @@ export function lerCsvTexto(texto: string, sep: string): { linhas: string[][]; n
         if (texto[i + 1] === '"') {
           campo += '"';
           i++;
-        } else aspas = false;
+        } else {
+          aspas = false;
+          // um campo entre aspas que atravessa linhas inteiras de dados: a aspa de abertura não fechou onde devia e
+          // esta fechou a de outra linha, lá embaixo. Endereço com quebra de linha não traz uma linha cheia de separadores
+          const cols = linhas[0]?.length ?? 0;
+          if (cols >= 3 && campo.includes("\n") &&
+            campo.split(/\r?\n/).slice(1).some((t) => t.split(sep).length - 1 >= cols - 2)) {
+            throw new ErroPlanilha(`na linha ${abriu}, um campo abre aspas e parece não fechar (as linhas seguintes ` +
+              "entraram nele). Corrija a linha ou salve de novo como .xlsx");
+          }
+        }
       } else campo += ch;
     } else if (ch === '"' && campo === "") {
       aspas = true;
@@ -269,20 +287,23 @@ async function lerXlsx(b: Uint8Array): Promise<Aba[]> {
   return abas;
 }
 
-/** Célula mesclada: o Excel guarda o valor só na primeira e mostra o mesmo em todas ("B2:B3", o endereço de dois
- * irmãos). Aqui ele vai para as outras, como a pessoa vê na tela. */
+/** Célula mesclada na vertical: o Excel guarda o valor só na primeira e mostra o mesmo em todas ("B2:B3", o endereço
+ * de dois irmãos). Aqui ele vai para as outras linhas com aluno, como a pessoa vê na tela. */
 function mesclar(xml: string, linhas: string[][], numeros: number[]): void {
   const posicao = new Map(numeros.map((n, i) => [n, i]));
   for (const m of xml.matchAll(/<mergeCell\b[^>]*\bref="([A-Z]+)(\d+):([A-Z]+)(\d+)"/g)) {
     const [c0, r0, c1, r1] = [coluna(m[1]), Number(m[2]), coluna(m[3]), Number(m[4])];
-    if (r1 - r0 > 5000 || c1 - c0 > 200) continue; // mescla gigante (um título largo): não é dado de criança
+    // só a mescla VERTICAL de uma coluna (a escola ou o endereço de irmãos, um embaixo do outro). A horizontal é título
+    // de grupo de colunas ("Endereço" sobre Rua, Nº e Bairro) ou rua e bairro juntos: copiar repetiria o texto
+    if (c0 !== c1 || r1 <= r0 || r1 - r0 > 5000) continue;
     const i0 = posicao.get(r0);
     const v = i0 === undefined ? "" : linhas[i0][c0] ?? "";
     if (!v) continue;
-    for (let r = r0; r <= r1; r++) {
+    for (let r = r0 + 1; r <= r1; r++) {
       const i = posicao.get(r);
-      if (i === undefined) continue;
-      for (let c = c0; c <= c1; c++) if (!linhas[i][c]) linhas[i][c] = v;
+      // só nas linhas que têm mais alguma coisa: a sobra da mescla abaixo do último aluno não vira criança
+      if (i === undefined || linhas[i][c0] || !linhas[i].some((x, c) => c !== c0 && (x ?? "").trim())) continue;
+      linhas[i][c0] = v;
     }
   }
 }

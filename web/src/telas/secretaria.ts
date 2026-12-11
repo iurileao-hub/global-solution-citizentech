@@ -562,6 +562,8 @@ async function localizarPorNome(s: Estado): Promise<void> {
       break;
     }
     if (S !== s) return;
+    // enquanto o índice baixava, ela pode ter marcado a casa no mapa (ou a lista mudou): o palpite não passa por cima
+    if (k.ponto || k.nivel !== null || !s.casas?.includes(k)) continue;
     if (!ix) {
       k.nivel = "sem índice";
       continue;
@@ -637,7 +639,7 @@ function resumoArquivo(s: Estado, a: Arquivo): HTMLElement {
       h("thead", null, h("tr", null, h("th", { scope: "col" }, "Para"), h("th", { scope: "col" }, "Coluna da planilha"), h("th", { scope: "col" }, "Exemplo"))),
       h("tbody", null, usadas.map(([p, i]) => h("tr", null, h("td", null, PAPEL_ROTULO[p]), h("td", null, cab[i]), h("td", null, exemplo(i))))))),
     h("p", null, h("label", { for: "sec-id" }, "Para reconhecer cada criança na tela, mostrar: "), escolhaId),
-    ign.length ? h("p", { class: "sec-ignoradas" }, `Ignoradas, e não guardadas: ${ign.join(", ")}.`) : null,
+    ign.length ? h("p", { class: "sec-ignoradas" }, `Ignoradas (não entram na conta, no trabalho salvo nem nos arquivos baixados): ${ign.join(", ")}.`) : null,
     a.escolas.length > 1 || (a.escolas.length === 1 && !a.escolas[0].sugerida) ? escolhaDeEscolas(s, a) : null,
     s.casas ? h("p", null, h("b", null, plural(s.casas.length, "criança", "crianças")), " desta escola na lista.") : null);
 }
@@ -1014,8 +1016,8 @@ function passoResultado(s: Estado): HTMLElement {
   if (!s.casas || !prontas.length) {
     return passo(5, "O resultado", false, h("p", null, "Depois de localizar ao menos uma criança."));
   }
-  const botao = h("button", { type: "button", class: "botao", disabled: Boolean(s.calculando), onclick: () => void calcular(s) },
-    s.medidas ? "Calcular de novo" : "Calcular as distâncias");
+  const botao = h("button", { type: "button", class: "botao", disabled: Boolean(s.calculando || s.procurando),
+    onclick: () => void calcular(s) }, s.medidas ? "Calcular de novo" : "Calcular as distâncias");
   const faltam = s.casas.filter((k) => !k.ponto && !k.fora).length;
   const palpites = naoConferidas(s).length;
   return passo(5, "O resultado", true,
@@ -1024,7 +1026,8 @@ function passoResultado(s: Estado): HTMLElement {
     palpites ? h("p", { class: "aviso" }, `${plural(palpites, "criança ainda não conferida entra", "crianças ainda não conferidas entram")} ` +
       "na conta com o palpite da página (lugar em dúvida, longe da escola ou coordenada repetida). O impresso diz quantas. " +
       "Confira no passo 3 para o número ficar firme.") : null,
-    h("p", { class: "sec-acoes" }, botao, s.calculando ? h("span", { class: "sec-status" }, ` ${s.calculando}`) : null),
+    h("p", { class: "sec-acoes" }, botao, s.calculando ? h("span", { class: "sec-status" }, ` ${s.calculando}`)
+      : s.procurando ? h("span", { class: "sec-status" }, " Espere a busca dos nomes de lugar terminar.") : null),
     s.erroCalculo ? h("p", { class: "aviso", role: "alert" }, s.erroCalculo) : null,
     // resultado velho não aparece: o impresso sairia com números que não batem com a tela
     s.medidas && s.velho ? h("p", { class: "aviso" }, "Você mudou as casas ou as escolas depois do cálculo. Calcule de novo para " +
@@ -1096,10 +1099,12 @@ function resultado(s: Estado): HTMLElement {
 /** O que vai para o processo: só faixas, sem pontos e sem máximo. Contagens exatas (Iúri, 10/12: o documento é da
  * Secretaria, no processo dela; a supressão "menos de 5" era desfazível por subtração do total). */
 /** A frase no lugar da mediana quando há poucas crianças com rota na coluna. */
-function poucas(comRota: number): string {
+function poucas(comRota: number, total: number): string {
+  const porque = `Com menos de ${MIN_GRUPO}, o resumo não mostra a distância típica: uma criança a mais ou a menos a muda ` +
+    "muito. Veja a tabela.";
   return comRota === 0 ? "nenhuma criança tem rota pela estrada mapeada; veja a tabela."
-    : `só ${plural(comRota, "criança tem", "crianças têm")} rota pela estrada mapeada. Com menos de ${MIN_GRUPO}, o resumo ` +
-      "não mostra a distância típica: uma criança a mais ou a menos a muda muito. Veja a tabela.";
+    : comRota === total ? `${plural(total, "criança, com rota", "crianças, todas com rota")} pela estrada mapeada. ${porque}`
+    : `só ${plural(comRota, "criança tem", "crianças têm")} rota pela estrada mapeada. ${porque}`;
 }
 
 function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois: Resumo[], idx: number[]): HTMLElement {
@@ -1157,11 +1162,11 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
       ` (sem localização ou ${foraDaConta === 1 ? "deixada" : "deixadas"} de fora pela Secretaria).`) : null,
     // a mediana de cada coluna só com MIN_GRUPO crianças COM ROTA nela (com 2 de 12, "metade das crianças" mentiria)
     h("ul", null,
-      h("li", null, `Hoje, até a ${nomeEscola(e.n)}: ` + (rHoje.mediana === null || rHoje.n < MIN_GRUPO ? poucas(rHoje.n)
+      h("li", null, `Hoje, até a ${nomeEscola(e.n)}: ` + (rHoje.mediana === null || rHoje.n < MIN_GRUPO ? poucas(rHoje.n, n)
         : `metade ${rHoje.n < n ? `das ${mil(rHoje.n)} crianças com rota pela estrada mapeada` : "das crianças"} tem até ` +
           `${ate(rHoje.mediana)} de estrada por dia${cercaDe(minHoje)}.`)),
       destinos.map((d, j) => h("li", null, `Se forem para a ${nomeEscola(d.r.n)} (${j + 1}): ` +
-        (rDepois[j].mediana === null || rDepois[j].n < MIN_GRUPO ? poucas(rDepois[j].n)
+        (rDepois[j].mediana === null || rDepois[j].n < MIN_GRUPO ? poucas(rDepois[j].n, n)
           : `metade${rDepois[j].n < n ? ` das ${mil(rDepois[j].n)} com rota pela estrada mapeada` : ""} teria até ` +
             `${ate(rDepois[j].mediana!)} de estrada por dia${cercaDe(minDepois[j])}` +
             (rDepois[j].p75 !== null && rDepois[j].p75! >= 1 ? `, e um quarto delas ${kmTxt(rDepois[j].p75!)} ou mais` : "") + ".") +
@@ -1184,7 +1189,7 @@ function papel(s: Estado, n: number, rHoje: Resumo, destinos: Destino[], rDepois
       "do caminho do ônibus: o transporte escolar passa por outras casas e quase sempre faz o caminho maior (pode haver " +
       "estrada mais curta e mais lenta). O tempo é o de um ônibus escolar sem paradas, com " +
       "velocidade por tipo de estrada (no asfalto, de 15 a 80 km/h; na estrada de chão, de 10 a 35 km/h, conforme o piso); " +
-      "também é o mínimo, e quem vai a pé ou de barco leva outro tempo. “Estrada de chão”: como está marcada no mapa, que nem sempre diz. “Sem rota”: casa ou escola a mais de 1 km da estrada " +
+      "é o menor tempo de ônibus, e quem vai a pé ou de barco leva outro tempo. “Estrada de chão”: como está marcada no mapa, que nem sempre diz. “Sem rota”: casa ou escola a mais de 1 km da estrada " +
       "mapeada, ou sem ligação por estrada (travessia de rio, por exemplo). A localização pelo nome do lugar aponta o " +
       "povoado, o córrego ou a rua, não a casa, e costuma errar algumas centenas de metros. Os endereços e a localização das crianças ficaram no computador da Secretaria."),
     h("p", { class: "sec-papel-metodo" }, "Escola em Pauta: ferramenta não oficial, feita por estudantes da FIAP. " +
@@ -1243,7 +1248,9 @@ function baixarCsv(s: Estado, destinos: Destino[]): void {
       `Escola ${j + 1}: minutos de ônibus por dia`, `Escola ${j + 1}: km a mais por dia`]), "Observação"];
   const linhas = casas.map((k, i) => {
     const m = ms[i];
-    const obs = k.fora ? `deixada de fora: ${k.fora}` : !k.ponto ? "sem localização" : m?.hoje.aviso ?? "";
+    // o aviso da rota fala em "receptora" e "escola de origem" (a linguagem da ficha); aqui o destino é a casa
+    const obs = k.fora ? `deixada de fora: ${k.fora}` : !k.ponto ? "sem localização"
+      : (m?.hoje.aviso ?? "").replace(/^receptora a /, "casa a ").replace(/^a escola de origem fica a /, "a escola fica a ");
     const como = k.fora || !k.ponto ? "" : k.como === "planilha" ? "coordenada da planilha" : k.como === "mapa" ? "marcada no mapa"
       : (k.opcoes.length > 1 ? (k.ok ? "nome do lugar, escolhido entre vários" : "nome do lugar, em dúvida entre vários")
         : `nome do lugar: ${nivelLegivel(k.nivel)}`) + (k.achado ? ` (achado como "${k.achado}")` : "") +

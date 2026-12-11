@@ -171,6 +171,15 @@ export function coordenadaJunta(t: string): { coord: [number, number] | null; no
 
 // ---------- extrair ----------
 
+const SECAO = /^(sub)?total\b|^(turma|turno|s[ée]rie|classe|sala|ano|etapa|escola)\b.{0,40}$|\b\d+\s+alunos?\b|^alunos?\b/i;
+
+/** "Eldorado/SP", "Eldorado - SP", "Eldorado (SP)": a cidade e a UF separadas. */
+function cidadeUf(t: string | null): [string | null, string | null] {
+  if (!t) return [null, null];
+  const m = new RegExp("^(.*?)\\s*(?:[/,-]|\\()\\s*(AC|AL|AM|AP|BA|CE|DF|ES|GO|MA|MG|MS|MT|PA|PB|PE|PI|PR|RJ|RN|RO|RR|RS|SC|SE|SP|TO)\\)?\\s*$", "i").exec(t);
+  return m && m[1].trim() ? [m[1].trim(), m[2].toUpperCase()] : [t, null];
+}
+
 const valor = (l: string[], i: number | null): string | null => {
   if (i === null) return null;
   const v = (l[i] ?? "").replace(/\s+/g, " ").trim();
@@ -189,14 +198,17 @@ export function extrair(linhas: string[][], mapa: Mapa, numeros?: readonly numbe
       : mapa.lat !== null && mapa.lon !== null ? coordenada(l[mapa.lat] ?? "", l[mapa.lon] ?? "")
       : { coord: null, nota: null };
     const id = valor(l, mapa.id);
-    if (!l.some((x) => (x ?? "").trim())) continue;
+    const cheias = l.filter((x) => (x ?? "").trim());
+    if (!cheias.length) continue;
+    // linha de turma, de total ou de seção, com uma célula só ("TURMA 3º ANO A", "Total: 12 alunos"): não é criança
+    if (cheias.length === 1 && !c.coord && SECAO.test(cheias[0].trim())) continue;
     const inepTxt = valor(l, mapa.inep);
     saida.push({
       linha: numeros?.[i] ?? i + 1,
       id,
       endereco,
-      cidade: valor(l, mapa.cidade),
-      uf: valor(l, mapa.uf),
+      cidade: cidadeUf(valor(l, mapa.cidade))[0],
+      uf: valor(l, mapa.uf) ?? cidadeUf(valor(l, mapa.cidade))[1],
       coord: c.coord,
       notaCoord: c.nota,
       escola: valor(l, mapa.escola),

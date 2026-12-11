@@ -108,13 +108,19 @@ self.addEventListener("message", (ev) => {
   ev.waitUntil((async () => {
     const cache = await caches.open(DADOS);
     for (const u of ev.data.urls.slice(0, 500)) {
-      if (typeof u !== "string" || !u.startsWith(escopo + "dados/")) continue;
-      const url = new URL(u);
-      if (!url.searchParams.has("v") && url.pathname !== new URL("dados/versao.json", escopo).pathname) continue;
-      if (await cache.match(u)) continue;
+      if (typeof u !== "string") continue;
+      let url;
       try {
-        const r = await fetch(u);
-        if (r.ok) await cache.put(u, r);
+        url = new URL(u, escopo); // normaliza ("dados/../../outro-site/" deixa de começar com o escopo)
+      } catch {
+        continue;
+      }
+      if (url.origin !== self.location.origin || !url.href.startsWith(escopo + "dados/")) continue;
+      if (!url.searchParams.has("v") && url.pathname !== new URL("dados/versao.json", escopo).pathname) continue;
+      if (await cache.match(url.href)) continue;
+      try {
+        const r = await fetch(url.href);
+        if (r.ok) await cache.put(url.href, r);
       } catch {
         /* sem rede: na próxima */
       }

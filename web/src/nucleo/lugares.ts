@@ -125,7 +125,7 @@ const digitos = (t: string) => (t.match(/\d+/g) ?? []).join(" ");
  * número da rodovia fica ("RODOVIA ES 379"): a reserva de achar(), como em lugares.py. */
 export function candidatos(endereco: string, municipio = "", rodovia = false): string[] {
   // o número da casa sai ANTES de normalizar: senão "nº 12" vira "N 12" e o N vira "NOSSA" (de "N. Sra.")
-  const s = endereco.replace(/\d{5}-?\d{3}.*$/, "").replace(/\b(?:N[º°]?|NO|NUM|NUMERO)\.?\s*\d+|\bS\s*\/\s*N\b/gi, " "); // e o "S/N"
+  const s = endereco.replace(/[\r\n\u2028\u2029\u0085]/g, " ").replace(/\d{5}-?\d{3}.*$/, "").replace(/\b(?:N[º°]?|NO|NUM|NUMERO)\.?\s*\d+|\bS\s*\/\s*N\b/gi, " "); // e o "S/N"
   const brutos = s.split(/[,.;/()]|\s-\s/).map(norm);
   const m = norm(municipio);
   const sem = candidatosDe(brutos.map((t) => t.replace(TODO_NUMERO, " ").replace(/\s+/g, " ").trim()), m);
