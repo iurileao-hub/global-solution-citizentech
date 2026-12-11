@@ -31,7 +31,7 @@ export const longeDaEscola = (casa: Ponto, escola: Ponto): boolean =>
 
 /** As faixas de km por dia (ida e volta) são as do simulador, para os dois falarem a mesma língua. */
 export const LIMITES_KM = [10, 30, 50, 100] as const;
-export const ROTULO_FAIXA = ["até 10 km", "de 10 a 30 km", "de 30 a 50 km", "de 50 a 100 km", "100 km ou mais"] as const;
+export const ROTULO_FAIXA = ["menos de 10 km", "de 10 a 30 km", "de 30 a 50 km", "de 50 a 100 km", "100 km ou mais"] as const;
 
 export function faixa(km: number): number {
   let i = 0;

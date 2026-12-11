@@ -248,13 +248,13 @@ def lugar_por_nome(doc: dict, texto: str) -> int | None:
     return None
 
 
-ROTULO_FAIXA_KM = {"ate_10": "até 10 km", "10_a_30": "de 10 a 30 km", "30_a_50": "de 30 a 50 km",
+ROTULO_FAIXA_KM = {"ate_10": "menos de 10 km", "10_a_30": "de 10 a 30 km", "30_a_50": "de 30 a 50 km",
                    "50_a_100": "de 50 a 100 km", "100_ou_mais": "100 km ou mais"}
 ROTULO_FAIXA_MIN = {"ate_30": "até 30 min", "30_a_60": "de 30 min a 1 h", "60_a_120": "de 1 h a 2 h",
                     "120_ou_mais": "2 h ou mais"}
 MOTIVO = {
     "sem_coordenada": "a escola não tem coordenada pública (Catálogo de Escolas do INEP)",
-    "origem_longe": "a escola fica longe da estrada mapeada no OpenStreetMap",
+    "origem_longe": "a escola fica longe da rede de estradas do OpenStreetMap",
     "sem_rota": "não há rota por estrada na malha pública",
     "sem_candidata": "não há escola receptora num raio calculável",
     "sem_matricula": "sem alunos nas etapas que a busca usa",

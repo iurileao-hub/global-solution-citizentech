@@ -24,7 +24,7 @@ export async function telaInicio(main: HTMLElement, g: number): Promise<void> {
     h("div", { class: "inicio-topo" }, h("section", { class: "abertura" },
       h("h1", null, "Antes de uma escola do campo fechar, a lei manda medir o impacto."),
       h("p", { class: "sub" }, "Veja, para cada uma das 53.759 escolas do campo do país, quantas crianças estudam ali, para " +
-        "onde elas iriam e quanta estrada isso significa, no mínimo. E pergunte o que a lei garante à comunidade."),
+        "onde elas iriam e quanta estrada isso significa. E pergunte o que a lei garante à comunidade."),
       caixaBusca({ exemplos: true })), prancha),
     h("div", { class: "duas" },
       h("section", null,

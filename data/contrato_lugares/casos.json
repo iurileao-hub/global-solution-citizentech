@@ -1,5 +1,5 @@
 {
-"lugares_py_sha256": "32268d8db268461c979cc3955ee58fe1f73df19ef8dfebdc815c19432082dabd",
+"lugares_py_sha256": "203b90372c2950ed4f318640766bfbfbafe72f9c56dfad81baf9281ad3376aeb",
 "casos": [
 {
 "m": 3203700,
@@ -1050,7 +1050,7 @@
 31
 ]
 ],
-"nivel": "ambíguo (nome parecido)"
+"nivel": "ambíguo"
 },
 {
 "m": 3203700,
@@ -1084,7 +1084,7 @@
 31
 ]
 ],
-"nivel": "ambíguo (nome parecido)"
+"nivel": "ambíguo"
 },
 {
 "m": 3203700,
@@ -1101,8 +1101,24 @@
 {
 "m": 3203700,
 "e": "Sítio no Es 181",
-"pontos": [],
-"nivel": "não achado"
+"pontos": [
+[
+-20.2514,
+-41.364,
+55
+],
+[
+-20.3448,
+-41.3948,
+34
+],
+[
+-20.4989,
+-41.4201,
+31
+]
+],
+"nivel": "ambíguo"
 },
 {
 "m": 3203700,
@@ -1499,17 +1515,12 @@
 "e": "Rodovia 262; zona rural",
 "pontos": [
 [
--20.2374,
--41.4088,
-14
-],
-[
--20.2285,
--41.3727,
-8
+-20.2304,
+-41.3861,
+76
 ]
 ],
-"nivel": "ambíguo (nome parecido)"
+"nivel": "lugar"
 },
 {
 "m": 3203700,
@@ -1528,17 +1539,12 @@
 "e": "RODOVIA 262 km 15, 29380-000 Cidade - UF",
 "pontos": [
 [
--20.2374,
--41.4088,
-14
-],
-[
--20.2285,
--41.3727,
-8
+-20.2304,
+-41.3861,
+76
 ]
 ],
-"nivel": "ambíguo (nome parecido)"
+"nivel": "lugar"
 },
 {
 "m": 3203700,
@@ -3235,7 +3241,7 @@
 15
 ]
 ],
-"nivel": "rua (nome parecido)"
+"nivel": "rua"
 },
 {
 "m": 3203700,
@@ -3271,7 +3277,7 @@
 15
 ]
 ],
-"nivel": "rua (nome parecido)"
+"nivel": "rua"
 },
 {
 "m": 3203700,
@@ -3288,8 +3294,19 @@
 {
 "m": 3203700,
 "e": "Sítio no Br 181",
-"pontos": [],
-"nivel": "não achado"
+"pontos": [
+[
+-20.33,
+-41.3899,
+103
+],
+[
+-20.2558,
+-41.3636,
+15
+]
+],
+"nivel": "ambíguo"
 },
 {
 "m": 3203700,
@@ -6398,9 +6415,9 @@
 "e": "Estrada Ce 187 A Barriguda; zona rural",
 "pontos": [
 [
--5.6095,
--40.7916,
-68
+-5.6121,
+-40.7985,
+1
 ]
 ],
 "nivel": "rua (nome parecido)"
@@ -6434,9 +6451,9 @@
 "e": "ESTRADA CE 187 A BARRIGUDA km 21, 29380-000 Cidade - UF",
 "pontos": [
 [
--5.6095,
--40.7916,
-68
+-5.6121,
+-40.7985,
+1
 ]
 ],
 "nivel": "rua (nome parecido)"
@@ -6463,7 +6480,7 @@
 68
 ]
 ],
-"nivel": "rua (nome parecido)"
+"nivel": "rua"
 },
 {
 "m": 2309409,
@@ -18426,12 +18443,17 @@
 118
 ],
 [
+-24.5655,
+-48.1493,
+108
+],
+[
 -24.5924,
 -48.312,
 27
 ]
 ],
-"nivel": "ambíguo (nome parecido)"
+"nivel": "ambíguo"
 },
 {
 "m": 3514809,
@@ -18467,12 +18489,17 @@
 118
 ],
 [
+-24.5655,
+-48.1493,
+108
+],
+[
 -24.5924,
 -48.312,
 27
 ]
 ],
-"nivel": "ambíguo (nome parecido)"
+"nivel": "ambíguo"
 },
 {
 "m": 3514809,
@@ -18489,8 +18516,24 @@
 {
 "m": 3514809,
 "e": "Sítio no Sp 165",
-"pontos": [],
-"nivel": "não achado"
+"pontos": [
+[
+-24.4831,
+-48.0442,
+118
+],
+[
+-24.5655,
+-48.1493,
+108
+],
+[
+-24.5924,
+-48.312,
+27
+]
+],
+"nivel": "ambíguo"
 },
 {
 "m": 3514809,

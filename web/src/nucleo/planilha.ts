@@ -12,12 +12,14 @@
 export interface Aba {
   nome: string;
   linhas: string[][];
+  /** O número de cada linha na planilha original, como o Excel mostra (as linhas vazias saem, o número fica). */
+  numeros: number[];
 }
 
 export interface Planilha {
   formato: "csv" | "xlsx" | "ods";
   /** Só no CSV: a codificação que funcionou e o separador achado. */
-  codificacao?: "utf-8" | "windows-1252";
+  codificacao?: "utf-8" | "utf-16" | "windows-1252";
   separador?: string;
   abas: Aba[];
 }
@@ -27,7 +29,11 @@ export class ErroPlanilha extends Error {}
 // ---------- CSV ----------
 
 /** UTF-8 se os bytes forem UTF-8 válido; senão, a codificação do Excel brasileiro no Windows. */
-export function decodificarTexto(bytes: Uint8Array): { texto: string; codificacao: "utf-8" | "windows-1252" } {
+export function decodificarTexto(bytes: Uint8Array): { texto: string; codificacao: "utf-8" | "utf-16" | "windows-1252" } {
+  // "Texto Unicode" do Excel: UTF-16 com a marca no começo (FF FE, ou FE FF)
+  if (bytes.length >= 2 && ((bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes[0] === 0xfe && bytes[1] === 0xff))) {
+    return { texto: new TextDecoder(bytes[0] === 0xff ? "utf-16le" : "utf-16be").decode(bytes).replace(/^\ufeff/, ""), codificacao: "utf-16" };
+  }
   try {
     const texto = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     return { texto: texto.replace(/^﻿/, ""), codificacao: "utf-8" };
@@ -36,25 +42,41 @@ export function decodificarTexto(bytes: Uint8Array): { texto: string; codificaca
   }
 }
 
-/** O separador mais frequente FORA de aspas na primeira linha com conteúdo (o cabeçalho). */
+/** O separador FORA de aspas que aparece em mais linhas entre as 20 primeiras com conteúdo (relatório de sistema
+ * costuma ter um título antes do cabeçalho); no empate, o mais frequente na primeira linha que tem algum. */
 export function acharSeparador(texto: string): string {
-  const conta: Record<string, number> = { ";": 0, ",": 0, "\t": 0, "|": 0 };
+  const seps = [";", ",", "\t", "|"];
+  const linhas: Record<string, number>[] = [];
+  let atual: Record<string, number> = {};
   let aspas = false;
   let viu = false;
   for (const ch of texto) {
     if (ch === '"') aspas = !aspas;
     else if (!aspas && (ch === "\n" || ch === "\r")) {
-      if (viu) break;
-    } else if (!aspas && ch in conta) conta[ch] += 1;
+      if (viu) {
+        linhas.push(atual);
+        if (linhas.length >= 20) break;
+      }
+      atual = {};
+      viu = false;
+      continue;
+    } else if (!aspas && seps.includes(ch)) atual[ch] = (atual[ch] ?? 0) + 1;
     if (ch.trim()) viu = true;
   }
-  const [melhor, n] = Object.entries(conta).reduce((a, b) => (b[1] > a[1] ? b : a));
-  return n > 0 ? melhor : ",";
+  if (viu && linhas.length < 20) linhas.push(atual);
+  const emLinhas = (c: string) => linhas.filter((l) => l[c]).length;
+  const primeira = linhas.find((l) => seps.some((c) => l[c])) ?? {};
+  const melhor = seps.reduce((a, b) => {
+    const d = emLinhas(b) - emLinhas(a);
+    return d > 0 || (d === 0 && (primeira[b] ?? 0) > (primeira[a] ?? 0)) ? b : a;
+  });
+  return emLinhas(melhor) > 0 ? melhor : ",";
 }
 
 /** CSV como na RFC 4180: aspas protegem separador e quebra de linha; "" dentro de aspas é uma aspa. */
-export function lerCsvTexto(texto: string, sep: string): string[][] {
+export function lerCsvTexto(texto: string, sep: string): { linhas: string[][]; numeros: number[] } {
   const linhas: string[][] = [];
+  let abriu = 0; // a linha em que a última aspa abriu (para dizer onde está o problema)
   let linha: string[] = [];
   let campo = "";
   let aspas = false;
@@ -67,7 +89,10 @@ export function lerCsvTexto(texto: string, sep: string): string[][] {
           i++;
         } else aspas = false;
       } else campo += ch;
-    } else if (ch === '"' && campo === "") aspas = true;
+    } else if (ch === '"' && campo === "") {
+      aspas = true;
+      abriu = linhas.length + 1;
+    }
     else if (ch === sep) {
       linha.push(campo);
       campo = "";
@@ -79,23 +104,34 @@ export function lerCsvTexto(texto: string, sep: string): string[][] {
       campo = "";
     } else campo += ch;
   }
+  // uma aspa que abre e nunca fecha engoliria o resto do arquivo dentro de um campo: melhor dizer
+  if (aspas) throw new ErroPlanilha(`na linha ${abriu}, um campo abre aspas e não fecha. Corrija a linha ou salve de novo como .xlsx`);
   if (campo !== "" || linha.length) {
     linha.push(campo);
     linhas.push(linha);
   }
-  return limpar(linhas);
+  return limpar(linhas, linhas.map((_, i) => i + 1));
 }
 
-/** Tira linhas vazias e espaços nas pontas; iguala o comprimento das linhas (a do cabeçalho manda, se for maior). */
-function limpar(linhas: string[][]): string[][] {
-  const cheias = linhas.map((l) => l.map((c) => c.trim())).filter((l) => l.some((c) => c !== ""));
+/** Tira linhas vazias e espaços nas pontas; iguala o comprimento das linhas (a do cabeçalho manda, se for maior).
+ * O número original de cada linha que fica vai junto: é por ele que a Secretaria acha a criança na planilha. */
+function limpar(linhas: string[][], numeros: number[]): { linhas: string[][]; numeros: number[] } {
+  const cheias: string[][] = [];
+  const nums: number[] = [];
+  linhas.forEach((l, i) => {
+    const t = l.map((c) => (c ?? "").trim());
+    if (t.some((c) => c !== "")) {
+      cheias.push(t);
+      nums.push(numeros[i]);
+    }
+  });
   let largura = 0;
   for (const l of cheias) {
     let k = l.length;
     while (k > 0 && l[k - 1] === "") k--;
     largura = Math.max(largura, k);
   }
-  return cheias.map((l) => Array.from({ length: largura }, (_, i) => l[i] ?? ""));
+  return { linhas: cheias.map((l) => Array.from({ length: largura }, (_, i) => l[i] ?? "")), numeros: nums };
 }
 
 // ---------- ZIP ----------
@@ -205,8 +241,11 @@ async function lerXlsx(b: Uint8Array): Promise<Aba[]> {
     const xml = caminho ? await extrair(b, zip, caminho) : null;
     if (xml === null) continue;
     const linhas: string[][] = [];
+    const numeros: number[] = [];
     for (const r of xml.matchAll(/<row\b[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g)) {
       const linha: string[] = [];
+      const rn = Number(atributo(r[0].slice(0, r[0].indexOf(">") + 1), "r"));
+      numeros.push(Number.isInteger(rn) && rn > 0 ? rn : (numeros.at(-1) ?? 0) + 1);
       let proxima = 0;
       for (const c of (r[1] ?? "").matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
         const ref = atributo(c[0], "r");
@@ -224,9 +263,28 @@ async function lerXlsx(b: Uint8Array): Promise<Aba[]> {
       }
       linhas.push(Array.from(linha, (x) => x ?? ""));
     }
-    abas.push({ nome, linhas: limpar(linhas) });
+    mesclar(xml, linhas, numeros);
+    abas.push({ nome, ...limpar(linhas, numeros) });
   }
   return abas;
+}
+
+/** Célula mesclada: o Excel guarda o valor só na primeira e mostra o mesmo em todas ("B2:B3", o endereço de dois
+ * irmãos). Aqui ele vai para as outras, como a pessoa vê na tela. */
+function mesclar(xml: string, linhas: string[][], numeros: number[]): void {
+  const posicao = new Map(numeros.map((n, i) => [n, i]));
+  for (const m of xml.matchAll(/<mergeCell\b[^>]*\bref="([A-Z]+)(\d+):([A-Z]+)(\d+)"/g)) {
+    const [c0, r0, c1, r1] = [coluna(m[1]), Number(m[2]), coluna(m[3]), Number(m[4])];
+    if (r1 - r0 > 5000 || c1 - c0 > 200) continue; // mescla gigante (um título largo): não é dado de criança
+    const i0 = posicao.get(r0);
+    const v = i0 === undefined ? "" : linhas[i0][c0] ?? "";
+    if (!v) continue;
+    for (let r = r0; r <= r1; r++) {
+      const i = posicao.get(r);
+      if (i === undefined) continue;
+      for (let c = c0; c <= c1; c++) if (!linhas[i][c]) linhas[i][c] = v;
+    }
+  }
 }
 
 // ---------- ODS ----------
@@ -239,8 +297,11 @@ async function lerOds(b: Uint8Array): Promise<Aba[]> {
   for (const t of xml.matchAll(/<table:table(\s[^>]*)?>([\s\S]*?)<\/table:table>/g)) {
     const nome = atributo(t[0].slice(0, t[0].indexOf(">") + 1), "table:name") ?? `Aba ${abas.length + 1}`;
     const linhas: string[][] = [];
+    const numeros: number[] = [];
+    let proxima = 1;
     for (const r of t[2].matchAll(/<table:table-row(\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/table:table-row>)/g)) {
       const linha: string[] = [];
+      let vazias = 0; // células vazias pendentes: só entram se vier conteúdo depois (a cauda de 16 mil fica de fora)
       for (const c of (r[2] ?? "").matchAll(/<table:(?:covered-)?table-cell(\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/table:(?:covered-)?table-cell>)/g)) {
         const abre = `<x${c[1] ?? ""}>`;
         // o valor numérico guardado (office:value) é exato; o texto (<text:p>) é como aparece formatado na tela
@@ -252,15 +313,27 @@ async function lerOds(b: Uint8Array): Promise<Aba[]> {
               .replace(/<text:tab\b[^>]*\/>/g, "\t").replace(/<text:line-break\b[^>]*\/>/g, "\n").replace(/<[^>]+>/g, "")))
             .join("\n");
         }
-        // célula repetida (o LibreOffice grava "1.000 células vazias" assim): só repete de verdade se tiver conteúdo
-        const rep = Math.min(Number(atributo(abre, "table:number-columns-repeated") ?? 1), valor ? 1000 : 1);
-        for (let k = 0; k < rep; k++) linha.push(valor);
+        // célula repetida: o LibreOffice grava "duas células vazias" (CPF e telefone em branco) e "16 mil vazias
+        // até o fim da linha" do mesmo jeito. As vazias contam como colunas, senão o endereço muda de coluna
+        const rep = Math.max(1, Number(atributo(abre, "table:number-columns-repeated") ?? 1) || 1);
+        if (!valor) {
+          vazias += rep;
+          continue;
+        }
+        for (let k = 0; k < Math.min(vazias, 1024); k++) linha.push("");
+        vazias = 0;
+        for (let k = 0; k < Math.min(rep, 1024); k++) linha.push(valor);
       }
-      const repLinha = Number(atributo(`<x${r[1] ?? ""}>`, "table:number-rows-repeated") ?? 1);
+      const repLinha = Math.max(1, Number(atributo(`<x${r[1] ?? ""}>`, "table:number-rows-repeated") ?? 1) || 1);
       const cheia = linha.some((x) => x !== "");
-      for (let k = 0; k < (cheia ? Math.min(repLinha, 1000) : 1); k++) linhas.push(linha);
+      // linha cheia repetida (alunos iguais em sequência) é rara; as vazias repetidas só avançam a contagem
+      for (let k = 0; k < (cheia ? Math.min(repLinha, 100_000) : 1); k++) {
+        linhas.push(linha);
+        numeros.push(proxima + k);
+      }
+      proxima += repLinha;
     }
-    abas.push({ nome, linhas: limpar(linhas) });
+    abas.push({ nome, ...limpar(linhas, numeros) });
   }
   return abas;
 }
@@ -284,5 +357,5 @@ export async function lerPlanilha(bytes: Uint8Array, nomeArquivo = ""): Promise<
     throw new ErroPlanilha("o arquivo não é texto nem planilha que eu saiba ler. Salve como .xlsx ou .csv");
   }
   const separador = acharSeparador(texto);
-  return { formato: "csv", codificacao, separador, abas: [{ nome: nomeArquivo || "planilha", linhas: lerCsvTexto(texto, separador) }] };
+  return { formato: "csv", codificacao, separador, abas: [{ nome: nomeArquivo || "planilha", ...lerCsvTexto(texto, separador) }] };
 }

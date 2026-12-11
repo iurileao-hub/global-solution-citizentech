@@ -64,9 +64,10 @@ const REGRAS: [Exclude<Papel, "endereco">, RegExp][] = [
   ["inep", /\binep\b/],
   ["id", /^(matricula|n da matricula|numero da matricula|codigo da matricula|codigo do aluno|cod aluno|codigo aluno|id aluno|id do aluno|ra|registro do aluno|codigo)$/],
   ["escola", /^(escola|nome da escola|escola do aluno|unidade escolar|unidade de ensino|ue|instituicao|escola atual)$/],
+  // a coluna conjunta antes: "Latitude Longitude" casaria com a regra da latitude sozinha
+  ["coord", /^(coordenadas?|coordenadas geograficas|geolocalizacao|localizacao gps|gps|lat long|latitude longitude|lat lon|lat lng|ponto gps)$/],
   ["lat", /^(lat|latitude)( .*)?$/],
   ["lon", /^(lon|lng|long|longitude)( .*)?$/],
-  ["coord", /^(coordenadas?|coordenadas geograficas|geolocalizacao|localizacao gps|gps|lat long|latitude longitude|ponto gps)$/],
   ["cidade", /^(cidade|municipio|municipio de residencia|cidade de residencia)$/],
   ["uf", /^(uf|sigla do estado|sigla uf|estado)$/],
 ];
@@ -176,8 +177,10 @@ const valor = (l: string[], i: number | null): string | null => {
   return v || null;
 };
 
-/** As crianças da aba, só com o que o mapa manda ler. Linha sem endereço nem coordenada nem id fica de fora. */
-export function extrair(linhas: string[][], mapa: Mapa): Crianca[] {
+/** As crianças da aba, só com o que o mapa manda ler. Toda linha com algum conteúdo depois do cabeçalho é uma
+ * criança, mesmo sem endereço nem coordenada: ela aparece como "sem localização" e o impresso a conta entre as que
+ * ficaram de fora, em vez de sumir na leitura (revisão de 10/12). `numeros` é o número de cada linha na planilha. */
+export function extrair(linhas: string[][], mapa: Mapa, numeros?: readonly number[]): Crianca[] {
   const saida: Crianca[] = [];
   for (let i = mapa.cabecalho + 1; i < linhas.length; i++) {
     const l = linhas[i];
@@ -186,10 +189,10 @@ export function extrair(linhas: string[][], mapa: Mapa): Crianca[] {
       : mapa.lat !== null && mapa.lon !== null ? coordenada(l[mapa.lat] ?? "", l[mapa.lon] ?? "")
       : { coord: null, nota: null };
     const id = valor(l, mapa.id);
-    if (!endereco && !c.coord && !id) continue;
+    if (!l.some((x) => (x ?? "").trim())) continue;
     const inepTxt = valor(l, mapa.inep);
     saida.push({
-      linha: i + 1,
+      linha: numeros?.[i] ?? i + 1,
       id,
       endereco,
       cidade: valor(l, mapa.cidade),

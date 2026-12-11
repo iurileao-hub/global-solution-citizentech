@@ -185,14 +185,36 @@ class Indice:
         self.municipio = norm(doc.get("m", ""))
 
 
-def candidatos(endereco: str, municipio: str = "") -> list[str]:
-    """Os trechos do endereço que podem ser nome de lugar, na ordem em que aparecem (e cada um sem o tipo)."""
+# número solto (da casa, do lote, "KM 12") sai da consulta; o número da RODOVIA fica: "ES 379" e "ES 181" são
+# estradas diferentes, e sem o número as duas viravam "RODOVIA ES" (revisão de 10/12)
+TODO_NUMERO = re.compile(r"\b(SN|S N|KM \d+|N \d+|\d+)\b")
+# nome de rodovia ("ES 181", "BR 364", "RODOVIA 262"): sem o número do endereço, o "nome parecido" não pode cair nele
+RODOVIA = re.compile(r"\b(?:AC|AL|AM|AP|BA|BR|CE|DF|ES|GO|MA|MG|MS|MT|PA|PB|PE|PI|PR|RJ|RN|RO|RR|RS|SC|SE|SP|TO|RODOVIA) \d+\b")
+NUMERO_SOLTO = re.compile(r"\b(SN|S N|KM \d+|N \d+|(?<!\b(?:AC|AL|AM|AP|BA|BR|CE|DF|ES|GO|MA|MG|MS|MT|PA|PB|PE|PI|PR|RJ|RN|RO|RR|RS|SC|SE|SP|TO) )(?<!\bRODOVIA )\d+)\b")
+
+
+def digitos(t: str) -> list[str]:
+    """Os números de um nome: no "nome parecido", ES 379 não pode virar ES 181 (quando os dois têm número)."""
+    return re.findall(r"\d+", t)
+
+
+def candidatos(endereco: str, municipio: str = "", rodovia: bool = False) -> list[str]:
+    """Os trechos do endereço que podem ser nome de lugar, na ordem em que aparecem (e cada um sem o tipo), sem
+    número nenhum. Com rodovia=True, só os que mudam quando o número da rodovia fica ("RODOVIA ES 379"): a reserva
+    de achar(), para quando nada mais foi achado."""
     s = re.sub(r"\d{5}-?\d{3}.*$", "", endereco)  # do CEP em diante: CEP, município, UF
     # o número da casa sai ANTES de normalizar: senão "nº 12" vira "N 12" e o N vira "NOSSA" (de "N. Sra.")
     s = re.sub(r"\b(?:N[º°]?|NO|NUM|NUMERO)\.?\s*\d+|\bS\s*/\s*N\b", " ", s, flags=re.IGNORECASE)  # e o "S/N"
-    trechos = [norm(t) for t in re.split(r"[,.;/()]|\s-\s", s)]
-    trechos = [re.sub(r"\s+", " ", re.sub(r"\b(SN|S N|KM \d+|N \d+|\d+)\b", " ", t)).strip() for t in trechos]
+    brutos = [norm(t) for t in re.split(r"[,.;/()]|\s-\s", s)]
     m = norm(municipio)
+    sem = _candidatos([re.sub(r"\s+", " ", TODO_NUMERO.sub(" ", t)).strip() for t in brutos], m)
+    if not rodovia:
+        return sem
+    com = _candidatos([re.sub(r"\s+", " ", NUMERO_SOLTO.sub(" ", t)).strip() for t in brutos], m)
+    return [t for t in com if t not in sem]
+
+
+def _candidatos(trechos: list[str], m: str) -> list[str]:
     cand = [t for t in trechos if t and t not in GENERICOS and t != m]
     cand += [sem_tipo(t) for t in cand if sem_tipo(t) and sem_tipo(t) not in GENERICOS and sem_tipo(t) != m]
     depois = [depois_da_contracao(t) for t in cand]
@@ -205,8 +227,23 @@ def achar(ix: Indice, endereco: str) -> tuple[list[tuple[float, float, int]], st
 
     Níveis: "rua + lugar", "lugar", "rua", "desambiguado", "ambíguo" (com " (nome parecido)" se veio de um nome
     escrito diferente: trigramas em comum acima de PARECIDO ou, sem isso, uma letra de diferença) e "não achado".
-    """
-    cand = candidatos(endereco, ix.municipio)
+
+    Duas passadas: primeiro os nomes sem número nenhum; se nada, a rodovia com o número ("ES 379"). A rodovia vem
+    por último porque é comprida: "BR 364 + Cidade Jardim" cai num trecho da estrada, e o centro do lugar fica mais
+    perto da casa (medido em 37.832 endereços de escola, revisão de 10/12)."""
+    r = _achar(ix, candidatos(endereco, ix.municipio), rodovia=False)
+    if r[1] == "não achado":
+        extra = candidatos(endereco, ix.municipio, rodovia=True)
+        if extra:
+            r = _achar(ix, extra, rodovia=True)
+    return r
+
+
+def _achar(ix: Indice, cand: list[str], rodovia: bool) -> tuple[list[tuple[float, float, int]], str]:
+    # o "nome parecido" respeita o número: sem número no endereço, não cai em rodovia; com número, só no mesmo
+    def pode(t: str, k: str) -> bool:
+        return (not (digitos(t) and digitos(k) and digitos(k) != digitos(t))) if rodovia else not RODOVIA.search(k)
+
     for a in cand:
         for b in cand:
             if a != b and a in ix.pos and b in ix.pos and (ix.pos[a], ix.pos[b]) in ix.pares:
@@ -220,6 +257,8 @@ def achar(ix: Indice, endereco: str) -> tuple[list[tuple[float, float, int]], st
                 continue
             tt = trigramas(t)
             for j, kt in enumerate(ix.tri):
+                if not pode(t, ix.nomes[j]):
+                    continue
                 s = len(tt & kt) / len(tt | kt)
                 if s > sim:
                     melhor, sim = j, s
@@ -232,7 +271,7 @@ def achar(ix: Indice, endereco: str) -> tuple[list[tuple[float, float, int]], st
                     continue
                 tt = trigramas(t)
                 for j, k in enumerate(ix.nomes):
-                    if uma_letra(t, k):
+                    if uma_letra(t, k) and pode(t, k):
                         s = len(tt & ix.tri[j]) / len(tt | ix.tri[j])
                         if s > sim:
                             melhor, sim = j, s

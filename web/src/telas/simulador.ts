@@ -31,7 +31,7 @@ const kmDia = (x: number) => (x < MESMO_LUGAR_KM ? "menos de 1 km" : `${km(x)} k
 
 const MOTIVO: Readonly<Record<string, string>> = {
   sem_coordenada: "a escola não tem coordenada pública no Catálogo de Escolas do INEP",
-  origem_longe: "a escola fica longe da estrada mapeada no OpenStreetMap",
+  origem_longe: "a escola fica longe da rede de estradas do OpenStreetMap",
   sem_rota: "não há rota por estrada na malha viária pública",
   sem_candidata: "não há escola receptora num raio calculável",
   sem_matricula: "sem alunos nas etapas que a busca usa",
@@ -40,7 +40,7 @@ const MOTIVO: Readonly<Record<string, string>> = {
   [NENHUMA_OFERECE]: "nenhuma das 10 receptoras calculadas oferece a etapa",
 };
 const ROTULO_KM: Readonly<Record<string, string>> = {
-  ate_10: "até 10 km", "10_a_30": "de 10 a 30 km", "30_a_50": "de 30 a 50 km", "50_a_100": "de 50 a 100 km",
+  ate_10: "menos de 10 km", "10_a_30": "de 10 a 30 km", "30_a_50": "de 30 a 50 km", "50_a_100": "de 50 a 100 km",
   "100_ou_mais": "100 km ou mais",
 };
 const ROTULO_MIN: Readonly<Record<string, string>> = {
@@ -347,7 +347,7 @@ function faixas(r: Resultado): HTMLElement | null {
   return h("section", { class: "sim-s-faixas" },
     h("h2", null, "Quanta estrada"),
     h("p", null, sem ? `Das ${criancas(r.com_destino)} com destino calculado. ` : "",
-      "Estrada entre a escola fechada e a que receberia: ", h("b", null, "é o mínimo do caminho do ônibus"),
+      "Estrada entre a escola fechada e a que receberia, pelo caminho mais rápido: ", h("b", null, "é a base do caminho do ônibus"),
       ", não o quanto cada criança anda a mais."),
     h("div", { class: "sim-faixas-par" }, tabela("Distância", r.faixas_km, ROTULO_KM, KM_ALEM),
       tabela("Tempo de ônibus", r.faixas_min, ROTULO_MIN, MIN_ALEM)),
@@ -577,8 +577,8 @@ function comoContamos(r: Resultado): HTMLElement {
     h("ul", null,
       h("li", null, "Para cada escola fechada, olhamos as 10 escolas mais próximas por estrada (pré-cálculo pela malha do " +
         "OpenStreetMap). Cada etapa vai para a primeira delas que oferece a etapa e não fecha no plano."),
-      h("li", null, "A distância é a da estrada entre a escola fechada e a que receberia, ida e volta por dia. É o mínimo do " +
-        "caminho do ônibus: quem mora entre as duas escolas anda menos, quem mora do outro lado anda mais."),
+      h("li", null, "A distância é a da estrada entre a escola fechada e a que receberia, ida e volta por dia, pelo caminho mais " +
+        "rápido. É a base do caminho do ônibus: quem mora entre as duas escolas anda menos, quem mora do outro lado anda mais."),
       h("li", null, "A ficha de cada escola responde outra pergunta: a escola mais próxima que recebe TODAS as etapas de uma vez " +
         "(a família inteira num destino só). Por isso a distância aqui pode ser menor que a da ficha."),
       h("li", null, "A ordem dos fechamentos não muda nada: a conta parte sempre da escola de origem da criança, não de uma escola " +
@@ -696,7 +696,7 @@ export async function telaSimulador(main: HTMLElement, g: number, lugarTexto_: s
       h("h1", null, "E se estas escolas fecharem?"),
       h("p", { class: "ficha-onde" }, lugarTexto(mun)),
       h("p", { class: "legenda" }, "Simulação de um plano de fechamento, não previsão: para onde iria cada etapa de cada escola e " +
-        "quanta estrada, no mínimo.")),
+        "quanta estrada isso significa.")),
     mont ? h("div", { class: "sim-barra-plano nao-imprime" }, status, editar) : status,
     falar,
     mont ? mont.el : h("p", null, "Este município não tem escola do campo no índice."),

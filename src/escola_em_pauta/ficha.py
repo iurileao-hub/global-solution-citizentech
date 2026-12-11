@@ -214,8 +214,8 @@ def contexto(d: Diagnostico, hoje: date | None = None) -> dict:
     n_rurais = sum(r.rural for r in d.receptoras)
     chao = d.malha.get("km_por_piso", {})
     total_km = sum(chao.values())
-    leia3 = ["Medimos a estrada de escola a escola. <b>É o mínimo.</b> O ônibus real passa de casa em casa, "
-             "por isso o caminho de verdade é maior."]
+    leia3 = ["Medimos a estrada de escola a escola, <b>pelo caminho mais rápido.</b> O ônibus real passa de casa em "
+             "casa, por isso o caminho de verdade quase sempre é maior."]
     if total_km:
         leia3.append(f"Na região, {chao.get('sem pavimento', 0) / total_km:.0%} das estradas mapeadas são de chão.")
     if d.receptoras:

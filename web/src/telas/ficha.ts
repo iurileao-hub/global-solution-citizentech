@@ -161,8 +161,8 @@ function receptoras(e: Escola, p: Receptora | null): HTMLElement | null {
   const quando = rota.osm ? `, dados de ${data(rota.osm)}` : "";
   return h("section", { class: "s-receptoras" },
     h("h2", null, "Para onde as crianças iriam, e quanta estrada a mais"),
-    h("p", null, "Medimos a estrada de escola a escola, ida e volta, por dia. ", h("b", null, "É o mínimo."),
-      " O ônibus real passa de casa em casa, por isso o caminho de verdade é maior. ", ruraisTexto(rs)),
+    h("p", null, "Medimos a estrada de escola a escola, ida e volta, por dia, ", h("b", null, "pelo caminho mais rápido."),
+      " O ônibus real passa de casa em casa, por isso o caminho de verdade quase sempre é maior. ", ruraisTexto(rs)),
     h("ol", { class: "receptoras", "aria-label": "Escolas que poderiam receber os alunos, da mais perto à mais longe" },
       rs.map((r, i) => receptoraItem(r, e, i, p, Math.max(...rs.map((x) => x.km))))),
     p ? h("p", { class: "legenda nao-imprime" }, `A faixa amarela marca a escola da frase de abertura: a mais perto que ` +

@@ -279,7 +279,7 @@ A versão web está publicada no link da seção Links. Para rodá-la localmente
 ### 7. Clareza, acessibilidade, privacidade e informação não oficial
 
 - **Não oficial.** O aviso aparece na abertura e no rodapé de cada resposta: o assistente é feito por estudantes, não fala por nenhum órgão público, e a pessoa deve confirmar com a Secretaria, o Conselho, o Ministério Público ou a Defensoria. O assistente não promete atendimento nem integração com órgão público.
-- **Privacidade.** O assistente não pede nome, endereço nem documento, e não grava o que é digitado. Os números das escolas são públicos e contam escolas, nunca identificam crianças. Por isso a distância é sempre de escola a escola: calcular a partir da casa de cada criança exigiria um dado pessoal que o problema não justifica.
+- **Privacidade.** O assistente e a ficha não pedem nome, endereço nem documento, e não gravam o que é digitado. Os números das escolas são públicos e contam escolas, nunca identificam crianças. Por isso a ficha mede de escola a escola: a distância a partir da casa de cada criança exige um dado pessoal, e só o modo Secretaria (seção 8) a calcula, no computador de quem já tem esse dado.
 - **Clareza.** Orientações em frases curtas (15 palavras por frase, em média, no modelo B), com o termo técnico explicado quando aparece ("nucleação", "órgão normativo"). O assistente mostra o assunto que entendeu, para a pessoa conferir.
 - **Acessibilidade.** A interface do terminal é só texto, o que funciona com leitores de tela e em computadores modestos, sem internet. As entradas aceitam erros de acento e maiúsculas, a grafia do reconhecimento de voz ("fexar") e siglas ditas letra a letra ("elê dê bê").
 - **Versão web.** Fonte Atkinson Hyperlegible, desenhada para leitores com baixa visão; contraste conferido; alvos de toque grandes; link para pular ao conteúdo; um glossário das palavras da ficha (LDB, PL, INEP, piso, escola receptora), em "Como funciona"; e, no mapa do Brasil, uma lista de estados para quem não acerta as UFs pequenas com o dedo. A primeira tela pesa 38 KB comprimidos, para abrir em conexão fraca, e depois da primeira visita o site funciona sem sinal. A ficha impressa sai em 2 páginas A4, com o verso livre para a comunidade escrever na assembleia.
@@ -294,18 +294,18 @@ Escolas geolocalizadas (Ipea)  ──┼─► diagnosticar(codigo_inep) ─► 
 OpenStreetMap (Geofabrik)      ──┘
 ```
 
-**Rotas.** A malha viária do OpenStreetMap vira um grafo em lista de adjacência (cerca de 2 arestas por nó: uma matriz seria quase toda vazia). O menor caminho sai do algoritmo de Dijkstra com fila de prioridade (`heapq`), com velocidade de ônibus por tipo de via e superfície. As rotas de todas as escolas são **pré-calculadas** por `scripts/precalcular_rotas.py` (retomável, lê cada recorte regional uma vez só) e gravadas no índice, para o assistente responder em milissegundos sem depender de servidor. Uma segunda passada (`scripts/precalcular_rotas_v2.py`) guarda até 10 receptoras por escola e o traçado de cada rota, que a versão web desenha no mapa da escola.
+**Rotas.** A malha viária do OpenStreetMap vira um grafo em lista de adjacência (cerca de 2 arestas por nó: uma matriz seria quase toda vazia). O caminho mais rápido sai do algoritmo de Dijkstra com fila de prioridade (`heapq`), com velocidade de ônibus por tipo de via e superfície; a distância publicada é a desse caminho. As rotas de todas as escolas são **pré-calculadas** por `scripts/precalcular_rotas.py` (retomável, lê cada recorte regional uma vez só) e gravadas no índice, para o assistente responder em milissegundos sem depender de servidor. Uma segunda passada (`scripts/precalcular_rotas_v2.py`) guarda até 10 receptoras por escola e o traçado de cada rota, que a versão web desenha no mapa da escola.
 
 **O retrato nacional.** `scripts/gerar_retrato_rotas.py` resume as rotas em `data/retrato_rotas.json`, por Brasil, região, UF e localização diferenciada. Para cada escola conta a receptora mais próxima por estrada que recebe todas as etapas da escola, o mesmo critério da ficha. Os valores são de ida e volta por dia, de escola a escola, e são piso.
 
 | Recorte | Escolas com rota | Mediana por dia | 1 em cada 10 passa de | 50 km ou mais por dia | Receptora urbana |
 |---|---|---|---|---|---|
-| Brasil | 36.112 de 53.759 | 13 km / 23 min | 37 km / 68 min | 1.810 (5%) | 26% |
-| Sudeste | 5.757 de 6.750 | 16 km / 27 min | 39 km / 72 min | 258 (4%) | 45% |
-| Sul | 3.634 de 4.595 | 18 km / 31 min | 38 km / 71 min | 148 (4%) | 52% |
-| Centro-Oeste | 992 de 1.503 | 35 km / 56 min | 92 km / 161 min | 346 (35%) | 45% |
-| Nordeste | 20.379 de 27.483 | 10 km / 19 min | 30 km / 55 min | 509 (2%) | 18% |
-| Norte | 5.350 de 13.427 | 14 km / 26 min | 51 km / 94 min | 549 (10%) | 13% |
+| Brasil | 36.112 de 53.759 | 12,7 km / 23 min | 36,9 km / 68 min | 1.810 (5%) | 26% |
+| Sudeste | 5.757 de 6.750 | 15,7 km / 27 min | 38,8 km / 72 min | 258 (4%) | 45% |
+| Sul | 3.634 de 4.595 | 17,9 km / 31 min | 37,9 km / 71 min | 148 (4%) | 52% |
+| Centro-Oeste | 992 de 1.503 | 35,2 km / 56 min | 92,0 km / 161 min | 346 (35%) | 45% |
+| Nordeste | 20.379 de 27.483 | 10,4 km / 19 min | 29,5 km / 55 min | 509 (2%) | 18% |
+| Norte | 5.350 de 13.427 | 13,8 km / 26 min | 50,6 km / 94 min | 549 (10%) | 13% |
 
 No Centro-Oeste, 1 em cada 3 escolas fica a 50 km ou mais por dia da receptora. No Brasil, 930 escolas (114 mil alunos) passariam a ter 2 horas ou mais de ônibus por dia. "Receptora urbana" quer dizer que a escola mais próxima que recebe todas as etapas fica na cidade.
 
@@ -317,7 +317,7 @@ A conta procura a receptora entre as 10 escolas mais próximas com rota. A ficha
 
 As escolas sem rota são de cinco tipos: 12.601 sem coordenada na base do Ipea; 4.092 longe demais da estrada mapeada, quase todas no Amazonas e no Pará, onde o transporte pode ser fluvial; 501 sem ligação na malha; 420 sem alunos nas etapas da creche ao ensino médio regular (401 delas só têm turmas de outras modalidades, como EJA ou educação profissional); 33 sem receptora a até 60 km. A cobertura é menor justamente nas escolas indígenas: só 1.142 das 3.664 têm rota.
 
-**Validação.** Em Muniz Freire (ES), na EMEF Durval Máximo, a área técnica do Tribunal de Contas estimou que os alunos "percorreriam até 52 km por dia" até a receptora indicada (Decisão 02423/2025-2). O nosso cálculo, de escola a escola, dá 24,9 km por dia, cerca da metade, porque não conhece a casa de cada criança. A ficha mostra "pelo menos 24 km": todo número de piso é arredondado para baixo, para o "pelo menos" nunca passar do valor calculado. O resultado confirma o número como piso do ônibus que sai da comunidade. Com uma única referência externa, ele vale como ordem de grandeza.
+**Validação.** Em Muniz Freire (ES), na EMEF Durval Máximo, a área técnica do Tribunal de Contas estimou que os alunos "percorreriam até 52 km por dia" até a receptora indicada, a EEEFM Arquimimo Mattos (Decisão 02423/2025-2). O nosso cálculo, de escola a escola, dá 24,9 km por dia, cerca da metade, porque não conhece a casa de cada criança. A ficha mostra "pelo menos 24 km": todo número de piso é arredondado para baixo, para o "pelo menos" nunca passar do valor calculado. O resultado confirma o número como piso do ônibus que sai da comunidade. Com uma única referência externa, ele vale como ordem de grandeza.
 
 **A distância a partir das casas.** Contamos também a partir das casas registradas pelo IBGE ao redor de cada escola (CNEFE 2022), pesadas pelo número de crianças de cada setor do Censo 2022. Numa amostra de 888 escolas do campo sorteadas no país, na escola típica a criança do meio da comunidade faria um trajeto diário parecido com o de escola a escola (3% maior), e 1 em cada 10 crianças faria pelo menos 35% a mais. Mais de 1 em cada 4 crianças mora no caminho e faria menos que o número de escola a escola: ele é piso do ônibus que sai da escola, não de cada criança.
 
@@ -337,9 +337,11 @@ O resultado começa pelas crianças sem destino calculado, com o motivo, antes d
 
 <p align="center"><img src="docs/img/10-web-simulador.png" alt="Simulador no celular: Muniz Freire fechando a EMEF Durval Máximo e a escola que a ficha dela aponta; os números do plano, o aviso de que a ficha sozinha não basta, o cartão de cada escola com o destino de cada etapa e o mapa das estradas do plano" width="70%"></p>
 
+**Modo Secretaria.** A ficha mede de escola a escola porque não conhece a casa de cada criança. A Secretaria de Educação conhece, e é ela que faz o diagnóstico que a lei pede antes de fechar. Na versão web, o modo Secretaria (o link "É da Secretaria e tem a lista dos alunos?", na ficha de cada escola) lê a planilha de matrícula em CSV, XLSX ou ODS e acha cada casa pela coordenada, quando a planilha tem, ou pelo nome do lugar no endereço, num índice dos nomes de rua e de localidade do Cadastro de Endereços do IBGE (CNEFE 2022). O que fica em dúvida vai para uma fila, e a técnica confere uma criança por vez no mapa. Depois, o mesmo Dijkstra mede a estrada de cada casa até a escola de hoje e até as escolas de destino. Saem um impresso com o resumo (quantas crianças em cada faixa de distância, a distância típica e quantas teriam 10 km ou mais a mais por dia) e uma lista por criança, para a Secretaria. Tudo roda no navegador: a planilha não é enviada a lugar nenhum, e o GitHub, que hospeda o site, só fica sabendo a região das casas (quadrados de uns 25 km) e o município, nunca o endereço. Os testes usam listas de crianças fictícias.
+
 **Tendência de matrícula.** Testado em quase 2 mil escolas rurais (DF, SP, ES), prever a matrícula pela reta dos anos anteriores errou mais do que supor que ela fica igual ao último ano (erro médio de 24,4 contra 17,7 alunos em SP). Por isso a ficha e o assistente descrevem a série e não projetam.
 
-Módulos em `src/escola_em_pauta/`: `censo.py`, `geo.py`, `grafo.py`, `osm_local.py`, `rota.py`, `receptoras.py`, `tendencia.py`, `checklist.py`, `ficha.py`, `site.py`. Regenerar os dados exige os arquivos públicos do INEP, do Ipea e da Geofabrik (cerca de 3 GB, fora do repositório) e as dependências de `pyproject.toml`, que pede Python 3.12 ou mais recente. O assistente não precisa de nada disso e roda com Python 3.10 (testado num clone limpo em 06/11/2026).
+Módulos em `src/escola_em_pauta/`: `censo.py`, `geo.py`, `grafo.py`, `osm_local.py`, `rota.py`, `receptoras.py`, `tendencia.py`, `checklist.py`, `ficha.py`, `site.py`, e, para a versão web, `blocos.py` e `malha_web.py` (a malha em quadrados), `casas.py` (a distância a partir das casas do CNEFE) e `lugares.py` (o localizador por nome de lugar do modo Secretaria, que o TypeScript repete e confere contra ele). Regenerar os dados exige os arquivos públicos do INEP, do Ipea e da Geofabrik (cerca de 3 GB, fora do repositório) e as dependências de `pyproject.toml`, que pede Python 3.12 ou mais recente. O assistente não precisa de nada disso e roda com Python 3.10 (testado num clone limpo em 06/11/2026).
 
 ### 9. Conclusões, limitações e melhorias
 
@@ -365,7 +367,7 @@ Módulos em `src/escola_em_pauta/`: `censo.py`, `geo.py`, `grafo.py`, `osm_local
 ## 📁 Estrutura de pastas
 
 * **`src/`** código-fonte. `sistema.py` é o ponto de entrada; `assistente/` é o assistente (só biblioteca padrão); `escola_em_pauta/` lê o Censo, as coordenadas e o OpenStreetMap, calcula as rotas e monta a ficha.
-* **`web/`** a versão web (TypeScript + Vite): `src/nucleo/` é o assistente reescrito, preso ao contrato; `src/telas/` são as telas (ficha, mapa, retrato); `public/sw.js` é o funcionamento sem sinal; `test/` tem os testes, inclusive o do contrato; `scripts/montar_site.mjs` monta o site e as prévias de link.
+* **`web/`** a versão web (TypeScript + Vite): `src/nucleo/` é o assistente reescrito, preso ao contrato; `src/telas/` são as telas (ficha, mapa, retrato, simulador, modo Secretaria); `public/sw.js` é o funcionamento sem sinal; `test/` tem os testes, inclusive o do contrato; `scripts/montar_site.mjs` monta o site e as prévias de link.
 * **`data/`** base de orientações, índice de escolas, fechamentos, retrato das rotas, dados do simulador (`simulacao.json.gz`: as 10 receptoras de cada escola, por município), contratos da web (assistente e simulador), perguntas de teste e resultados da avaliação.
 * **`docs/`** metodologia, uso de IA, roteiro do teste de usabilidade e imagens do README.
 * **`scripts/`** geração do índice, dos fechamentos e do retrato, pré-cálculo das rotas, preparo dos dados da web, prints do README e publicação do site.
@@ -389,7 +391,7 @@ Módulos em `src/escola_em_pauta/`: `censo.py`, `geo.py`, `grafo.py`, `osm_local
 >
 > **Versão web sem servidor, presa ao terminal por um contrato.** A busca foi reescrita em TypeScript (`web/`) para rodar no celular sem baixar 6 MB de Python. O arquivo `data/regressao_web.json` guarda o que o núcleo Python responde às 130 perguntas rotuladas e às buscas de escola, e o teste da web (`web/test/contrato.test.ts`, rodado no GitHub Actions) exige a mesma resposta, palavra por palavra.
 >
-> **Distância como piso.** Sem o endereço das crianças (dado pessoal), o cálculo de escola a escola só pode garantir o mínimo do caminho do ônibus, e a resposta diz isso. Pela mesma razão, todo número de piso é arredondado para baixo: 24,9 km aparece como "pelo menos 24 km", nunca 25.
+> **Distância como piso.** Sem o endereço das crianças (dado pessoal), o cálculo de escola a escola, pelo caminho mais rápido, é a base do caminho do ônibus, e a resposta diz isso. Pela mesma razão, todo número de piso é arredondado para baixo: 24,9 km aparece como "pelo menos 24 km", nunca 25.
 
 ### 📢 Observações Gerais
 

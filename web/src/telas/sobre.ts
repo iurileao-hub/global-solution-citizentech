@@ -26,7 +26,7 @@ const PALAVRAS: [string, string][] = [
   ["LDB", "Lei de Diretrizes e Bases da Educação (Lei 9.394/1996), a lei que organiza a educação no país. O art. 28 trata das escolas do campo e do fechamento."],
   ["Ministério Público", "Órgão que defende os direitos da sociedade, inclusive o direito à educação. Recebe denúncias e pode levar o caso à Justiça."],
   ["Nucleação", "Juntar os alunos de várias escolas pequenas numa escola maior, o \"núcleo\". É o nome técnico mais comum do fechamento."],
-  ["Piso, \"pelo menos\"", "O mínimo do caminho do ônibus. A distância da ficha vai de escola a escola, e o ônibus que sai da comunidade roda pelo menos isso. Cada criança anda conforme onde mora: quem mora entre as duas escolas anda menos, quem mora do outro lado anda mais."],
+  ["Piso, \"pelo menos\"", "A base do caminho do ônibus. A distância da ficha vai de escola a escola pelo caminho mais rápido, e o ônibus que sai da comunidade, passando pelas casas, quase sempre roda mais que isso. Cada criança anda conforme onde mora: quem mora entre as duas escolas anda menos, quem mora do outro lado anda mais."],
   ["PL", "Projeto de lei: uma proposta que ainda está sendo discutida no Congresso. Só vale como lei depois de aprovada e sancionada."],
   ["Resolução CNE/CEB", "Regra nacional do Conselho Nacional de Educação, na parte da educação básica."],
 ];
@@ -79,14 +79,16 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
     h("h2", null, "Quanto o cálculo fica abaixo do real"),
     h("p", null, "Em 2025, a prefeitura de Muniz Freire (ES) anunciou o fim do ensino fundamental na EMEF Durval Máximo. A área " +
       "técnica do Tribunal de Contas estimou que os alunos percorreriam até 52 km por dia até a escola indicada para " +
-      "recebê-los. De escola a escola, o nosso cálculo dá 24,9 km (a ficha diz \"pelo menos 24 km\"): cerca da metade, porque o Tribunal pensa em quem mora mais " +
+      "recebê-los, a EEEFM Arquimimo Mattos. De escola a escola, o nosso cálculo dá 24,9 km (na ficha, \"pelo menos 24 km\" até a " +
+      "Arquimimo; a manchete da ficha fala de outra escola, a mais perto que recebe todas as etapas): cerca da metade, porque o Tribunal pensa em quem mora mais " +
       "longe. Por isso a ficha fala sempre em \"pelo menos\". É uma referência só: mostra a ordem de grandeza, sem autorizar " +
       "um fator de correção. ", h("a", { href: "#/escola/32049501" }, "Ver a ficha da Durval Máximo"), "."),
 
     h("h2", null, "O que fica de fora"),
     h("ul", null,
-      h("li", null, "Onde cada criança mora (é dado pessoal), a rota real do ônibus e a estrada na chuva. Essas perguntas vão " +
-        "para o verso da ficha impressa, para a comunidade responder."),
+      h("li", null, "Na ficha, onde cada criança mora (é dado pessoal), a rota real do ônibus e a estrada na chuva. Essas " +
+        "perguntas vão para o verso da ficha impressa, para a comunidade responder. A distância a partir de cada casa só o " +
+        "modo Secretaria mede, no computador da própria Secretaria."),
       h("li", null, "No Norte, parte do transporte escolar é por rio: a rota por estrada pode não ser o caminho das crianças, e " +
         "a ficha avisa."),
       h("li", null, "As vagas de cada escola receptora não são publicadas."),
@@ -103,9 +105,14 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
       "endereço de internet do aparelho, como qualquer site. Quem preferir pode escolher \"Sem fundo\" embaixo do mapa: a " +
       "escolha fica guardada neste aparelho."),
     h("p", null, "No modo Secretaria, a planilha dos alunos é lida no próprio navegador e não é enviada a lugar nenhum. A página " +
-      "fica só com o endereço e a escola de cada criança e ignora nome, CPF e as outras colunas. O mapa é desenhado com as " +
-      "estradas baixadas junto com a página, sem servidor de mapa e sem relevo nem satélite, porque os pedidos de imagem " +
-      "diriam a esses serviços onde as crianças moram. Nada fica guardado: ao fechar a página, a lista some."),
+      "fica só com o endereço, a cidade, a escola e a coluna que identifica cada criança (de preferência o código de " +
+      "matrícula), e ignora nome, CPF e as outras colunas. Para medir, ela baixa do GitHub, onde o site está publicado, as " +
+      "estradas da região das casas, em quadrados de uns 25 km de lado, e os nomes de lugar de cada cidade da lista. O " +
+      "GitHub fica sabendo a região e os municípios, nunca o endereço. O mapa é desenhado com essas estradas, sem servidor " +
+      "de mapa e sem relevo nem satélite, porque os pedidos de imagem diriam a esses serviços onde as crianças moram."),
+    h("p", null, "Nada fica guardado no navegador: a lista some ao fechar a página (passear por outras páginas do site, na " +
+      "mesma aba, não a apaga). O que a Secretaria baixa, o trabalho salvo e a lista com as distâncias, fica na pasta " +
+      "Downloads do computador."),
 
     h("h2", null, "Quem fez"),
     h("p", null, "Projeto acadêmico do Grupo 9 de Ciência da Computação da FIAP, na Global Solution 2026 (tema CitizenTech): " +

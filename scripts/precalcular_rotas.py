@@ -76,8 +76,10 @@ ESQUEMA_ROTA = 1
 UFS_FLUVIAIS = frozenset({"AM", "PA", "AP"})
 
 AVISOS = {
-    "origem_longe": "A escola fica a {acesso} km da estrada mapeada mais próxima no OpenStreetMap, "
-                    "então não há rota por estrada calculada.",
+    # a malha guarda só a maior parte ligada da rede: estrada local solta, mais perto, não conta (revisão de 10/12)
+    "origem_longe": "No OpenStreetMap, a escola fica a {acesso} km da rede de estradas que chega às outras escolas; "
+                    "pode haver estrada local mais perto, sem ligação com essa rede. Por isso não há rota "
+                    "por estrada calculada.",
     "sem_rota": "A malha do OpenStreetMap não liga esta escola por estrada às escolas próximas que "
                 "poderiam receber os alunos, então não há rota calculada.",
     "sem_candidata": "Não há escola pública ativa com as mesmas etapas a até {raio} km em linha reta.",
@@ -160,7 +162,7 @@ CAMPOS_ROTA = {
     "osm": "data da malha do OpenStreetMap (Geofabrik)",
     "motivo/aviso": "por que não há nenhuma rota (origem_longe, sem_rota, sem_candidata, sem_matricula); "
                     "com rota, aviso = nota sobre transporte fluvial nas UFs da Amazônia",
-    "acesso_km": "distância da escola à estrada mapeada mais próxima, quando é o motivo",
+    "acesso_km": "distância da escola à rede de estradas da malha (a maior parte ligada), quando é o motivo",
 }
 
 

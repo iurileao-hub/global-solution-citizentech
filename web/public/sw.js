@@ -11,8 +11,11 @@
  * com sinal, o service worker apaga o que guardou e se remove. Sem o arquivo, nada muda.
  */
 const VERSAO = "__VERSAO__"; // trocado pelo scripts/montar_site.mjs a cada build
-const CASCA = "casca-" + VERSAO;
-const DADOS = "dados";
+// O armazenamento de cache é do DOMÍNIO (iurileao-hub.github.io), dividido com os outros sites do Pages da mesma
+// conta: todo nome leva o prefixo do projeto, e o service worker só lê e só apaga os seus (revisão de 10/12).
+const PREFIXO = "escola-em-pauta-";
+const CASCA = PREFIXO + "casca-" + VERSAO;
+const DADOS = PREFIXO + "dados";
 const ARQUIVOS_CASCA = __CASCA__; // lista trocada pelo scripts/montar_site.mjs
 
 self.addEventListener("install", (ev) => {
@@ -22,11 +25,28 @@ self.addEventListener("install", (ev) => {
 self.addEventListener("activate", (ev) => {
   ev.waitUntil((async () => {
     for (const nome of await caches.keys()) {
-      if (nome.startsWith("casca-") && nome !== CASCA) await caches.delete(nome);
+      if (nome.startsWith(PREFIXO + "casca-") && nome !== CASCA) await caches.delete(nome);
+      // os nomes sem prefixo das versões até 10/12: apaga só se o que está lá é deste site
+      else if ((nome === "dados" || nome.startsWith("casca-")) && await desteSite(nome)) await caches.delete(nome);
     }
     await self.clients.claim();
   })());
 });
+
+async function desteSite(nome) {
+  const escopo = self.registration.scope;
+  const reqs = await (await caches.open(nome)).keys();
+  return reqs.length > 0 && reqs.every((r) => r.url.startsWith(escopo));
+}
+
+/** O guardado, só nos caches deste site. */
+async function guardado(req, opcoes) {
+  for (const nome of [CASCA, DADOS]) {
+    const r = await (await caches.open(nome)).match(req, opcoes);
+    if (r) return r;
+  }
+  return undefined;
+}
 
 let ultimaChecagem = 0;
 async function talvezDesligar() {
@@ -35,7 +55,7 @@ async function talvezDesligar() {
   try {
     const r = await fetch(new URL("desligar-sw.txt", self.registration.scope), { cache: "no-store" });
     if (!r.ok) return;
-    for (const nome of await caches.keys()) await caches.delete(nome);
+    for (const nome of await caches.keys()) if (nome.startsWith(PREFIXO)) await caches.delete(nome);
     await self.registration.unregister();
     for (const c of await self.clients.matchAll({ type: "window" })) c.navigate(c.url);
   } catch {
@@ -49,14 +69,14 @@ async function redePrimeiro(req, cache) {
     if (resp.ok) (await caches.open(cache)).put(req, resp.clone());
     return resp;
   } catch (e) {
-    const guardado = await caches.match(req, { ignoreSearch: req.mode === "navigate" });
-    if (guardado) return guardado;
+    const salvo = await guardado(req, { ignoreSearch: req.mode === "navigate" });
+    if (salvo) return salvo;
     if (req.mode === "navigate") {
       // link de prévia (escola/<código>.html) sem rede: manda para a ficha no app, que está guardado. Servir a casca
       // ali quebraria, porque os caminhos relativos dela (./assets/) apontariam para escola/assets/.
       const escola = new URL(req.url).pathname.match(/\/escola\/(\d+)\.html$/);
       if (escola) return Response.redirect(new URL(`./#/escola/${escola[1]}`, self.registration.scope).href, 302);
-      const casca = await caches.match(new URL("./", self.registration.scope));
+      const casca = await guardado(new URL("./", self.registration.scope).href);
       if (casca) return casca;
     }
     throw e;
@@ -73,12 +93,34 @@ async function limparDadosVelhos(versao) {
 }
 
 async function guardadoPrimeiro(req, cache) {
-  const guardado = await caches.match(req);
-  if (guardado) return guardado;
+  const salvo = await guardado(req);
+  if (salvo) return salvo;
   const resp = await fetch(req);
   if (resp.ok) (await caches.open(cache)).put(req, resp.clone());
   return resp;
 }
+
+// Na primeira visita, a página baixa os dados ANTES de o service worker assumir: ela manda a lista do que já baixou
+// e ele guarda (do cache HTTP do navegador, quase sempre sem ir à rede). Assim a primeira visita já vale sem sinal.
+self.addEventListener("message", (ev) => {
+  if (ev.data?.tipo !== "guardar" || !Array.isArray(ev.data.urls)) return;
+  const escopo = self.registration.scope;
+  ev.waitUntil((async () => {
+    const cache = await caches.open(DADOS);
+    for (const u of ev.data.urls.slice(0, 500)) {
+      if (typeof u !== "string" || !u.startsWith(escopo + "dados/")) continue;
+      const url = new URL(u);
+      if (!url.searchParams.has("v") && url.pathname !== new URL("dados/versao.json", escopo).pathname) continue;
+      if (await cache.match(u)) continue;
+      try {
+        const r = await fetch(u);
+        if (r.ok) await cache.put(u, r);
+      } catch {
+        /* sem rede: na próxima */
+      }
+    }
+  })());
+});
 
 self.addEventListener("fetch", (ev) => {
   const req = ev.request;

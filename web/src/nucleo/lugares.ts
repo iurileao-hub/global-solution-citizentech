@@ -111,12 +111,30 @@ export class IndiceLugares {
   }
 }
 
-export function candidatos(endereco: string, municipio = ""): string[] {
+/** Número solto (da casa, do lote, "KM 12") sai da consulta; o da RODOVIA fica: "ES 379" e "ES 181" são estradas
+ * diferentes, e sem o número as duas viravam "RODOVIA ES" (revisão de 10/12). */
+const TODO_NUMERO = /\b(SN|S N|KM \d+|N \d+|\d+)\b/g;
+/** Nome de rodovia ("ES 181", "BR 364", "RODOVIA 262"): sem o número do endereço, o "nome parecido" não cai nele. */
+const RODOVIA = /\b(?:AC|AL|AM|AP|BA|BR|CE|DF|ES|GO|MA|MG|MS|MT|PA|PB|PE|PI|PR|RJ|RN|RO|RR|RS|SC|SE|SP|TO|RODOVIA) \d+\b/;
+const NUMERO_SOLTO = /\b(SN|S N|KM \d+|N \d+|(?<!\b(?:AC|AL|AM|AP|BA|BR|CE|DF|ES|GO|MA|MG|MS|MT|PA|PB|PE|PI|PR|RJ|RN|RO|RR|RS|SC|SE|SP|TO) )(?<!\bRODOVIA )\d+)\b/g;
+
+/** Os números de um nome: no "nome parecido", ES 379 não pode virar ES 181 (quando os dois têm número). */
+const digitos = (t: string) => (t.match(/\d+/g) ?? []).join(" ");
+
+/** Os trechos do endereço que podem ser nome de lugar, sem número nenhum. Com `rodovia`, só os que mudam quando o
+ * número da rodovia fica ("RODOVIA ES 379"): a reserva de achar(), como em lugares.py. */
+export function candidatos(endereco: string, municipio = "", rodovia = false): string[] {
   // o número da casa sai ANTES de normalizar: senão "nº 12" vira "N 12" e o N vira "NOSSA" (de "N. Sra.")
   const s = endereco.replace(/\d{5}-?\d{3}.*$/, "").replace(/\b(?:N[º°]?|NO|NUM|NUMERO)\.?\s*\d+|\bS\s*\/\s*N\b/gi, " "); // e o "S/N"
-  const trechos = s.split(/[,.;/()]|\s-\s/).map(norm)
-    .map((t) => t.replace(/\b(SN|S N|KM \d+|N \d+|\d+)\b/g, " ").replace(/\s+/g, " ").trim());
+  const brutos = s.split(/[,.;/()]|\s-\s/).map(norm);
   const m = norm(municipio);
+  const sem = candidatosDe(brutos.map((t) => t.replace(TODO_NUMERO, " ").replace(/\s+/g, " ").trim()), m);
+  if (!rodovia) return sem;
+  const com = candidatosDe(brutos.map((t) => t.replace(NUMERO_SOLTO, " ").replace(/\s+/g, " ").trim()), m);
+  return com.filter((t) => !sem.includes(t));
+}
+
+function candidatosDe(trechos: string[], m: string): string[] {
   const cand = trechos.filter((t) => t && !GENERICOS.has(t) && t !== m);
   const extra = cand.map(semTipo).filter((t) => t && !GENERICOS.has(t) && t !== m);
   const todos = [...cand, ...extra];
@@ -131,10 +149,23 @@ export interface Achado {
   pontos: Nucleo[];
   /** Nível, com " (nome parecido)" quando veio de um nome escrito diferente. */
   nivel: string;
+  /** O nome do índice que deu os pontos (só a tela usa: o contrato compara pontos e nível). */
+  nome?: string;
 }
 
+/** Duas passadas, como em lugares.py: primeiro os nomes sem número; se nada, a rodovia com o número ("ES 379"). A
+ * rodovia vem por último porque é comprida: o centro do lugar fica mais perto da casa que um trecho da estrada. */
 export function achar(ix: IndiceLugares, endereco: string): Achado {
-  const cand = candidatos(endereco, ix.municipio);
+  const r = acharEm(ix, candidatos(endereco, ix.municipio), false);
+  if (r.nivel !== "não achado") return r;
+  const extra = candidatos(endereco, ix.municipio, true);
+  return extra.length ? acharEm(ix, extra, true) : r;
+}
+
+function acharEm(ix: IndiceLugares, cand: string[], rodovia: boolean): Achado {
+  // o "nome parecido" respeita o número: sem número no endereço, não cai em rodovia; com número, só no mesmo
+  const pode = (t: string, k: string) =>
+    rodovia ? !(digitos(t) && digitos(k) && digitos(k) !== digitos(t)) : !RODOVIA.test(k);
   const n = ix.doc.nomes.length;
   for (const a of cand) {
     for (const b of cand) {
@@ -142,7 +173,7 @@ export function achar(ix: IndiceLugares, endereco: string): Achado {
       const ib = ix.pos.get(b);
       if (a !== b && ia !== undefined && ib !== undefined) {
         const p = ix.pares.get(ia * n + ib);
-        if (p) return { pontos: [p], nivel: "rua + lugar" };
+        if (p) return { pontos: [p], nivel: "rua + lugar", nome: `${a}, ${b}` };
       }
     }
   }
@@ -159,6 +190,7 @@ export function achar(ix: IndiceLugares, endereco: string): Achado {
       if (t.length < 5) continue;
       const tt = trigramas(t);
       ix.trigramas().forEach((kt, j) => {
+        if (!pode(t, ix.doc.nomes[j])) return;
         let comum = 0;
         for (const x of tt) if (kt.has(x)) comum += 1;
         const s = comum / (tt.size + kt.size - comum);
@@ -178,7 +210,7 @@ export function achar(ix: IndiceLugares, endereco: string): Achado {
         if (t.length < 6) continue;
         const tt = trigramas(t);
         ix.doc.nomes.forEach((k, j) => {
-          if (!umaLetra(t, k)) return;
+          if (!umaLetra(t, k) || !pode(t, k)) return;
           let comum = 0;
           for (const x of tt) if (tri[j].has(x)) comum += 1;
           const s = comum / (tt.size + tri[j].size - comum);
@@ -199,7 +231,7 @@ export function achar(ix: IndiceLugares, endereco: string): Achado {
   for (const [grupo, rotulo] of [[lugares, "lugar"], [achados, "rua"]] as const) {
     let t: string | null = null;
     for (const [k, v] of grupo) if (v.length === 1 && (t === null || v[0][2] > grupo.get(t)![0][2])) t = k;
-    if (t !== null) return { pontos: [grupo.get(t)![0]], nivel: rotulo + sufixo };
+    if (t !== null) return { pontos: [grupo.get(t)![0]], nivel: rotulo + sufixo, nome: t };
   }
   const nomes = [...achados.keys()];
   for (let i = 0; i < nomes.length; i++) {
@@ -217,11 +249,11 @@ export function achar(ix: IndiceLugares, endereco: string): Achado {
           }
         }
       }
-      if (melhor) return { pontos: [melhor], nivel: "desambiguado" + sufixo };
+      if (melhor) return { pontos: [melhor], nivel: "desambiguado" + sufixo, nome: nomes[i] };
     }
   }
   let t = nomes[0];
   const total = (k: string) => achados.get(k)!.reduce((s, x) => s + x[2], 0);
   for (const k of nomes) if (total(k) > total(t)) t = k;
-  return { pontos: [...achados.get(t)!], nivel: "ambíguo" + sufixo };
+  return { pontos: [...achados.get(t)!], nivel: "ambíguo" + sufixo, nome: t };
 }

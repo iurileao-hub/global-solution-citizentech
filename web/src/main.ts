@@ -156,5 +156,10 @@ versao().then((v) => {
 if ("serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js").catch(() => undefined);
+    // o que esta página baixou antes de o service worker existir: ele guarda, para a primeira visita valer sem sinal
+    navigator.serviceWorker.ready.then((reg) => {
+      const urls = performance.getEntriesByType("resource").map((e) => e.name).filter((u) => u.includes("/dados/"));
+      reg.active?.postMessage({ tipo: "guardar", urls });
+    }).catch(() => undefined);
   });
 }

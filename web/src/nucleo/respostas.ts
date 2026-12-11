@@ -41,6 +41,8 @@ export interface Rota {
   sem_rota?: number;
   osm?: string;
   motivo?: string;
+  /** Só com motivo origem_longe: km da escola até a rede de estradas da malha. */
+  acesso_km?: number;
 }
 
 /** Registro completo de uma escola (data/escolas_campo.json.gz e os pedaços escolas/NNN.json). */
@@ -106,6 +108,13 @@ export function avisoRota(rota: Rota, e: Escola): string {
   if (rota.motivo === "sem_matricula" && e.t) {
     return "A escola não tem alunos nas etapas da creche ao ensino médio regular, que a busca de escolas " +
       "receptoras usa: não há receptoras a calcular.";
+  }
+  if (rota.motivo === "origem_longe" && rota.acesso_km != null && (rota.aviso ?? "").startsWith("A escola fica a")) {
+    // o texto gravado dizia "da estrada mapeada mais próxima", mas a malha guarda só a maior parte ligada da rede: em
+    // ~4 de 10 fichas há estrada local mais perto (revisão de 10/12). Refeito aqui até o próximo pré-cálculo.
+    const acesso = rota.acesso_km.toFixed(1).replace(".", ",");
+    return `No OpenStreetMap, a escola fica a ${acesso} km da rede de estradas que chega às outras escolas; pode ` +
+      "haver estrada local mais perto, sem ligação com essa rede. Por isso não há rota por estrada calculada.";
   }
   return rota.aviso || "";
 }

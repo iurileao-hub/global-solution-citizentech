@@ -173,7 +173,7 @@ export async function pranchaBrasil(alvo: HTMLElement, texto: HTMLElement): Prom
 }
 
 const MOTIVO_SEM_ROTA: Record<string, string> = {
-  sem_coordenada: "sem localização pública", origem_longe: "longe da estrada mapeada",
+  sem_coordenada: "sem localização pública", origem_longe: "longe da rede de estradas",
   sem_rota: "sem ligação na malha viária", sem_matricula: "sem alunos nas etapas regulares",
   sem_candidata: "sem escola receptora a até 60 km",
 };
@@ -286,14 +286,14 @@ export async function telaRetrato(main: HTMLElement, g: number, ufPedida: string
       h("h1", null, "Se as escolas do campo fechassem, quanto as crianças passariam a viajar?"),
       h("p", { class: "sub" }, `A conta foi feita para as ${mil(b.com_rota)} escolas do campo com rota calculada ` +
         `(${pct(b.com_rota / b.escolas)} das ${mil(b.escolas)}): a estrada até a escola mais próxima que recebe todas as etapas ` +
-        "dela, de escola a escola, ida e volta. É o mínimo do caminho do ônibus que sai da comunidade: quem mora entre as " +
+        "dela, de escola a escola, ida e volta, pelo caminho mais rápido. É a base do caminho do ônibus que sai da comunidade: quem mora entre as " +
         "duas escolas anda menos, quem mora do outro lado anda mais.")),
     h("ul", { class: "brasil-numeros" },
       h("li", null, h("b", null, `${String(b.km_ida_volta.mediana).replace(".", ",")} km`), "por dia é a distância mediana, pelo menos"),
       h("li", null, h("b", null, mil(duas?.escolas ?? 0)), `escolas, com ${mil(duas?.alunos ?? 0)} alunos, passariam a ter duas horas ou mais de ônibus por dia`),
       h("li", null, h("b", null, mil(b.receptora_urbana)), `escolas mandariam os alunos para uma escola urbana (${mil(b.alunos_receptora_urbana ?? 0)} alunos)`),
       h("li", null, h("b", null, mil(sc)), `escolas não têm localização pública no INEP, e outras ${mil(b.escolas - b.com_rota - sc)} ` +
-        "ficaram sem rota por outros motivos (a maioria longe da estrada mapeada, no Norte). Para elas, o assistente não estima")),
+        "ficaram sem rota por outros motivos (a maioria longe da rede de estradas mapeada, no Norte). Para elas, o assistente não estima")),
     h("div", { class: "duas" },
       h("figure", { class: "prancha", style: "margin:1rem 0" },
         h("div", { class: "prancha-titulo" }, h("h2", null, "Mapa do Brasil"), tituloMapa),

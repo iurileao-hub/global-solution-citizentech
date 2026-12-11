@@ -149,6 +149,13 @@ def aviso_rota(rota: dict, e: dict) -> str:
     if rota.get("motivo") == "sem_matricula" and e.get("t"):
         return ("A escola não tem alunos nas etapas da creche ao ensino médio regular, que a busca de escolas "
                 "receptoras usa: não há receptoras a calcular.")
+    if rota.get("motivo") == "origem_longe" and rota.get("acesso_km") is not None and (rota.get("aviso") or "").startswith("A escola fica a"):
+        # o texto gravado no pré-cálculo dizia "da estrada mapeada mais próxima", mas a malha só guarda a maior parte
+        # ligada da rede: em ~4 de 10 fichas há estrada local mais perto (revisão de 10/12). Refeito aqui até o
+        # próximo pré-cálculo gravar o texto novo.
+        acesso = f"{rota['acesso_km']:.1f}".replace(".", ",")
+        return (f"No OpenStreetMap, a escola fica a {acesso} km da rede de estradas que chega às outras escolas; pode "
+                "haver estrada local mais perto, sem ligação com essa rede. Por isso não há rota por estrada calculada.")
     return rota.get("aviso") or ""
 
 

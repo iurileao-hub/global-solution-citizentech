@@ -167,8 +167,8 @@ export function umaCasa(x: number): string {
 }
 
 function avisoAcesso(ao: number, ad: number): string {
-  const texto = ao > KM_ACESSO_MAX ? `${ORIGEM_LONGE} ${umaCasa(ao)} km da estrada mapeada mais próxima`
-    : `receptora a ${umaCasa(ad)} km da estrada mapeada mais próxima`;
+  const texto = ao > KM_ACESSO_MAX ? `${ORIGEM_LONGE} ${umaCasa(ao)} km da rede de estradas que liga as escolas`
+    : `receptora a ${umaCasa(ad)} km da rede de estradas que liga as escolas`;
   return texto.replace(".", ",");  // só a primeira, como replace(".", ",", 1)
 }
 

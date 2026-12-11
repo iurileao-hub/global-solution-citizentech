@@ -68,8 +68,8 @@ describe("leitura da planilha", () => {
   it("separador e aspas", () => {
     expect(acharSeparador('"a;b",c,d\n1;2;3;4;5')).toBe(",");
     expect(acharSeparador("a\tb\tc")).toBe("\t");
-    expect(lerCsvTexto('a;"b;""c"""\r\n1;2\r\n', ";")).toEqual([["a", 'b;"c"'], ["1", "2"]]);
-    expect(lerCsvTexto("a,b\n1", ",")).toEqual([["a", "b"], ["1", ""]]);
+    expect(lerCsvTexto('a;"b;""c"""\r\n1;2\r\n', ";").linhas).toEqual([["a", 'b;"c"'], ["1", "2"]]);
+    expect(lerCsvTexto("a,b\n1", ",").linhas).toEqual([["a", "b"], ["1", ""]]);
   });
 
   it("deflate do navegador lê o que o zlib comprime (o mesmo formato do ZIP)", async () => {

@@ -1,5 +1,5 @@
 {
- "rota_py_sha256": "3a8f000355da364ec604299362ade588e08ffa82c753a706efc560bd91104914",
+ "rota_py_sha256": "9f9f6dcf39c2f404a825569f38691b60cb1a3aca21247355762fa3543e7c4707",
  "casos": [
   {
    "nome": "PB 25036831: escola, receptoras e crianças fictícias",
@@ -705,7 +705,7 @@
      "chao": null,
      "reta": 17.020228102719216,
      "acesso": 2.596349494977661,
-     "aviso": "receptora a 2,6 km da estrada mapeada mais próxima"
+     "aviso": "receptora a 2,6 km da rede de estradas que liga as escolas"
     }
    ]
   },
@@ -765,7 +765,7 @@
      "chao": null,
      "reta": 13.145142570097258,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -773,7 +773,7 @@
      "chao": null,
      "reta": 12.041941999818917,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -781,7 +781,7 @@
      "chao": null,
      "reta": 11.948088763136797,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -789,7 +789,7 @@
      "chao": null,
      "reta": 15.037225738117233,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -797,7 +797,7 @@
      "chao": null,
      "reta": 15.107722749499855,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -805,7 +805,7 @@
      "chao": null,
      "reta": 10.59926163845164,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -813,7 +813,7 @@
      "chao": null,
      "reta": 10.100485529864182,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -821,7 +821,7 @@
      "chao": null,
      "reta": 9.580870934829502,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -829,7 +829,7 @@
      "chao": null,
      "reta": 28.8623286956369,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -837,7 +837,7 @@
      "chao": null,
      "reta": 6.648497406623937,
      "acesso": 1.3322962988502747,
-     "aviso": "a escola de origem fica a 1,3 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,3 km da rede de estradas que liga as escolas"
     }
    ]
   },
@@ -1545,7 +1545,7 @@
      "chao": null,
      "reta": 10.788637903533598,
      "acesso": 1.7420407062800298,
-     "aviso": "receptora a 1,7 km da estrada mapeada mais próxima"
+     "aviso": "receptora a 1,7 km da rede de estradas que liga as escolas"
     }
    ]
   },
@@ -2385,7 +2385,7 @@
      "chao": null,
      "reta": 6.282862038597836,
      "acesso": 2.417694535613957,
-     "aviso": "receptora a 2,4 km da estrada mapeada mais próxima"
+     "aviso": "receptora a 2,4 km da rede de estradas que liga as escolas"
     }
    ]
   },
@@ -3285,7 +3285,7 @@
      "chao": null,
      "reta": 6.334063871709248,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -3293,7 +3293,7 @@
      "chao": null,
      "reta": 7.0219524591603815,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -3301,7 +3301,7 @@
      "chao": null,
      "reta": 7.0219524591603815,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -3309,7 +3309,7 @@
      "chao": null,
      "reta": 7.020075938987488,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -3317,7 +3317,7 @@
      "chao": null,
      "reta": 7.023468591521516,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -3325,7 +3325,7 @@
      "chao": null,
      "reta": 7.002093685654564,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -3333,7 +3333,7 @@
      "chao": null,
      "reta": 7.021750336131378,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -3341,7 +3341,7 @@
      "chao": null,
      "reta": 7.015028286718423,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -3349,7 +3349,7 @@
      "chao": null,
      "reta": 7.020707034278088,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     },
     {
      "km": null,
@@ -3357,7 +3357,7 @@
      "chao": null,
      "reta": 7.020267061367815,
      "acesso": 1.5204969803900963,
-     "aviso": "a escola de origem fica a 1,5 km da estrada mapeada mais próxima"
+     "aviso": "a escola de origem fica a 1,5 km da rede de estradas que liga as escolas"
     }
    ]
   },

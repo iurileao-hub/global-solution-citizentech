@@ -127,9 +127,9 @@ class Rota:
 def _aviso_acesso(acesso_o: float, acesso_d: float) -> str:
     """Diz QUAL ponta está longe da estrada: a escola de origem (vale para todas as receptoras) ou a receptora."""
     if acesso_o > KM_ACESSO_MAX:
-        texto = f"{ORIGEM_LONGE} {acesso_o:.1f} km da estrada mapeada mais próxima"
+        texto = f"{ORIGEM_LONGE} {acesso_o:.1f} km da rede de estradas que liga as escolas"
     else:
-        texto = f"receptora a {acesso_d:.1f} km da estrada mapeada mais próxima"
+        texto = f"receptora a {acesso_d:.1f} km da rede de estradas que liga as escolas"
     return texto.replace(".", ",", 1)
 
 

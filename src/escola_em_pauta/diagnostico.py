@@ -70,7 +70,8 @@ def diagnosticar(codigo_inep: int, k: int = 6, grafo_area=None) -> Diagnostico:
         origem_longe = next((r.aviso for r in lista if r.aviso and r.aviso.startswith(ORIGEM_LONGE)), None)
         if origem_longe:  # a mesma causa para todas as linhas: dita uma vez aqui, não em cada receptora
             avisos.append(origem_longe.replace(ORIGEM_LONGE, "Esta escola fica a", 1)
-                          + " no OpenStreetMap, por isso não há rota calculada; a distância em linha reta aparece como limite inferior.")
+                          + " no OpenStreetMap (pode haver estrada local mais perto, sem ligação com essa rede), por isso não há "
+                          "rota calculada; a distância em linha reta aparece como limite inferior.")
         elif not any(r.km_ida_volta_piso is not None for r in lista):
             avisos.append("Nenhuma rota encontrada na malha do OpenStreetMap; a linha reta aparece como limite inferior.")
 
