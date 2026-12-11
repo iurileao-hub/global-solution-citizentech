@@ -10,13 +10,13 @@
  * Desligar (kill switch): publicar um arquivo "desligar-sw.txt" na raiz do site. Na próxima vez que a página abrir
  * com sinal, o service worker apaga o que guardou e se remove. Sem o arquivo, nada muda.
  */
-const VERSAO = "20a190b3ad-1fc51947bd50"; // trocado pelo scripts/montar_site.mjs a cada build
+const VERSAO = "9cc44789db-f18977532c75"; // trocado pelo scripts/montar_site.mjs a cada build
 // O armazenamento de cache é do DOMÍNIO (iurileao-hub.github.io), dividido com os outros sites do Pages da mesma
 // conta: todo nome leva o prefixo do projeto, e o service worker só lê e só apaga os seus (revisão de 10/12).
 const PREFIXO = "escola-em-pauta-";
 const CASCA = PREFIXO + "casca-" + VERSAO;
 const DADOS = PREFIXO + "dados";
-const ARQUIVOS_CASCA = ["./","assets/alegreya-BG9rTJo4.woff2","assets/alegreya-italico-BXpar-rJ.woff2","assets/atkinson-next-BcXVPD7q.woff2","assets/ficha-fpYG1zA4.js","assets/formato-B-7mJIgV.js","assets/index-C-ZCQcOg.css","assets/index-CDu3JEA_.js","assets/prancha-BWmw4vGW.js","assets/retrato-HGVfDyRV.js","assets/secretaria-fu-cZreC.js","assets/secretaria.worker-Ddmxu_8W.js","assets/simulador-Drzebpe4.js","assets/sobre-BrrCH6jA.js","assets/ufs-Bm-G0-1V.js","icone-192.png","icone-512.png","icone.svg","manifest.webmanifest"]; // lista trocada pelo scripts/montar_site.mjs
+const ARQUIVOS_CASCA = ["./","assets/alegreya-BG9rTJo4.woff2","assets/alegreya-italico-BXpar-rJ.woff2","assets/atkinson-next-BcXVPD7q.woff2","assets/ficha-DFy_JZz-.js","assets/formato-D294DNb2.js","assets/index-B26Ycza-.css","assets/index-CWZP-Z0e.js","assets/prancha-DhEkTfd6.js","assets/retrato-4QnSax7S.js","assets/secretaria-DHyEH5Rh.js","assets/secretaria.worker-Ddmxu_8W.js","assets/simulador-D0JQYv5S.js","assets/sobre-OBQ7iPJZ.js","assets/ufs-Bm-G0-1V.js","icone-192.png","icone-512.png","icone.svg","manifest.webmanifest"]; // lista trocada pelo scripts/montar_site.mjs
 
 self.addEventListener("install", (ev) => {
   ev.waitUntil(caches.open(CASCA).then((c) => c.addAll(ARQUIVOS_CASCA)).then(() => self.skipWaiting()));
