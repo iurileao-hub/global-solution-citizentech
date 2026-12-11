@@ -17,6 +17,8 @@ dependencies = [
 dev = ["pytest>=8"]
 # camada das casas (scripts/calcular_casas.py): só o preparo e o lote, fora do site e do terminal
 casas = ["numpy>=1.26", "scipy>=1.11", "shapely>=2.0"]
+# percurso do aluno (scripts/preparar_rendimento.py): ler as planilhas do INEP; o site e o terminal só leem o resultado
+rendimento = ["openpyxl>=3.1"]
 
 [project.scripts]
 escola-em-pauta = "escola_em_pauta.cli:main"

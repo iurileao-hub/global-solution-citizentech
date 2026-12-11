@@ -2,6 +2,7 @@
 
 import { contexto, nomesProntos } from "../dados";
 import { h } from "../dom";
+import { anosTexto, celulas, type Comparada, type DocRendimento, ROTULO_REND } from "../nucleo/rendimento";
 
 export const EXEMPLOS = [
   "Durval Máximo",
@@ -127,4 +128,23 @@ export function partesComCodigos(texto: string, pergunta: (c: string) => string 
 export function comCodigos(texto: string, pergunta: (c: string) => string | undefined): (string | HTMLElement)[] {
   return partesComCodigos(texto, pergunta).map((x) =>
     typeof x === "string" ? x : h("a", { href: `#/orientacao/${x.rid}` }, `“${x.pergunta}”`));
+}
+
+/** A tabela de reprovação, abandono e IDEB de uma etapa (rendimento.comparacao): a escola em discussão, destacada,
+ * depois cada escola que recebe a etapa. A ficha rotula as receptoras com a letra da lista; o impresso da
+ * Secretaria, com o número do destino. */
+export function tabelaPercurso<R extends { c: number; n: string }>(c: Comparada<R>, doc: DocRendimento,
+  rotulo: (r: R) => string, propria = "Esta escola"): HTMLElement {
+  return h("div", { class: "tabela-rolagem" }, h("table", { class: "quadro percurso" },
+    h("caption", null, ROTULO_REND[c.etapa]),
+    h("thead", null, h("tr", null, h("th", { scope: "col" }, "Escola"),
+      h("th", { scope: "col", class: "num" }, `Matrículas, ${anosTexto(doc.anos)}`), h("th", { scope: "col", class: "num" }, "Reprovações"),
+      h("th", { scope: "col", class: "num" }, "Abandonos"), h("th", { scope: "col", class: "num" }, `IDEB ${doc.ano_ideb}`))),
+    h("tbody", null, c.linhas.map((x) => {
+      const k = celulas(x.linha, doc.anos);
+      return h("tr", { class: x.escola ? null : "destaque" },
+        h("th", { scope: "row" }, x.escola ? rotulo(x.escola) : propria),
+        h("td", { class: "num" }, k.matriculas), h("td", { class: "num" }, k.rep), h("td", { class: "num" }, k.ab),
+        h("td", { class: "num" }, k.ideb));
+    }))));
 }

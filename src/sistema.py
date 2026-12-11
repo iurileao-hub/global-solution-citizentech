@@ -24,6 +24,7 @@ sys.path.insert(0, str(SRC))
 from assistente import base as base_mod          # noqa: E402
 from assistente import escolas as escolas_mod    # noqa: E402
 from assistente import fechamentos as fech_mod   # noqa: E402
+from assistente import rendimento as rend_mod  # noqa: E402
 from assistente import respostas                 # noqa: E402
 from assistente.nucleo import Contexto, escola, lista_escolas, montar, responder  # noqa: E402
 from assistente.texto import NUMEROS, normalizar  # noqa: E402
@@ -31,6 +32,7 @@ from assistente.texto import NUMEROS, normalizar  # noqa: E402
 ARQ_BASE = RAIZ / "data" / "base_orientacoes.json"
 ARQ_ESCOLAS = RAIZ / "data" / "escolas_campo.json.gz"
 ARQ_FECHAMENTOS = RAIZ / "data" / "fechamentos.json"
+ARQ_RENDIMENTO = RAIZ / "data" / "rendimento.json.gz"
 
 MENU = """
 O que você quer fazer?
@@ -266,7 +268,13 @@ def main(argv: list[str] | None = None) -> int:
     except fech_mod.ErroFechamentos as e:
         print(f"Aviso: {e}\nO assistente funciona, mas sem os números de fechamento por lugar.", file=sys.stderr)
         doc_fech = None
-    ctx = montar(base, doc_escolas, doc_fech)
+    try:
+        doc_rend = rend_mod.carregar(ARQ_RENDIMENTO)
+    except rend_mod.ErroRendimento as e:
+        print(f"Aviso: {e}\nO assistente funciona, mas a ficha da escola sai sem reprovação, abandono e IDEB.",
+              file=sys.stderr)
+        doc_rend = None
+    ctx = montar(base, doc_escolas, doc_fech, doc_rend)
 
     if args.avaliar:
         from assistente import avaliacao

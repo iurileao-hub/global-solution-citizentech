@@ -291,7 +291,8 @@ O assistente é a camada de consulta da **Escola em Pauta**, que gera, para cada
 ```
 Censo Escolar (INEP, 2019-2025) ─┐
 Escolas geolocalizadas (Ipea)  ──┼─► diagnosticar(codigo_inep) ─► ficha (site) e índice do assistente
-OpenStreetMap (Geofabrik)      ──┘
+OpenStreetMap (Geofabrik)      ──┤
+Rendimento e IDEB (INEP)       ──┘
 ```
 
 **Rotas.** A malha viária do OpenStreetMap vira um grafo em lista de adjacência (cerca de 2 arestas por nó: uma matriz seria quase toda vazia). O caminho mais rápido sai do algoritmo de Dijkstra com fila de prioridade (`heapq`), com velocidade de ônibus por tipo de via e superfície; a distância publicada é a desse caminho. As rotas de todas as escolas são **pré-calculadas** por `scripts/precalcular_rotas.py` (retomável, lê cada recorte regional uma vez só) e gravadas no índice, para o assistente responder em milissegundos sem depender de servidor. Uma segunda passada (`scripts/precalcular_rotas_v2.py`) guarda até 10 receptoras por escola e o traçado de cada rota, que a versão web desenha no mapa da escola.
@@ -325,7 +326,9 @@ Quem frequenta qual escola não é público, então estimamos: cada casa fica co
 
 <p align="center"><img src="docs/img/09-web-impressao.png" alt="Ficha da EMEF Durval Máximo impressa em duas páginas A4" width="90%"></p>
 
-A ficha impressa ocupa 2 páginas A4. Na frente ficam os números, as escolas que receberiam os alunos e o mapa. No verso, as perguntas que só a comunidade responde, com espaço para escrever na assembleia, e o que a lei pede, item por item.
+A ficha impressa ocupa 2 páginas A4. Na frente ficam os números, as escolas que receberiam os alunos e o mapa. No verso, as perguntas que só a comunidade responde, com espaço para escrever na assembleia, e o que a lei pede, item por item. Quando a escola tem ensino fundamental ou médio, uma terceira página traz a reprovação, o abandono e o IDEB.
+
+**Percurso do aluno.** O PL 3.091/2024 (art. 4º, III) pede que o diagnóstico trate do percurso do aluno: rendimento, aprendizagem e continuidade. A ficha mostra, em cada etapa da escola, as reprovações e os abandonos de 2023 a 2025 (Taxas de Rendimento por escola, do INEP) e o IDEB de 2023, ao lado da mesma etapa nas escolas que receberiam os alunos. O INEP publica a taxa, não o número de alunos, e 4 em cada 10 escolas do campo têm menos de 30 alunos no fundamental; nelas, a taxa de um ano quase não prevê a do ano seguinte. Por isso a ficha soma os três anos e conta crianças (a taxa vezes a matrícula do Censo, uma conta aproximada), com a porcentagem ao lado. O IDEB é divulgado para só 26% das escolas do campo com anos iniciais, e para 1% das que têm menos de 20 alunos por ano na etapa. A ficha diz isso junto da tabela, porque a falta da nota não é resultado ruim. Ela também não compara as escolas por conta própria: nos dados, a escola que receberia os alunos reprova mais (por mais de 1 ponto percentual) em 32% dos pares e menos em 30%. `scripts/preparar_rendimento.py` monta `data/rendimento.json.gz`; o terminal, a ficha e o impresso do modo Secretaria usam o mesmo arquivo, e o texto do Python e do site é conferido em 203 escolas (`data/contrato_rendimento`).
 
 **O simulador de plano ("e se estas escolas fecharem?").** A ficha mede uma escola fechando com todas as outras abertas. Fechamento real vem em lote: 93% das 19.159 extinções de 2019 a 2025 aconteceram em município e ano com duas ou mais, e 56% em lotes de dez ou mais. Num plano assim, a escola que a ficha aponta como destino pode fechar também. Se cada município fechasse as escolas do campo com menos de 30 alunos, isso aconteceria com 29,7% das crianças cuja ficha aponta um destino (35.886 de 120.875). O impacto de um plano não é a soma das fichas.
 
@@ -354,6 +357,7 @@ Módulos em `src/escola_em_pauta/`: `censo.py`, `geo.py`, `grafo.py`, `osm_local
 - Cerca de 23% das escolas do campo (12.601) não têm coordenada pública e ficam sem distância. A lacuna é da fonte oficial: o Catálogo de Escolas do INEP, de onde vêm as coordenadas do Ipea, tem ponto para só 1 delas (conferido em 05/11/2026; nas 155 mil escolas com ponto nas duas bases, as coordenadas são idênticas).
 - Escola perto da divisa entre regiões só procura receptoras na malha da própria região. Medido em 05/11/2026: em até 174 escolas (0,4% das que têm rota), uma das 4 candidatas mais próximas em linha reta fica em outra região e não entrou na lista, e a receptora real pode estar mais perto que a listada.
 - O simulador fecha só escolas do campo de um município por vez: escola urbana e de outro município entram como destino, mas não podem fechar no plano (os alunos delas não estão no índice). Onde falta rota, falta simulação: num plano "menos de 30 alunos" no país inteiro, 41% das crianças ficariam sem destino calculado, quase todas no Norte, onde está o maior lote de fechamento da série (Afuá/PA, 119 escolas em 2021).
+- Reprovação e abandono em número de crianças são aproximados (o INEP publica a taxa, com uma casa decimal), e a aprovação não mede aprendizagem. O IDEB, que mede, falta justamente nas escolas pequenas.
 - As normas mudam. Se o PL 3.091/2024 virar lei, ele substitui o parágrafo único do art. 28 da LDB, e a base precisa ser revista.
 
 **Melhorias possíveis.**
@@ -410,6 +414,7 @@ Ver a seção 5. Resumo: `python src/sistema.py`, com Python 3.10 ou mais recent
 - Censo Escolar da Educação Básica, INEP (microdados por escola, 2019 a 2025).
 - Escolas geolocalizadas, Ipea (pacote `geobr`, base de 2023).
 - © colaboradores do OpenStreetMap, dados sob licença ODbL (recortes da Geofabrik). As distâncias, os tempos e os trechos de estrada de chão do índice e do retrato derivam dessa base e seguem a mesma licença.
+- Taxas de Rendimento Escolar por escola (2023 a 2025) e Ideb por escola (2023), INEP.
 - Cadastro Nacional de Endereços para Fins Estatísticos (CNEFE) e Agregados por Setores Censitários, IBGE (Censo Demográfico 2022), na distância a partir das casas.
 - Normas: textos oficiais conferidos em 05/11/2026; lista completa com URL em cada registro de `data/base_orientacoes.json`.
 

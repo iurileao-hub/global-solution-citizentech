@@ -201,8 +201,8 @@ export function recebeTodas(r: Receptora, origem: Escola): boolean {
   return Object.keys(origem.e).every((k) => tem.has(k));
 }
 
-export function textoEscola(base: Base, e: Escola, fonteDados: string, dataVerif: string, extras: string[] = []):
-  string {
+export function textoEscola(base: Base, e: Escola, fonteDados: string, dataVerif: string, extras: string[] = [],
+  percurso: string[] = []): string {
   const local = e.z === "rural" ? "rural" : "urbana, mas a maioria dos alunos mora na zona rural";
   const etapas = Object.entries(e.e).map(([k, v]) => `${ETAPA[k]}: ${v}`).join("; ") || (e.t
     ? "nenhum da creche ao ensino médio regular; podem ser de EJA ou de educação profissional"
@@ -237,6 +237,8 @@ export function textoEscola(base: Base, e: Escola, fonteDados: string, dataVerif
   } else {
     linhas.push(NAO_CALCULADA);
   }
+  // o bloco de reprovação, abandono e IDEB (rendimento.textoPercurso), no mesmo lugar que o terminal o põe
+  linhas.push(...percurso);
   linhas.push(`Fonte: ${fonteDados} (dados baixados em ${data(dataVerif)}).`);
   const ids = ligacoesDaEscola(base, e);
   if (ids.length) linhas.push("", "Para continuar:", ...ids.map((x) => item(base, x)));

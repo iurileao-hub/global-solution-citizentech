@@ -21,11 +21,11 @@ import re
 from dataclasses import dataclass, field
 
 from . import fechamentos as fech_mod
+from . import rendimento as rend_mod
 from . import respostas
 from .base import Base
-from .busca import IndiceOrientacoes
+from .busca import IndiceOrientacoes, Resultado
 from .escolas import IndiceEscolas
-from .busca import Resultado
 from .texto import codigo_falado, normalizar, termos
 
 MAX_ESCOLAS_LISTA = 8
@@ -37,6 +37,7 @@ class Contexto:
     indice: IndiceOrientacoes
     escolas: IndiceEscolas | None = None          # None = índice de escolas indisponível (degrada)
     fechamentos: dict | None = None               # números de fechamento por lugar (F5); None = indisponível
+    rendimento: dict | None = None                # reprovação, abandono e IDEB por escola; None = sem o bloco
 
 
 @dataclass
@@ -48,9 +49,20 @@ class Resposta:
     parcial: bool = False  # respondeu avisando que parte da pergunta ficou sem cobertura
 
 
-def montar(base: Base, doc_escolas: dict | None, doc_fechamentos: dict | None = None) -> Contexto:
+def montar(base: Base, doc_escolas: dict | None, doc_fechamentos: dict | None = None,
+           doc_rendimento: dict | None = None) -> Contexto:
     return Contexto(base, IndiceOrientacoes(base), IndiceEscolas(doc_escolas) if doc_escolas else None,
-                    doc_fechamentos)
+                    doc_fechamentos, doc_rendimento)
+
+
+def percurso(ctx: Contexto, e: dict) -> list[str] | None:
+    """O bloco de rendimento da escola e das receptoras da ficha, se o arquivo foi carregado."""
+    doc = ctx.rendimento
+    if not doc:
+        return None
+    rs = (e.get("rota") or {}).get("receptoras") or []
+    rd = {str(c): doc["escolas"][str(c)] for c in [e["c"], *(r["c"] for r in rs)] if str(c) in doc["escolas"]}
+    return rend_mod.texto(e, rs, rd, doc["anos"], doc["ano_ideb"]) or None
 
 
 def _lugar_desempata(ctx: Contexto, r, texto: str):
@@ -159,8 +171,8 @@ def escola(ctx: Contexto, e: dict, modelo: str = "B", extras: list[str] | None =
     doc = ctx.escolas.doc
     lig = set(ctx.base.ligacoes_escola.get("sempre", [])) | set(ctx.base.ligacoes_escola.get(e["d"] or "", []))
     extras = [x for x in (extras or []) if x not in lig]          # não repetir o que "Para continuar" já mostra
-    return Resposta("escola", respostas.escola(ctx.base, e, doc["fonte"], doc["data_verificacao"], modelo, extras),
-                    escolas=[e["c"]])
+    return Resposta("escola", respostas.escola(ctx.base, e, doc["fonte"], doc["data_verificacao"], modelo, extras,
+                                               percurso(ctx, e)), escolas=[e["c"]])
 
 
 def _amostra(es: list[dict], n: int) -> list[dict]:

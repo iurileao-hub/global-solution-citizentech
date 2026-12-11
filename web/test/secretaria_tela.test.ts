@@ -9,7 +9,8 @@ import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { documento, El } from "./dom_falso";
 
-vi.mock("../src/dados", () => ({ escola: async (c: number) => ESCOLAS.get(c) ?? null, nomes: async () => [] }));
+vi.mock("../src/dados", () => ({ escola: async (c: number) => ESCOLAS.get(c) ?? null, nomes: async () => [],
+  rendimento: async () => { if (REND === "erro") throw new Error("sem sinal"); return REND; } }));
 vi.mock("../src/estado", () => ({ vivo: () => true, novaGeracao: () => 1 }));
 vi.mock("../src/telas/mapa-secretaria", async () => {
   const { El: E } = await import("./dom_falso");
@@ -18,6 +19,8 @@ vi.mock("../src/telas/mapa-secretaria", async () => {
 
 type P = [number, number];
 const ESCOLAS = new Map<number, unknown>();
+/** O que rendimento() devolve: null (dados sem o arquivo), o documento, ou "erro" (sem internet). */
+let REND: unknown = null;
 const COORD: Record<string, Record<string, P>> = { "35": {}, "32": {}, "29": {} };
 function escola(c: number, m: string, uf: string, p: P, receptoras: { c: number; n: string; p: P }[]) {
   COORD[String(Math.floor(c / 1e6))][String(c)] = p;
@@ -40,6 +43,7 @@ escola(35000006, "Eldorado", "SP", [-24.52, -48.11], []);
 escola(32000001, "Muniz Freire", "ES", [-20.39, -41.42], []);
 for (const c of [35000011, 35000012, 35000013, 35000015, 35000016, 35000017]) escola(c, "Eldorado", "SP", [-24.52, -48.11], []);
 escola(29000001, "Ibipitanga", "BA", [-12.99, -42.26], []); // um município que nenhum cenário anterior baixou
+escola(35000008, "Eldorado", "SP", E, [{ c: 35000095, n: "EMEF DO CENTRO", p: [E[0] + 0.04, E[1]] }]);
 
 /** O Worker de mentira: responde na hora, ou guarda as respostas até o teste soltar (a internet lenta). */
 class Trabalhador {
@@ -333,5 +337,44 @@ describe("D. leitura cruzada do Codex (10/12)", () => {
     await soltar();
     expect(impresso()).toContain("metade das 10 crianças com rota pela estrada mapeada tem até");
     Trabalhador.semRota = () => false;
+  });
+});
+
+describe("R. reprovação, abandono e IDEB no impresso (PL 3.091/2024, art. 4º, III)", () => {
+  it("a escola e o destino lado a lado, na mesma etapa, em crianças e porcentagem", async () => {
+    REND = { anos: [2023, 2024, 2025], ano_ideb: 2023, fonte: "INEP", escolas: {
+      "35000008": { anos_iniciais: [45, 1, 0, [2023, 2024, 2025], null] },
+      "35000095": { anos_iniciais: [900, 9.0, 1.8, [2023, 2024, 2025], 6.1] } } };
+    await abrir(35000008, lista(6));
+    botao("Calcular as distâncias").click();
+    await soltar();
+    const p = impresso();
+    expect(p).toContain("Reprovação, abandono e IDEB, pelo INEP");
+    expect(p).toContain("Somados de 2023 a 2025");
+    expect(p).toContain("cerca de 1 (2,2%)");   // 1 reprovação em 45 matrículas
+    expect(p).toContain("cerca de 9 (1,0%)");   // 9 em 900
+    expect(p).toContain("cerca de 2 (0,2%)");   // 1,8 abandonos: arredonda para 2
+    expect(p).toContain("não divulgado");
+    expect(p).toContain("6,1");
+    expect(p).toContain("Sem IDEB não quer dizer resultado ruim");
+    REND = null;
+  });
+
+  it("sem internet na hora de baixar: o resto do impresso sai, e diz o que faltou", async () => {
+    REND = "erro";
+    await abrir(35000008, lista(6));
+    botao("Calcular as distâncias").click();
+    await soltar();
+    const p = impresso();
+    expect(p).toContain("crianças consideradas");
+    expect(p).toContain("Não foi possível baixar estes números no cálculo");
+    REND = null;
+  });
+
+  it("dados sem o arquivo de rendimento: a seção não aparece", async () => {
+    await abrir(35000008, lista(6));
+    botao("Calcular as distâncias").click();
+    await soltar();
+    expect(impresso()).not.toContain("Reprovação, abandono e IDEB");
   });
 });

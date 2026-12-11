@@ -33,6 +33,12 @@ export class El {
   set textContent(t: string) { this.replaceChildren(...(t ? [t] : [])); }
   focus(): void { documento.activeElement = this; }
   scrollIntoView(): void {}
+  cloneNode(fundo = false): El {
+    const c = new El(this.tagName);
+    for (const [k, v] of this.attrs) c.attrs.set(k, v);
+    if (fundo) c.append(...this.filhos.map((f) => (typeof f === "string" ? f : f.cloneNode(true))));
+    return c;
+  }
   todos(): El[] { return this.filhos.flatMap((f) => (f instanceof El ? [f, ...f.todos()] : [])); }
   tem(classe: string): boolean { return (this.attrs.get("class") ?? "").split(" ").includes(classe); }
   private casa(sel: string): boolean { return sel.startsWith(".") ? this.tem(sel.slice(1)) : sel.startsWith("#") ? this.id === sel.slice(1) : this.tagName === sel; }

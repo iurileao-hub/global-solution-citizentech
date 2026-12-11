@@ -31,6 +31,11 @@ Com --rotas-v2 (segunda passada, scripts/precalcular_rotas_v2.py), mais dois con
   tracados/NNNN.json   traçado da ida de cada rota (polyline do Google, precisão 5) e trechos de chão, em
                        PEDACOS_TRACADO pedaços por código INEP. Só baixa quando a pessoa abre o mapa da escola.
 
+Se data/rendimento.json.gz existe (scripts/preparar_rendimento.py), mais um conjunto, para a ficha e o modo Secretaria:
+
+  rendimento/NNN.json  reprovação, abandono e IDEB de TODAS as escolas públicas com taxa ou IDEB (as receptoras
+                       também, e qualquer destino que a Secretaria escolha), pedaço = código INEP % PEDACOS_RENDIMENTO.
+
 Os pedaços escolas/ trazem a rota do ÍNDICE, a mesma que o assistente de terminal lê e o contrato
 data/regressao_web.json prende: as 4 receptoras mais próximas e, depois de `precalcular_rotas.py fundir --v2`,
 a mais próxima que recebe todas as etapas em 5º quando nenhuma das 4 recebe.
@@ -60,6 +65,8 @@ COPIAS = ("base_orientacoes.json", "fechamentos.json", "retrato_rotas.json")  # 
 PEDACOS = 256
 PEDACOS_SIMULACAO = 512  # maior pedaço 41 KB comprimido (256 daria 60 KB, no limite do orçamento)
 PEDACOS_TRACADO = 2048  # ~18 escolas com rota por pedaço; ~1,4 KB comprimido por escola (amostra de 05/11)
+PEDACOS_RENDIMENTO = 256  # ~410 escolas por pedaço, ~5 KB comprimido: a ficha baixa o da escola e os das receptoras
+RENDIMENTO = DADOS / "rendimento.json.gz"  # scripts/preparar_rendimento.py; sem ele, o site sai sem o percurso
 SEM_UF = ""  # 1 escola do índice vem sem UF/município no Censo: entra na tabela como ("", "")
 
 # Orçamento de transferência (bytes comprimidos com gzip, que é como o GitHub Pages serve JSON).
@@ -73,6 +80,7 @@ ORCAMENTO = {
     "retrato_rotas.json": 30_000,
     "simulacao": 60_000,       # abrir o simulador de um município
     "tracado": 60_000,         # abrir o mapa de uma escola
+    "rendimento": 20_000,      # abrir uma ficha baixa até 6 destes (a escola e as receptoras)
 }
 # Colunas de cada receptora em simulacao/: as mesmas chaves da segunda passada, sem o traçado (p, pc).
 # m e uf só quando a receptora é de outro município ou UF (null quando é do mesmo), como na segunda passada.
@@ -97,6 +105,16 @@ def nome_tracado(i: int) -> str:
 
 def nome_simulacao(pedaco: int) -> str:
     return f"simulacao/{pedaco:03d}.json"
+
+
+def dividir_rendimento(doc: dict) -> dict[str, bytes]:
+    """rendimento/NNN.json: as escolas de código % PEDACOS_RENDIMENTO == NNN, com os anos e a fonte em cada pedaço
+    (a ficha lê um pedaço e já sabe o que escrever, sem outro arquivo)."""
+    pedacos: list[dict] = [{} for _ in range(PEDACOS_RENDIMENTO)]
+    for c, v in doc["escolas"].items():
+        pedacos[int(c) % PEDACOS_RENDIMENTO][c] = v
+    meta = {k: doc[k] for k in ("anos", "ano_ideb", "fonte")}
+    return {f"rendimento/{i:03d}.json": compacto({"pedaco": i, **meta, "escolas": es}) for i, es in enumerate(pedacos)}
 
 
 def lugares_de(doc: dict) -> list[tuple[str, str]]:
@@ -197,7 +215,8 @@ def manifesto(doc: dict, arquivos: dict[str, bytes]) -> dict:
 def estouros(man: dict) -> list[str]:
     saida = []
     for k, info in man["arquivos"].items():
-        limite = ORCAMENTO.get({"escolas": "pedaco", "simulacao": "simulacao", "tracados": "tracado"}.get(
+        limite = ORCAMENTO.get({"escolas": "pedaco", "simulacao": "simulacao", "tracados": "tracado",
+                                "rendimento": "rendimento"}.get(
             k.split("/")[0], k))
         if limite is not None and info["gzip"] > limite:
             saida.append(f"{k}: {info['gzip'] / 1e3:.0f} KB comprimido > orçamento de {limite / 1e3:.0f} KB")
@@ -211,6 +230,8 @@ def versao(man: dict) -> dict:
     tudo = "".join(f"{k}:{v['sha256']}" for k, v in sorted(man["arquivos"].items()))
     saida = {k: man[k] for k in ("esquema", "fonte", "data_verificacao", "pedacos", "escolas")}
     saida["versao"] = hashlib.sha256(tudo.encode()).hexdigest()[:12]
+    if "rendimento" in man:
+        saida["pedacos_rendimento"] = man["rendimento"]["pedacos"]
     if "rotas_v2" in man:
         saida["pedacos_tracado"] = man["rotas_v2"]["pedacos_tracado"]
         saida["pedacos_simulacao"] = man["rotas_v2"]["pedacos_simulacao"]
@@ -234,12 +255,22 @@ def main(argv: list[str] | None = None) -> int:
         arquivos.update(dividir_v2(aplicar_v2(doc, ler_todas(a.rotas_v2)), lugares_de(doc)))
         ARQ_SIMULACAO.write_bytes(juntar_simulacao(arquivos, doc, lugares_de(doc)))
         print(f"  {ARQ_SIMULACAO.relative_to(RAIZ)}: {ARQ_SIMULACAO.stat().st_size / 1e6:.1f} MB")
+    rend = None
+    if RENDIMENTO.exists():
+        rend = json.loads(gzip.decompress(RENDIMENTO.read_bytes()))
+        arquivos.update(dividir_rendimento(rend))
+    else:
+        print(f"  aviso: {RENDIMENTO.relative_to(RAIZ)} não existe; o site sai sem o percurso (rode preparar_rendimento.py)")
     for nome in COPIAS:
         if (DADOS / nome).exists():
             arquivos[nome] = (DADOS / nome).read_bytes()
         else:
             print(f"  aviso: data/{nome} não existe ainda; fica fora desta geração")
     man = manifesto(doc, arquivos)
+    if rend:
+        man["rendimento"] = {"pedacos": PEDACOS_RENDIMENTO, "fonte": rend["fonte"], "anos": rend["anos"],
+                             "ano_ideb": rend["ano_ideb"], "escolas": len(rend["escolas"]),
+                             "regra": "codigo_inep % pedacos, arquivo rendimento/NNN.json com 3 dígitos"}
     if v2:
         man["rotas_v2"] = {"k": v2["k"], "tolerancia_m": v2["tolerancia_m"], "precisao": v2["precisao"],
                            "campos": v2["campos"], "colunas_receptora": COLUNAS_RECEPTORA,
@@ -255,7 +286,7 @@ def main(argv: list[str] | None = None) -> int:
     gz = [v["gzip"] for k, v in man["arquivos"].items() if k.startswith("escolas/")]
     print(f"{a.saida}: {len(man['arquivos'])} arquivos | pedaço de escolas: maior {max(gz) / 1e3:.0f} KB, "
           f"média {sum(gz) / len(gz) / 1e3:.0f} KB comprimido | nomes {man['arquivos']['nomes.json']['gzip'] / 1e3:.0f} KB")
-    for pasta in ("simulacao/", "tracados/") if v2 else ():
+    for pasta in (("simulacao/", "tracados/") if v2 else ()) + (("rendimento/",) if rend else ()):
         gz = [v["gzip"] for k, v in man["arquivos"].items() if k.startswith(pasta)]
         print(f"  {pasta} {len(gz)} arquivos, maior {max(gz) / 1e3:.0f} KB, média {sum(gz) / len(gz) / 1e3:.1f} KB, "
               f"total {sum(gz) / 1e6:.1f} MB comprimido")

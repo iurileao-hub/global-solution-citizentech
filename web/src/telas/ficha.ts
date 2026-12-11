@@ -8,7 +8,7 @@
  * fechar; sem número quando não há base.
  */
 
-import { base, escola as baixarEscola, tracados, versao } from "../dados";
+import { base, escola as baixarEscola, rendimento, tracados, versao } from "../dados";
 import { h, trocar } from "../dom";
 import { vivo } from "../estado";
 import {
@@ -16,9 +16,12 @@ import {
 } from "../formato";
 import { ligacoesDaEscola } from "../nucleo/nucleo";
 import {
+  AVISO_REND, anosTexto, comparacao, type DocRendimento, ETAPAS_REND, textoPercurso,
+} from "../nucleo/rendimento";
+import {
   avisoRota, data, type Escola, NAO_CALCULADA, ONDE, type Receptora, recebeTodas, RODAPE, SEM_COORDENADA, textoEscola,
 } from "../nucleo/respostas";
-import { botaoCompartilhar, botaoCopiar, caixaBusca, carregando } from "./componentes";
+import { botaoCompartilhar, botaoCopiar, caixaBusca, carregando, tabelaPercurso } from "./componentes";
 import { caminhos } from "./resposta";
 import { LETRAS, prancha } from "./prancha";
 
@@ -234,6 +237,28 @@ function serie(e: Escola): HTMLElement | null {
         "escolas rurais, projetar pela tendência errou mais do que supor que a matrícula se repete.")));
 }
 
+/** O rendimento da ficha: o documento, null quando esta geração dos dados não o tem, ou "falhou" (sem rede agora). */
+type Rend = DocRendimento | null | "falhou";
+
+/** Percurso do aluno (PL 3.091/2024, art. 4º, III): reprovação, abandono e IDEB, aqui e nas receptoras, por etapa.
+ * Sem veredito (Iúri, 11/12/2026): os números lado a lado e o que eles não dizem. */
+function percurso(e: Escola, rs: Receptora[], rd: Rend): HTMLElement | null {
+  if (!ETAPAS_REND.some((x) => e.e[x]) || rd === null) return null; // só creche e pré-escola, ou dados sem o arquivo
+  const titulo = h("h2", null, "Como as crianças avançam: aqui e nas escolas que receberiam");
+  if (rd === "falhou") {
+    return h("section", { class: "s-percurso" }, titulo, h("p", null, "Não foi possível baixar agora a reprovação, o " +
+      "abandono e o IDEB das escolas. Com internet, abra a ficha de novo."));
+  }
+  return h("section", { class: "s-percurso" }, titulo,
+    h("p", null, `Reprovações e abandonos publicados pelo INEP, somados de ${anosTexto(rd.anos)}, em cada etapa desta ` +
+      "escola e nas escolas da lista que recebem a etapa. Contamos crianças, com a porcentagem ao lado: numa escola " +
+      "pequena, uma criança reprovada muda muito a porcentagem. A conta é aproximada (a taxa do INEP vezes a matrícula " +
+      "do Censo), e a mesma criança conta uma vez em cada ano."),
+    comparacao(e, rs, rd.escolas).map((c) => tabelaPercurso(c, rd, (r) => `${LETRAS[rs.indexOf(r)]}. ${nomeLegivel(r.n)}`)),
+    h("p", { class: "legenda" }, `IDEB: a nota de 0 a 10 que o INEP calcula com a prova do SAEB e a aprovação (${rd.ano_ideb}). ` +
+      AVISO_REND));
+}
+
 type Situacao = "pronto" | "preencher" | "calcular";
 const SIMBOLO: Record<Situacao, string> = { pronto: "■", preencher: "□", calcular: "◇" };
 const NOME_SITUACAO: Record<Situacao, string> = { pronto: "Pronto", preencher: "A preencher", calcular: "A calcular" };
@@ -242,7 +267,7 @@ const PL = "PL 3.091/2024, em tramitação";
 const CME = "CME Santa Cruz do Sul (RS), Res. 03/2016, modelo local";
 
 /** O que a lei pede e o que a ficha já cobre (src/escola_em_pauta/checklist.py, com os dados do índice). */
-function lei(e: Escola): HTMLElement {
+function lei(e: Escola, rd: Rend): HTMLElement {
   const comRota = Boolean(e.rota?.receptoras?.length);
   const rural = e.z === "rural";
   const dif = e.d === "indígena" || e.d === "quilombola";
@@ -265,6 +290,7 @@ function lei(e: Escola): HTMLElement {
     ["Distância a ser percorrida pelos alunos realocados", PL, comRota ? "pronto" : "calcular",
       comRota ? "nesta ficha, como piso" : "sem rota calculada pela malha viária pública"],
     ["Função social da escola", PL, "preencher", "na assembleia"],
+    ...itensPercurso(e, rd),
     ["Percurso educativo: onde cada aluno continua, em que etapa, com vaga", PL, "calcular",
       "as etapas de cada escola estão na lista; a vaga real não é publicada"],
     ["Matrícula dos últimos cinco anos", CME, anos.length >= 5 ? "pronto" : "calcular",
@@ -294,6 +320,24 @@ function lei(e: Escola): HTMLElement {
       dif ? [" · ", h("a", { href: `#/orientacao/${e.d === "indígena" ? "D8" : "D5"}` },
         `As regras próprias das escolas ${e.d === "indígena" ? "indígenas" : "quilombolas"}`)] : null,
       " · ", h("a", { href: "#/sobre/palavras" }, "O que querem dizer LDB, PL, INEP e as outras siglas"), "."));
+}
+
+/** Rendimento e aprendizagem (PL 3.091/2024, art. 4º, III), quando a escola tem anos iniciais, finais ou médio. */
+function itensPercurso(e: Escola, rd: Rend): [string, string, Situacao, string][] {
+  if (!ETAPAS_REND.some((x) => e.e[x]) || rd === null) return [];
+  if (rd === "falhou") {
+    return [["Percurso do aluno: reprovação, abandono e aprendizagem", PL, "calcular", "não foi possível baixar os números agora"]];
+  }
+  const meu = rd.escolas[String(e.c)] ?? {};
+  const comTaxa = ETAPAS_REND.some((x) => e.e[x] && meu[x]?.[0]);
+  const comIdeb = ETAPAS_REND.some((x) => e.e[x] && meu[x]?.[4] !== null && meu[x]?.[4] !== undefined);
+  return [
+    ["Percurso do aluno: reprovação e abandono", PL, comTaxa ? "pronto" : "calcular",
+      comTaxa ? `nesta ficha, do INEP, ${anosTexto(rd.anos)}` : "o INEP não publicou a taxa desta escola"],
+    ["Percurso do aluno: aprendizagem", PL, comIdeb ? "pronto" : "calcular",
+      comIdeb ? `o IDEB ${rd.ano_ideb} desta escola, nesta ficha` : "o INEP não divulga o IDEB desta escola; avaliações da " +
+        "própria rede, se houver, ficam com a Secretaria"],
+  ];
 }
 
 const PERGUNTAS_VERSO = [
@@ -346,6 +390,10 @@ export async function telaFicha(main: HTMLElement, g: number, codigo: number, ma
   document.title = `${nome}, ${lugar}: Escola em Pauta`;
   const p = principal(e);
   const rs = e.rota?.receptoras ?? [];
+  // a ficha espera o rendimento (pedaços de ~6 KB): impressa logo depois de abrir, ela já sai inteira
+  const rd: Rend = await rendimento([e.c, ...rs.map((r) => r.c)]).catch(() => "falhou" as const);
+  if (!vivo(g)) return;
+  const linhasPercurso = rd && rd !== "falhou" ? textoPercurso(e, rs, rd.escolas, rd.anos, rd.ano_ideb) : [];
   const lado = h("aside", { class: "ficha-lado", "aria-label": "Mapa" });
   const extras = mais.filter((x) => b.registros.has(x) && !ligacoesDaEscola(b, e).includes(x));
   const urlPrevia = new URL(`escola/${e.c}.html`, document.baseURI).href;
@@ -364,14 +412,15 @@ export async function telaFicha(main: HTMLElement, g: number, codigo: number, ma
     receptoras(e, p),
     quemEstuda(e),
     serie(e),
-    lei(e),
+    percurso(e, rs, rd),
+    lei(e, rd),
     verso(e),
     h("section", { class: "nao-imprime" },
       caminhos(b, "Para continuar", ligacoesDaEscola(b, e)),
       caminhos(b, "Talvez também interesse", extras),
       h("div", { class: "acoes" },
         h("button", { type: "button", class: "botao", onclick: () => window.print() }, "Imprimir para a assembleia"),
-        botaoCopiar("Copiar o texto da ficha", () => textoEscola(b, e, v.fonte, v.data_verificacao, extras)),
+        botaoCopiar("Copiar o texto da ficha", () => textoEscola(b, e, v.fonte, v.data_verificacao, extras, linhasPercurso)),
         botaoCompartilhar(`${nome}, ${lugar}`, urlPrevia))),
     h("p", { class: "fonte s-fonte" }, `Fonte: ${v.fonte} (dados baixados em ${data(v.data_verificacao)}). Estradas: © colaboradores ` +
       "do OpenStreetMap (ODbL). ", RODAPE,

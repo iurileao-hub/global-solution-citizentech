@@ -21,6 +21,7 @@ const PALAVRAS: [string, string][] = [
   ["Escola receptora", "A escola que receberia os alunos se a escola deles fechasse."],
   ["Etapa", "Cada fase do estudo: creche, pré-escola, anos iniciais (1º ao 5º ano), anos finais (6º ao 9º ano) e ensino médio."],
   ["Extinta, paralisada", "No Censo, escola extinta é a que foi encerrada de vez. Paralisada é a que está sem aulas, mas ainda não foi encerrada oficialmente."],
+  ["IDEB", "Nota de 0 a 10 que o INEP dá a cada escola, juntando a prova do SAEB e a aprovação. Só é divulgada quando alunos suficientes fazem a prova, o que quase nunca acontece em escola pequena."],
   ["INEP", "Instituto do Ministério da Educação que faz o Censo Escolar."],
   ["LAI e SIC", "LAI é a Lei de Acesso à Informação (Lei 12.527/2011), que garante a qualquer pessoa o direito de pedir documentos ao governo. O SIC é o balcão, na internet ou presencial, onde se faz o pedido."],
   ["LDB", "Lei de Diretrizes e Bases da Educação (Lei 9.394/1996), a lei que organiza a educação no país. O art. 28 trata das escolas do campo e do fechamento."],
@@ -28,7 +29,9 @@ const PALAVRAS: [string, string][] = [
   ["Nucleação", "Juntar os alunos de várias escolas pequenas numa escola maior, o \"núcleo\". É o nome técnico mais comum do fechamento."],
   ["Piso, \"pelo menos\"", "A base do caminho do ônibus. A distância da ficha vai de escola a escola pelo caminho mais rápido, e o ônibus que sai da comunidade, passando pelas casas, quase sempre roda mais que isso. Cada criança anda conforme onde mora: quem mora entre as duas escolas anda menos, quem mora do outro lado anda mais."],
   ["PL", "Projeto de lei: uma proposta que ainda está sendo discutida no Congresso. Só vale como lei depois de aprovada e sancionada."],
+  ["Reprovação, abandono", "Reprovado é o aluno que terminou o ano sem passar de série. Abandono é o aluno que deixou de frequentar a escola durante o ano. O INEP publica a porcentagem de cada escola."],
   ["Resolução CNE/CEB", "Regra nacional do Conselho Nacional de Educação, na parte da educação básica."],
+  ["SAEB", "Prova nacional de português e matemática que o INEP aplica a cada dois anos. No IDEB entram o 5º e o 9º ano do fundamental e a última série do ensino médio."],
 ];
 
 export async function telaSobre(main: HTMLElement, g: number, secao: string | null = null): Promise<HTMLElement | void> {
@@ -66,7 +69,10 @@ export async function telaSobre(main: HTMLElement, g: number, secao: string | nu
       h("li", null, h("b", null, "Estradas: "), "OpenStreetMap, com o tipo de piso de cada via. O caminho mais rápido de escola a " +
         "escola é calculado pelo algoritmo de Dijkstra, com velocidades de ônibus escolar."),
       h("li", null, h("b", null, "Para onde as crianças iriam: "), "as escolas públicas mais próximas por estrada que oferecem " +
-        "alguma das mesmas etapas. A abertura da ficha usa a mais próxima que recebe todas as etapas.")),
+        "alguma das mesmas etapas. A abertura da ficha usa a mais próxima que recebe todas as etapas."),
+      h("li", null, h("b", null, "Reprovação, abandono e IDEB: "), "Taxas de Rendimento por escola do INEP, de 2023 a 2025, " +
+        "e IDEB por escola, de 2023. A ficha conta crianças (a taxa vezes a matrícula do Censo, uma conta aproximada) e " +
+        "compara só a mesma etapa, na escola e nas que receberiam os alunos.")),
 
     h("h2", null, "Quando várias escolas fecham juntas"),
     h("p", null, "Fechamento costuma vir em lote: 93% das extinções de escolas rurais de 2019 a 2025 aconteceram em município e " +
